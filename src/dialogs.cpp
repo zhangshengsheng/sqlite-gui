@@ -25,18 +25,18 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgFKSelector (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 	COLORREF GetBrushColor(HBRUSH brush);
 
-	const TCHAR* DATATYPES16[] = {TEXT("integer"), TEXT("real"), TEXT("text"), TEXT("blob"), TEXT("any"), TEXT("json"), TEXT("jsonb"), 0};
-	const TCHAR* INDENT_LABELS[] = {TEXT("Tab"), TEXT("2 spaces"), TEXT("4 spaces"), 0};
-	const TCHAR* INDENTS[] = {TEXT("\t"), TEXT("  "), TEXT("    ")};
+	const TCHAR* DATATYPES16[] = {T("integer"), T("real"), T("text"), T("blob"), T("any"), T("json"), T("jsonb"), 0};
+	const TCHAR* INDENT_LABELS[] = {T("Tab"), T("2 spaces"), T("4 spaces"), 0};
+	const TCHAR* INDENTS[] = {T("\t"), T("  "), T("    ")};
 	const TCHAR* tooltips[] = {
-		TEXT("Column number\nNo have matter."),
-		TEXT("Column name\nThere are no restrictions, but recommended to avoid\n* Any non-alpha or non-digit symbols e.g. space or percentile\n* The length greater than 255 characters"),
-		TEXT("Column type\nSQLite supports 5 types: NULL, INTEGER, REAL, TEXT and BLOB. Only these types and ANY are allowed in the strict mode. Any other type will be convert to one of them. Can be empty."),
-		TEXT("PRIMARY KEY\nIn SQL standard, the primary key column must not contain NULL values. However, to make the current version of SQLite compatible with the earlier version, SQLite allows the primary key column to contain NULL values.\n\nIf only one column has the primary key flag then this column will be AUTOINCREMENT."),
-		TEXT("NOT NULL constraint\nCheck to prevent NULL values in column."),
-		TEXT("UNIQUE constraint\nEnsures all values in a column or a group of columns are distinct from one another or unique. SQLite treats all NULL values are different, therefore, a column with a UNIQUE constraint and without NOT NULL can have multiple NULL values."),
-		TEXT("Default value\nConstraint will insert this value in a column in case if column value null or empty."),
-		TEXT("CHECK constraints\nAllow you to define expressions to test values whenever they are inserted into\nor updated within a column e.g length(phone) >= 10"),
+		T("Column number\nNo have matter."),
+		T("Column name\nThere are no restrictions, but recommended to avoid\n* Any non-alpha or non-digit symbols e.g. space or percentile\n* The length greater than 255 characters"),
+		T("Column type\nSQLite supports 5 types: NULL, INTEGER, REAL, TEXT and BLOB. Only these types and ANY are allowed in the strict mode. Any other type will be convert to one of them. Can be empty."),
+		T("PRIMARY KEY\nIn SQL standard, the primary key column must not contain NULL values. However, to make the current version of SQLite compatible with the earlier version, SQLite allows the primary key column to contain NULL values.\n\nIf only one column has the primary key flag then this column will be AUTOINCREMENT."),
+		T("NOT NULL constraint\nCheck to prevent NULL values in column."),
+		T("UNIQUE constraint\nEnsures all values in a column or a group of columns are distinct from one another or unique. SQLite treats all NULL values are different, therefore, a column with a UNIQUE constraint and without NOT NULL can have multiple NULL values."),
+		T("Default value\nConstraint will insert this value in a column in case if column value null or empty."),
+		T("CHECK constraints\nAllow you to define expressions to test values whenever they are inserted into\nor updated within a column e.g length(phone) >= 10"),
 		0,
 		0
 	};
@@ -49,6 +49,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgAddViewEdit (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				TCHAR* params = (TCHAR*)lParam;
 				int action = LOBYTE(params[0]);
 				int type = HIBYTE(params[0]);
@@ -60,14 +61,14 @@ namespace dialogs {
 				TCHAR* ufullname16 = _tcsdup(fullname16);
 				_tcsupr(ufullname16);
 				_sntprintf(buf, len,
-					action == 0 ? TEXT("Add %ls") :
-					action == 1 || action == 3 ? TEXT("View %ls %ls") :
-					TEXT("Edit %ls %ls"), TYPES16[type], ufullname16);
+					action == 0 ? T("Add %ls") :
+					action == 1 || action == 3 ? T("View %ls %ls") :
+					T("Edit %ls %ls"), TYPES16[type], ufullname16);
 				free(ufullname16);
 				SetWindowText(hWnd, buf);
 
 				HWND hEditorWnd = GetDlgItem(hWnd, IDC_DLG_EDITOR);
-				SetProp(hEditorWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hEditorWnd, GWLP_WNDPROC, (LONG_PTR)cbNewEditor));
+				SetProp(hEditorWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hEditorWnd, GWLP_WNDPROC, (LONG_PTR)cbNewEditor));
 				SendMessage(hEditorWnd, EM_SETEVENTMASK, 0, ENM_CHANGE | ENM_SELCHANGE | ENM_KEYEVENTS);
 				setEditorFont(hEditorWnd);
 
@@ -80,7 +81,7 @@ namespace dialogs {
 						SetWindowText(hEditorWnd, ddl);
 						delete [] ddl;
 					} else {
-						SetWindowText(hEditorWnd, TEXT("Error to get DDL"));
+						SetWindowText(hEditorWnd, T("Error to get DDL"));
 					}
 				}
 
@@ -130,7 +131,7 @@ namespace dialogs {
 				if (wParam == IDC_DLG_EXAMPLE) {
 					TCHAR buf[1024];
 					int type = GetWindowLongPtr(hWnd, GWLP_USERDATA);
-					LoadString(GetModuleHandle(NULL), IDS_CREATE_DDL + type, buf, 1024);
+					i18n::loadString(GetModuleHandle(NULL), IDS_CREATE_DDL + type, buf, 1024);
 					SetWindowText(GetDlgItem(hWnd, IDC_DLG_EDITOR), buf);
 				}
 
@@ -157,7 +158,7 @@ namespace dialogs {
 
 				if (wParam == IDM_EDITOR_FORMAT) {
 					TCHAR* text16 = getEditorText(hEditorWnd);
-					TCHAR* formatted16 = prefs::get("ai-enable") && prefs::get("ai-do-format") ? aiRequest(TEXT("format-prompt"), text16) : formatQuery(text16);
+					TCHAR* formatted16 = prefs::get("ai-enable") && prefs::get("ai-do-format") ? aiRequest(T("format-prompt"), text16) : formatQuery(text16);
 					if (formatted16) {
 						setEditorText(hEditorWnd, formatted16);
 						processHighlight(hEditorWnd, true, true, true);
@@ -216,18 +217,19 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgAddTable (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, lParam);
 				TCHAR* schema16 = (TCHAR*)lParam;
-				if (_tcscmp(schema16, TEXT("main"))) {
+				if (_tcscmp(schema16, T("main"))) {
 					TCHAR title16[512];
-					_sntprintf(title16, 511, TEXT("Add table to %ls"), schema16);
+					_sntprintf(title16, 511, T("Add table to %ls"), schema16);
 					SetWindowText(hWnd, title16);
 				}
 
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_COLUMNS);
 
 				float z = utils::getWndScale(hWnd).x;
-				const TCHAR* colNames[] = {TEXT("#"), TEXT("Name"), TEXT("Type"), TEXT("PK"), TEXT("NN"), TEXT("UQ"), TEXT("Default"), TEXT("Check"), 0};
+				const TCHAR* colNames[] = {T("#"), T("Name"), T("Type"), T("PK"), T("NN"), T("UQ"), T("Default"), T("Check"), 0};
 				int colWidths[] = {(int)(30 * z), (int)(145 * z), (int)(58 * z), (int)(30 * z), (int)(30 * z), (int)(30 * z), 0, 0, 0};
 
 				for (int i = 0; colNames[i]; i++) {
@@ -250,7 +252,7 @@ namespace dialogs {
 				HWND hHeader = ListView_GetHeader(hListWnd);
 				cbOldAddTableHeader = (WNDPROC)SetWindowLongPtr(hHeader, GWLP_WNDPROC, (LONG_PTR)cbNewAddTableHeader);
 				SetWindowLongPtr(hHeader, GWLP_USERDATA, 1000); // ~ -1
-				SetWindowTheme(hHeader, TEXT(" "), TEXT(" "));
+				SetWindowTheme(hHeader, T(" "), T(" "));
 
 				EnumChildWindows(hWnd, (WNDENUMPROC)cbEnumFixEditHeights, (LPARAM)utils::getEditHeight(hWnd));
 				utils::alignDialog(hWnd, hMainWnd);
@@ -272,7 +274,7 @@ namespace dialogs {
 						ListView_GetItemText(hListWnd, i, 3, isPK, 2);
 						if (_tcslen(colName16) > 0 && _tcslen(isPK)) {
 							if (_tcslen(pk16))
-								_tcscat(pk16, TEXT("\",\""));
+								_tcscat(pk16, T("\",\""));
 							_tcscat(pk16, colName16);
 							pkCount++;
 						}
@@ -292,32 +294,32 @@ namespace dialogs {
 							continue;
 
 						isStrictValid = isStrict && isStrictValid && (
-							_tcsicmp(row[2], TEXT("INT")) == 0 ||
-							_tcsicmp(row[2], TEXT("INTEGER")) == 0 ||
-							_tcsicmp(row[2], TEXT("TEXT")) == 0 ||
-							_tcsicmp(row[2], TEXT("REAL")) == 0 ||
-							_tcsicmp(row[2], TEXT("BLOB")) == 0 ||
-							_tcsicmp(row[2], TEXT("ANY")) == 0
+							_tcsicmp(row[2], T("INT")) == 0 ||
+							_tcsicmp(row[2], T("INTEGER")) == 0 ||
+							_tcsicmp(row[2], T("TEXT")) == 0 ||
+							_tcsicmp(row[2], T("REAL")) == 0 ||
+							_tcsicmp(row[2], T("BLOB")) == 0 ||
+							_tcsicmp(row[2], T("ANY")) == 0
 						);
 
 						TCHAR colDefinition16[2048];
 						// name type [NOT NULL] [DEFAULT ...] [CHECK(...)] [PRIMARY KEY] [AUTOINCREMENT] [UNIQUE]
-						_sntprintf(colDefinition16, 2048, TEXT("\"%ls\" %ls%ls%ls%ls%ls%ls%ls%ls%ls%ls"),
+						_sntprintf(colDefinition16, 2048, T("\"%ls\" %ls%ls%ls%ls%ls%ls%ls%ls%ls%ls"),
 							row[1], // name
 							row[2], // type
-							_tcslen(row[4]) ? TEXT(" not null") : TEXT(""),
-							_tcslen(row[6]) ? TEXT(" default \"") : TEXT(""),
-							_tcslen(row[6]) ? row[6] : TEXT(""),
-							_tcslen(row[6]) ? TEXT("\"") : TEXT(""),
-							_tcslen(row[7]) ? TEXT(" check(") : TEXT(""),
-							_tcslen(row[7]) ? row[7] : TEXT(""),
-							_tcslen(row[7]) ? TEXT(")") : TEXT(""),
-							!_tcslen(row[3]) || pkCount > 1 ? TEXT("") : _tcsstr(TEXT("int"), row[2]) != NULL && !isWithoutRowid ? TEXT(" primary key autoincrement")	: TEXT(" primary key"),
-							_tcslen(row[5]) ? TEXT(" unique") : TEXT("")
+							_tcslen(row[4]) ? T(" not null") : T(""),
+							_tcslen(row[6]) ? T(" default \"") : T(""),
+							_tcslen(row[6]) ? row[6] : T(""),
+							_tcslen(row[6]) ? T("\"") : T(""),
+							_tcslen(row[7]) ? T(" check(") : T(""),
+							_tcslen(row[7]) ? row[7] : T(""),
+							_tcslen(row[7]) ? T(")") : T(""),
+							!_tcslen(row[3]) || pkCount > 1 ? T("") : _tcsstr(T("int"), row[2]) != NULL && !isWithoutRowid ? T(" primary key autoincrement")	: T(" primary key"),
+							_tcslen(row[5]) ? T(" unique") : T("")
 							);
 
 						if (_tcslen(columns16))
-							_tcscat(columns16, TEXT(",\n"));
+							_tcscat(columns16, T(",\n"));
 						_tcscat(columns16, colDefinition16);
 
 						for (int i = 0; i < 8; i++)
@@ -330,25 +332,25 @@ namespace dialogs {
 					GetDlgItemText(hWnd, IDC_DLG_TABLENAME, tblName16, 255);
 
 					if (!colCount || !_tcslen(tblName16)) {
-						MessageBox(hWnd, TEXT("The table should have a name and at least one column"), NULL, 0);
+						MessageBox(hWnd, T("The table should have a name and at least one column"), NULL, 0);
 						return 0;
 					}
 
 					if (isStrict && !isStrictValid) {
-						MessageBox(hWnd, TEXT("Only INT, INTEGER, TEXT, REAL, BLOB or ANY\ntypes are allowed in the strict mode."), NULL, 0);
+						MessageBox(hWnd, T("Only INT, INTEGER, TEXT, REAL, BLOB or ANY\ntypes are allowed in the strict mode."), NULL, 0);
 						return 0;
 					}
 
 					TCHAR* fullname16 = utils::getFullTableName((TCHAR*)GetWindowLongPtr(hWnd, GWLP_USERDATA), tblName16, false);
 					TCHAR query16[MAX_TEXT_LENGTH] = {0};
-					_sntprintf(query16, MAX_TEXT_LENGTH, TEXT("create table %ls (\n%ls%ls%ls%ls\n)%ls%ls"),
+					_sntprintf(query16, MAX_TEXT_LENGTH, T("create table %ls (\n%ls%ls%ls%ls\n)%ls%ls"),
 						fullname16,
 						columns16,
-						pkCount > 1 ? TEXT(", primary key(\"") : TEXT(""),
-						pkCount > 1 ? pk16 : TEXT(""),
-						pkCount > 1 ? TEXT("\")") : TEXT(""),
-						isWithoutRowid ? TEXT(" without rowid") : TEXT(""),
-						isStrict ? TEXT(" strict") : TEXT("")
+						pkCount > 1 ? T(", primary key(\"") : T(""),
+						pkCount > 1 ? pk16 : T(""),
+						pkCount > 1 ? T("\")") : T(""),
+						isWithoutRowid ? T(" without rowid") : T(""),
+						isStrict ? T(" strict") : T("")
 					);
 					delete [] fullname16;
 
@@ -372,7 +374,7 @@ namespace dialogs {
 					HWND hBtn = GetDlgItem(hWnd, IDC_DLG_MORE);
 					bool isOpen = GetWindowLongPtr(hBtn, GWLP_USERDATA);
 					SetWindowLongPtr(hBtn, GWLP_USERDATA, !isOpen);
-					SetWindowText(hBtn, isOpen ? TEXT(">>") : TEXT("<<"));
+					SetWindowText(hBtn, isOpen ? T(">>") : T("<<"));
 					ShowWindow(GetDlgItem(hWnd, IDC_DLG_ISWITHOUT_ROWID), isOpen ? SW_HIDE : SW_SHOW);
 
 					float z = utils::getWndScale(hWnd).x;
@@ -467,14 +469,14 @@ namespace dialogs {
 					ListView_GetItemText(hListWnd, ia->iItem, ia->iSubItem, buf, MAX_TEXT_LENGTH);
 
 					if (ia->iSubItem == 3 || ia->iSubItem == 4 || ia->iSubItem == 5) {
-						ListView_SetItemText(hListWnd, ia->iItem, ia->iSubItem, (TCHAR*)(_tcslen(buf) ? TEXT("") : TEXT("v")));
+						ListView_SetItemText(hListWnd, ia->iItem, ia->iSubItem, (TCHAR*)(_tcslen(buf) ? T("") : T("v")));
 						return true;
 					}
 
 					HWND hCell = 0;
 					if (ia->iSubItem == 2) {
 						hCell = CreateWindow(WC_COMBOBOX, buf, CBS_DROPDOWN | CBS_HASSTRINGS | WS_VISIBLE | WS_CHILD | WS_TABSTOP, rect.left, rect.top - 4, w + 18, 200, hListWnd, NULL, GetModuleHandle(0), NULL);
-						ComboBox_AddString(hCell, TEXT(""));
+						ComboBox_AddString(hCell, T(""));
 						for (int i = 0; DATATYPES16[i]; i++)
 							ComboBox_AddString(hCell, DATATYPES16[i]);
 						ComboBox_SetText(hCell, buf);
@@ -520,7 +522,7 @@ namespace dialogs {
 				lvi.mask = LVIF_TEXT;
 				lvi.iSubItem = 0;
 				lvi.iItem = ListView_GetItemCount(hListWnd);
-				lvi.pszText = (TCHAR*)TEXT("");
+				lvi.pszText = (TCHAR*)T("");
 				lvi.cchTextMax = 1;
 				ListView_InsertItem(hListWnd, &lvi);
 				SendMessage(hWnd, WMU_UPDATE_ROWNO, 0, 0);
@@ -562,18 +564,19 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgQueryList (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, lParam);
 				SetWindowPos(hWnd, 0, prefs::get("x") + 40, prefs::get("y") + 80, prefs::get("width") - 80, prefs::get("height") - 120,  SWP_NOZORDER);
 				ShowWindow (hWnd, prefs::get("maximized") == 1 ? SW_MAXIMIZE : SW_SHOW);
-				SetWindowText(hWnd, lParam == IDM_HISTORY ? TEXT("Query history") : TEXT("Saved queries"));
+				SetWindowText(hWnd, lParam == IDM_HISTORY ? T("Query history") : T("Saved queries"));
 
 				SendMessage(GetDlgItem(hWnd, IDC_DLG_QUERYFILTER), WM_SETFONT, (LPARAM)hFont, true);
 				SendMessage(GetDlgItem(hWnd, IDC_DLG_QUERYLIST), WM_SETFONT, (LPARAM)hFont, true);
 				SendMessage(hWnd, WMU_UPDATE_DATA, 0, 0);
 				SendMessage(hWnd, WM_SIZE, 0, 0);
 
-				SetProp(hWnd, TEXT("MENU"), (HANDLE)LoadMenu(GetModuleHandle(0), MAKEINTRESOURCE(IDC_MENU_QUERYLIST)));
-				SetProp(hWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEdit));
+				SetProp(hWnd, T("MENU"), (HANDLE)LoadMenu(GetModuleHandle(0), MAKEINTRESOURCE(IDC_MENU_QUERYLIST)));
+				SetProp(hWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEdit));
 			}
 			break;
 
@@ -611,7 +614,7 @@ namespace dialogs {
 			case WM_CONTEXTMENU: {
 				POINT p = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_QUERYLIST);
-				HMENU hMenu = GetSubMenu((HMENU)GetProp(hWnd, TEXT("MENU")), 0);
+				HMENU hMenu = GetSubMenu((HMENU)GetProp(hWnd, T("MENU")), 0);
 				int isOne = ListView_GetSelectedCount(hListWnd) == 1;
 				EnableMenuItem(hMenu, IDM_QUERY_ADD_OLD, MF_BYCOMMAND | (isOne ? MF_ENABLED : MF_GRAYED));
 				EnableMenuItem(hMenu, IDM_QUERY_ADD_NEW, MF_BYCOMMAND | (isOne ? MF_ENABLED : MF_GRAYED));
@@ -745,8 +748,8 @@ namespace dialogs {
 			break;
 
 			case WM_CLOSE: {
-				DestroyMenu((HMENU)GetProp(hWnd, TEXT("MENU")));
-				RemoveProp(hWnd, TEXT("MENU"));
+				DestroyMenu((HMENU)GetProp(hWnd, T("MENU")));
+				RemoveProp(hWnd, T("MENU"));
 				EndDialog(hWnd, DLG_CANCEL);
 			}
 			break;
@@ -761,21 +764,21 @@ namespace dialogs {
 			rc->left, rc->top, rc->right - rc->left, 200,
 			hParentWnd, 0, GetModuleHandle(0), NULL);
 
-		SetProp(hValuesWnd, TEXT("ISSAVE"), IntToPtr(1));
-		SetProp(hValuesWnd, TEXT("PARENT"), hParentWnd);
+		SetProp(hValuesWnd, T("ISSAVE"), IntToPtr(1));
+		SetProp(hValuesWnd, T("PARENT"), hParentWnd);
 
 		char* query8 = new char[strlen(column8) + strlen(tablename8) + strlen(schema8) + 512];
 		sprintf(query8, "select distinct trim(\"%s\") from \"%s\".\"%s\" where typeof(\"%s\") not in ('null', 'blob') and trim(coalesce(\"%s\", '')) <> '' and (?1 is null or \"%s\" like '%%' || ?1 || '%%') order by 1 limit 100",
 					column8, schema8, tablename8, column8, column8, column8);
-		SetProp(hValuesWnd, TEXT("QUERY8"), query8);
+		SetProp(hValuesWnd, T("QUERY8"), query8);
 
-		SetProp(hValuesWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hValuesWnd, GWLP_WNDPROC, (LONG_PTR)cbNewEditDataCombobox));
+		SetProp(hValuesWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hValuesWnd, GWLP_WNDPROC, (LONG_PTR)cbNewEditDataCombobox));
 		SendMessage(hValuesWnd, WM_SETFONT, (LPARAM)hFont, TRUE);
 
 		COMBOBOXINFO ci{0};
 		ci.cbSize = sizeof(COMBOBOXINFO);
 		GetComboBoxInfo(hValuesWnd, &ci);
-		SetProp(ci.hwndItem, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(ci.hwndItem, GWLP_WNDPROC, (LONG_PTR)cbNewEditDataComboboxEdit));
+		SetProp(ci.hwndItem, T("WNDPROC"), (HANDLE)SetWindowLongPtr(ci.hwndItem, GWLP_WNDPROC, (LONG_PTR)cbNewEditDataComboboxEdit));
 
 		if (value16)
 			ComboBox_SetText(hValuesWnd, value16);
@@ -795,26 +798,26 @@ namespace dialogs {
 	LRESULT CALLBACK cbNewEditDataCombobox(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_GETDLGCODE: {
-				return (DLGC_WANTALLKEYS | CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam));
+				return (DLGC_WANTALLKEYS | CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam));
 			}
 			break;
 
 			case WM_DESTROY: {
 				SendMessage(hWnd, CB_SHOWDROPDOWN, 0, 0);
-				if (GetProp(hWnd, TEXT("ISSAVE"))) {
+				if (GetProp(hWnd, T("ISSAVE"))) {
 					int len = GetWindowTextLength(hWnd);
 					TCHAR value16[len + 1]{0};
 					GetWindowText(hWnd, value16, len + 1);
-					SendMessage((HWND)GetProp(hWnd, TEXT("PARENT")), WMU_SET_VALUE, (LPARAM)value16, 0);
+					SendMessage((HWND)GetProp(hWnd, T("PARENT")), WMU_SET_VALUE, (LPARAM)value16, 0);
 				}
 
-				char* query8 = (char*)GetProp(hWnd, TEXT("QUERY8"));
+				char* query8 = (char*)GetProp(hWnd, T("QUERY8"));
 				delete [] query8;
 
-				RemoveProp(hWnd, TEXT("ISSAVE"));
-				RemoveProp(hWnd, TEXT("PARENT"));
-				RemoveProp(hWnd, TEXT("QUERY8"));
-				RemoveProp(hWnd, TEXT("WNDPROC"));
+				RemoveProp(hWnd, T("ISSAVE"));
+				RemoveProp(hWnd, T("PARENT"));
+				RemoveProp(hWnd, T("QUERY8"));
+				RemoveProp(hWnd, T("WNDPROC"));
 			}
 			break;
 
@@ -833,7 +836,7 @@ namespace dialogs {
 				}
 
 				if (wParam == VK_ESCAPE) {
-					RemoveProp(hWnd, TEXT("ISSAVE"));
+					RemoveProp(hWnd, T("ISSAVE"));
 					DestroyWindow(hWnd);
 					return true;
 				}
@@ -854,7 +857,7 @@ namespace dialogs {
 			break;
 
 			case WMU_UPDATE_DATA: {
-				char* query8 = (char*)GetProp(hWnd, TEXT("QUERY8"));
+				char* query8 = (char*)GetProp(hWnd, T("QUERY8"));
 
 				TCHAR value16[256]{0};
 				ComboBox_GetText(hWnd, value16, 255);
@@ -868,7 +871,7 @@ namespace dialogs {
 					pos = _tcslen(value16);
 				ComboBox_ResetContent(hWnd);
 
-				ComboBox_AddString(hWnd, TEXT(""));
+				ComboBox_AddString(hWnd, T(""));
 				sqlite3_stmt* stmt;
 				if (SQLITE_OK == sqlite3_prepare_v2(db, query8, -1, &stmt, 0)) {
 					if (_tcslen(value16) > 0) {
@@ -895,12 +898,12 @@ namespace dialogs {
 			break;
 		}
 
-		return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+		return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 	}
 
 	LRESULT CALLBACK cbNewEditDataComboboxEdit(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		if (msg == WM_GETDLGCODE)
-				return (DLGC_WANTALLKEYS | CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam));
+				return (DLGC_WANTALLKEYS | CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam));
 
 		if (msg == WM_KEYDOWN && (wParam == VK_RETURN || wParam == VK_ESCAPE || (wParam == 0x41 && HIWORD(GetKeyState(VK_CONTROL))))) {
 			SendMessage(GetParent(hWnd), msg, wParam, lParam);
@@ -922,7 +925,7 @@ namespace dialogs {
 			}
 		}
 
-		return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+		return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 	}
 
 	#define SB_EDITADATA_ROW_COUNT  0
@@ -934,15 +937,16 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgEditData (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, DWLP_USER, IDD_EDITDATA);
 				TCHAR* schema16 = utils::getTableName((TCHAR*)lParam, true);
 				TCHAR* tablename16 = utils::getTableName((TCHAR*)lParam);
 
 				char* tablename8 = utils::utf16to8(tablename16);
-				SetProp(hWnd, TEXT("TABLENAME8"), (HANDLE)tablename8);
+				SetProp(hWnd, T("TABLENAME8"), (HANDLE)tablename8);
 
 				char* schema8 = utils::utf16to8(schema16);
-				SetProp(hWnd, TEXT("SCHEMA8"), (HANDLE)schema8);
+				SetProp(hWnd, T("SCHEMA8"), (HANDLE)schema8);
 
 				delete [] tablename16;
 				delete [] schema16;
@@ -950,7 +954,7 @@ namespace dialogs {
 				char query8[MAX_TEXT_LENGTH]{0};
 				sprintf(query8, "explain select * from \"%s\".\"%s\" limit 0", schema8, tablename8);
 				if (sqlite3_exec(db, query8, 0, 0, 0) != SQLITE_OK) {
-					MessageBox(hWnd, TEXT("The table/view doesn't exist"), NULL, MB_OK);
+					MessageBox(hWnd, T("The table/view doesn't exist"), NULL, MB_OK);
 					SendMessage(hWnd, WM_CLOSE, 0, 0);
 					return TRUE;
 				}
@@ -964,7 +968,7 @@ namespace dialogs {
 						isTable = sqlite3_column_int(stmt, 0);
 				}
 				sqlite3_finalize(stmt);
-				SetProp(hWnd, TEXT("ISTABLE"), IntToPtr(+isTable));
+				SetProp(hWnd, T("ISTABLE"), IntToPtr(+isTable));
 
 				bool hasRowid = false;
 				if (isTable) {
@@ -976,7 +980,7 @@ namespace dialogs {
 					hasRowid = SQLITE_OK == sqlite3_prepare_v2(db, query8, -1, &stmt, 0);
 					sqlite3_finalize(stmt);
 				}
-				SetProp(hWnd, TEXT("HASROWID"), IntToPtr(hasRowid));
+				SetProp(hWnd, T("HASROWID"), IntToPtr(hasRowid));
 
 				if (!hasRowid) {
 					sprintf(query8,
@@ -988,9 +992,9 @@ namespace dialogs {
 						sqlite3_bind_text(stmt, 1, schema8, strlen(schema8), SQLITE_TRANSIENT);
 						sqlite3_bind_text(stmt, 2, tablename8, strlen(tablename8), SQLITE_TRANSIENT);
 						if (SQLITE_ROW == sqlite3_step(stmt)) {
-							SetProp(hWnd, TEXT("KEYS8"), strdup((char*)sqlite3_column_text(stmt, 0)));
-							SetProp(hWnd, TEXT("MD5KEYS8"), strdup((char*)sqlite3_column_text(stmt, 1)));
-							SetProp(hWnd, TEXT("KEYCOUNT"), IntToPtr(sqlite3_column_int(stmt, 2)));
+							SetProp(hWnd, T("KEYS8"), strdup((char*)sqlite3_column_text(stmt, 0)));
+							SetProp(hWnd, T("MD5KEYS8"), strdup((char*)sqlite3_column_text(stmt, 1)));
+							SetProp(hWnd, T("KEYCOUNT"), IntToPtr(sqlite3_column_int(stmt, 2)));
 						}
 					} else {
 						sqlite3_finalize(stmt);
@@ -1021,9 +1025,9 @@ namespace dialogs {
 					}
 					sqlite3_finalize(stmt);
 				}
-				SetProp(hWnd, TEXT("CANINSERT"), (HANDLE)canInsert);
-				SetProp(hWnd, TEXT("CANUPDATE"), (HANDLE)canUpdate);
-				SetProp(hWnd, TEXT("CANDELETE"), (HANDLE)canDelete);
+				SetProp(hWnd, T("CANINSERT"), (HANDLE)canInsert);
+				SetProp(hWnd, T("CANUPDATE"), (HANDLE)canUpdate);
+				SetProp(hWnd, T("CANDELETE"), (HANDLE)canDelete);
 
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_ROWS);
 				HWND hHeader = ListView_GetHeader(hListWnd);
@@ -1032,26 +1036,26 @@ namespace dialogs {
 				CreateWindow(WC_LISTBOX, NULL, WS_CHILD, 300, 0, 400, 100, hListWnd, (HMENU)IDC_REFLIST, GetModuleHandle(0), 0);
 				SendMessage(hListWnd, WM_SETFONT, (WPARAM)hFont, false);
 
-				SetProp(hWnd, TEXT("CURRENTROW"), (HANDLE)0);
-				SetProp(hWnd, TEXT("CURRENTCOLUMN"), (HANDLE)0);
+				SetProp(hWnd, T("CURRENTROW"), (HANDLE)0);
+				SetProp(hWnd, T("CURRENTCOLUMN"), (HANDLE)0);
 
 				DWORD tStart = GetTickCount();
 				SendMessage(hWnd, WMU_UPDATE_DATA, 0, 0);
-				SetProp(hWnd, TEXT("FORCEUPDATE"), (HANDLE)(!isTable && (GetTickCount() - tStart < 300)));
+				SetProp(hWnd, T("FORCEUPDATE"), (HANDLE)(!isTable && (GetTickCount() - tStart < 300)));
 
 				int btnCount = 0;
 				TBBUTTON tbButtons [10]{0};
 
 				if (TRUE) {
-					tbButtons[btnCount] = {2, IDM_ROW_REFRESH, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0, (INT_PTR)TEXT("Refresh")};
+					tbButtons[btnCount] = {2, IDM_ROW_REFRESH, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0, (INT_PTR)T("Refresh")};
 					btnCount++;
 				}
 				if (canInsert) {
-					tbButtons[btnCount] = {0, IDM_ROW_ADD, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0, (INT_PTR)TEXT("Add")};
+					tbButtons[btnCount] = {0, IDM_ROW_ADD, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0, (INT_PTR)T("Add")};
 					btnCount++;
 				}
 				if (canDelete) {
-					tbButtons[btnCount] = {1, IDM_ROW_DELETE, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0, (INT_PTR)TEXT("Delete")};
+					tbButtons[btnCount] = {1, IDM_ROW_DELETE, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0, (INT_PTR)T("Delete")};
 					btnCount++;
 				}
 
@@ -1075,7 +1079,7 @@ namespace dialogs {
 				TBBUTTONINFO tbi{0};
 				tbi.cbSize = sizeof(TBBUTTONINFO);
 				tbi.dwMask = TBIF_SIZE;
-				tbi.cx = utils::getTextSize(hToolbarFont, TEXT("Where")).cx + (idc == IDB_TOOLBAR_DATA16 ? 16 : 24) + 2 * LOWORD(SendMessage(hToolbarWnd, TB_GETPADDING, 0, 0));
+				tbi.cx = utils::getTextSize(hToolbarFont, T("Where")).cx + (idc == IDB_TOOLBAR_DATA16 ? 16 : 24) + 2 * LOWORD(SendMessage(hToolbarWnd, TB_GETPADDING, 0, 0));
 				SendMessage(hToolbarWnd, TB_SETBUTTONINFO, IDM_FILTER_TYPE, (LPARAM)&tbi);
 				PostMessage(hWnd, WM_COMMAND, IDM_FILTER_TYPE, 0);
 
@@ -1097,7 +1101,7 @@ namespace dialogs {
 					int* widths = new int[colCount]{0};
 					for (int i = 0; i < colCount; i++)
 						widths[i] = ListView_GetColumnWidth(hListWnd, i);
-					SetProp(hWnd, TEXT("WIDTHS"), (HANDLE)widths);
+					SetProp(hWnd, T("WIDTHS"), (HANDLE)widths);
 
 					bool* generated = new bool[colCount + 1]{0};
 					if (SQLITE_OK == sqlite3_prepare_v2(db, "select instr(lower(type), 'generated always') > 0 from pragma_table_xinfo where schema = ?1 and arg = ?2 order by cid", -1, &stmt, 0)) {
@@ -1109,7 +1113,7 @@ namespace dialogs {
 						}
 					}
 					sqlite3_finalize(stmt);
-					SetProp(hWnd, TEXT("GENERATED"), (HANDLE)generated);
+					SetProp(hWnd, T("GENERATED"), (HANDLE)generated);
 
 					BYTE* decltypes = new BYTE[colCount + 1]{0};
 					char query8[255 + strlen(schema8) + strlen(tablename8)];
@@ -1120,7 +1124,7 @@ namespace dialogs {
 							decltypes[colNo + 1] = dbutils::sqlite3_type(sqlite3_column_decltype(stmt, colNo));
 					}
 					sqlite3_finalize(stmt);
-					SetProp(hWnd, TEXT("DECLTYPES"), (HANDLE)decltypes);
+					SetProp(hWnd, T("DECLTYPES"), (HANDLE)decltypes);
 
 					char** fkSelects = new char*[colCount + 1]{0};
 					int* fkColumns = new int[colCount + 1]{0};
@@ -1146,8 +1150,8 @@ namespace dialogs {
 						}
 					}
 					sqlite3_finalize(stmt);
-					SetProp(hWnd, TEXT("FKSELECTS"), (HANDLE)fkSelects);
-					SetProp(hWnd, TEXT("FKCOLUMNS"), (HANDLE)fkColumns);
+					SetProp(hWnd, T("FKSELECTS"), (HANDLE)fkSelects);
+					SetProp(hWnd, T("FKCOLUMNS"), (HANDLE)fkColumns);
 				}
 
 				HWND hStatusWnd = CreateStatusWindow(WS_CHILD | WS_VISIBLE, NULL, hWnd, IDC_DLG_STATUSBAR);
@@ -1155,8 +1159,8 @@ namespace dialogs {
 				int sizes[5] = {(int)(z * 100), (int)(z * 200), (int)(z * 300), (int)(z * 400), -1};
 				SendMessage(hStatusWnd, SB_SETPARTS, 5, (LPARAM)&sizes);
 
-				SetProp(hWnd, TEXT("TRIGGERMENU"), (HANDLE)CreatePopupMenu());
-				SetProp(hWnd, TEXT("INDEXMENU"), (HANDLE)CreatePopupMenu());
+				SetProp(hWnd, T("TRIGGERMENU"), (HANDLE)CreatePopupMenu());
+				SetProp(hWnd, T("INDEXMENU"), (HANDLE)CreatePopupMenu());
 				SendMessage(hWnd, WMU_UPDATE_META, 0, 0);
 
 				RECT rc;
@@ -1210,50 +1214,50 @@ namespace dialogs {
 			case WMU_UPDATE_DATA: {
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_ROWS);
 				HWND hHeader = ListView_GetHeader(hListWnd);
-				bool isTable = GetProp(hWnd, TEXT("ISTABLE"));
-				bool hasRowid = GetProp(hWnd, TEXT("HASROWID"));
+				bool isTable = GetProp(hWnd, T("ISTABLE"));
+				bool hasRowid = GetProp(hWnd, T("HASROWID"));
 				HWND hFilterWnd = GetDlgItem(GetDlgItem(hWnd, IDC_DLG_TOOLBAR),IDC_DLG_FILTER);
 
 				int size = GetWindowTextLength(hFilterWnd);
 				TCHAR filter16[size + 1]{0};
 				GetWindowText(hFilterWnd, filter16, size + 1);
 
-				SetWindowText(hWnd, TEXT("Fetching data..."));
+				SetWindowText(hWnd, T("Fetching data..."));
 
-				char* tablename8 = (char*)GetProp(hWnd, TEXT("TABLENAME8"));
-				char* schema8 = (char*)GetProp(hWnd, TEXT("SCHEMA8"));
-				char* md5keys = (char*)GetProp(hWnd, TEXT("MD5KEYS8"));
+				char* tablename8 = (char*)GetProp(hWnd, T("TABLENAME8"));
+				char* schema8 = (char*)GetProp(hWnd, T("SCHEMA8"));
+				char* md5keys = (char*)GetProp(hWnd, T("MD5KEYS8"));
 
 				bool isFilter = Toolbar_GetButtonData(GetDlgItem(hWnd, IDC_DLG_TOOLBAR), IDM_FILTER_TYPE) && _tcslen(filter16) > 0;
 
 				TCHAR where16[MAX_TEXT_LENGTH]{0};
-				_tcscat(where16, TEXT("where ("));
+				_tcscat(where16, T("where ("));
 				if (isFilter) {
-					_tcscat(where16, TEXT("0")); // where (0 or col1 = ... or ...);
+					_tcscat(where16, T("0")); // where (0 or col1 = ... or ...);
 					for (int colNo = 1; colNo < Header_GetItemCount(hHeader); colNo++) {
 						TCHAR colname16[256]{0};
 						Header_GetItemText(hHeader, colNo, colname16, 255);
-						_tcscat(where16, TEXT(" or \""));
+						_tcscat(where16, T(" or \""));
 						_tcscat(where16, colname16);
 
 						_tcscat(where16,
-							filter16[0] == TEXT('=') ? TEXT("\" = :filter ") :
-							filter16[0] == TEXT('/') ? TEXT("\" regexp :filter ") :
-							filter16[0] == TEXT('!') ? TEXT("\" not like '%' || :filter || '%' ") :
-							TEXT("\" like '%' || :filter || '%' ")
+							filter16[0] == TEXT('=') ? T("\" = :filter ") :
+							filter16[0] == TEXT('/') ? T("\" regexp :filter ") :
+							filter16[0] == TEXT('!') ? T("\" not like '%' || :filter || '%' ") :
+							T("\" like '%' || :filter || '%' ")
 						);
 					}
 				} else {
-					_tcscat(where16, _tcslen(filter16) ? filter16 : TEXT("1 = 1"));
+					_tcscat(where16, _tcslen(filter16) ? filter16 : T("1 = 1"));
 				}
-				_tcscat(where16, TEXT(") "));
+				_tcscat(where16, T(") "));
 
 				for (int colNo = 1; colNo < Header_GetItemCount(hHeader); colNo++) {
 					HWND hEdit = GetDlgItem(hHeader, IDC_HEADER_EDIT + colNo);
 					if (GetWindowTextLength(hEdit) > 0) {
 						TCHAR colname16[256]{0};
 						Header_GetItemText(hHeader, colNo, colname16, 255);
-						_tcscat(where16, TEXT(" and "));
+						_tcscat(where16, T(" and "));
 						TCHAR* qcolname16 = utils::double_quote(colname16);
 						_tcscat(where16, qcolname16);
 						delete [] qcolname16;
@@ -1261,12 +1265,12 @@ namespace dialogs {
 						TCHAR buf16[2]{0};
 						GetWindowText(hEdit, buf16, 2);
 						_tcscat(where16,
-							buf16[0] == TEXT('=') ? TEXT(" = ? ") :
-							buf16[0] == TEXT('/') ? TEXT(" regexp ? ") :
-							buf16[0] == TEXT('!') ? TEXT(" not like '%' || ? || '%' ") :
-							buf16[0] == TEXT('>') ? TEXT(" > ? ") :
-							buf16[0] == TEXT('<') ? TEXT(" < ? ") :
-							TEXT(" like '%' || ? || '%' ")
+							buf16[0] == TEXT('=') ? T(" = ? ") :
+							buf16[0] == TEXT('/') ? T(" regexp ? ") :
+							buf16[0] == TEXT('!') ? T(" not like '%' || ? || '%' ") :
+							buf16[0] == TEXT('>') ? T(" > ? ") :
+							buf16[0] == TEXT('<') ? T(" < ? ") :
+							T(" like '%' || ? || '%' ")
 						);
 					}
 				}
@@ -1308,7 +1312,7 @@ namespace dialogs {
 					int rowCount = ListView_SetData(hListWnd, stmt, true);
 					ListView_SetColumnWidth(hListWnd, colCount, 0); // last column is rowid
 
-					int* widths = (int*)GetProp(hWnd, TEXT("WIDTHS"));
+					int* widths = (int*)GetProp(hWnd, T("WIDTHS"));
 					for (int i = 0; i < colCount && widths; i++)
 						ListView_SetColumnWidth(hListWnd, i, widths[i]);
 					ShowWindow(hListWnd, SW_SHOW);
@@ -1335,7 +1339,7 @@ namespace dialogs {
 						TCHAR* tablename16 = utils::utf8to16(tablename8);
 						TCHAR* name16 = utils::getFullTableName(schema16, tablename16);
 						_tcsupr(name16);
-						_sntprintf(buf, len, TEXT("%ls %ls [%ls%i rows]"), isTable ? TEXT("Table") : TEXT("View"), _tcscmp(schema16, TEXT("main")) == 0 ? tablename16 : name16, rowCount < 0 ? TEXT("Show only first ") : TEXT(""), abs(rowCount));
+						_sntprintf(buf, len, T("%ls %ls [%ls%i rows]"), isTable ? T("Table") : T("View"), _tcscmp(schema16, T("main")) == 0 ? tablename16 : name16, rowCount < 0 ? T("Show only first ") : T(""), abs(rowCount));
 						delete [] schema16;
 						delete [] tablename16;
 						delete [] name16;
@@ -1346,8 +1350,8 @@ namespace dialogs {
 				}
 				sqlite3_finalize(stmt);
 
-				int currRow = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
-				int currCol = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN"));
+				int currRow = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
+				int currCol = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN"));
 
 				ListView_SetItemState(hListWnd, currRow, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
 				PostMessage(hWnd, WMU_SET_CURRENT_CELL, currRow, currCol);
@@ -1361,14 +1365,14 @@ namespace dialogs {
 
 			case WMU_UPDATE_META: {
 				HWND hStatusWnd = GetDlgItem(hWnd, IDC_DLG_STATUSBAR);
-				bool isTable = GetProp(hWnd, TEXT("ISTABLE"));
-				char* tablename8 = (char*)GetProp(hWnd, TEXT("TABLENAME8"));
-				char* schema8 = (char*)GetProp(hWnd, TEXT("SCHEMA8"));
+				bool isTable = GetProp(hWnd, T("ISTABLE"));
+				char* tablename8 = (char*)GetProp(hWnd, T("TABLENAME8"));
+				char* schema8 = (char*)GetProp(hWnd, T("SCHEMA8"));
 				char* qschema8 = utils::double_quote(schema8);
 				char* qtablename8 = utils::double_quote(tablename8);
 
 				for (int menuNo = 0; menuNo < 2; menuNo++) {
-					HMENU hMenu = (HMENU)GetProp(hWnd, menuNo == 0 ? TEXT("TRIGGERMENU") : TEXT("INDEXMENU"));
+					HMENU hMenu = (HMENU)GetProp(hWnd, menuNo == 0 ? T("TRIGGERMENU") : T("INDEXMENU"));
 					for (int i = 0; i < GetMenuItemCount(hMenu); i++)
 						RemoveMenu(hMenu, 0, MF_BYPOSITION);
 
@@ -1386,7 +1390,7 @@ namespace dialogs {
 						}
 
 						TCHAR count16[32];
-						_sntprintf(count16, 31, menuNo == 0 ? TEXT(" TRIGGERS: %i") : TEXT(" INDEXES: %i"), itemNo);
+						_sntprintf(count16, 31, menuNo == 0 ? T(" TRIGGERS: %i") : T(" INDEXES: %i"), itemNo);
 						SendMessage(hStatusWnd, SB_SETTEXT, menuNo == 0 ? SB_EDITADATA_TRIGGERS : SB_EDITADATA_INDEXES, (LPARAM)count16);
 					}
 					sqlite3_finalize(stmt);
@@ -1399,7 +1403,7 @@ namespace dialogs {
 				if (SQLITE_OK == sqlite3_prepare_v2(db, query8, -1, &stmt, 0)) {
 					sqlite3_step(stmt);
 					TCHAR count16[32];
-					_sntprintf(count16, 31, TEXT(" ROWS: %i"), sqlite3_column_int(stmt, 0));
+					_sntprintf(count16, 31, T(" ROWS: %i"), sqlite3_column_int(stmt, 0));
 					SendMessage(hStatusWnd, SB_SETTEXT, SB_EDITADATA_ROW_COUNT, (LPARAM)count16);
 				}
 				sqlite3_finalize(stmt);
@@ -1447,16 +1451,16 @@ namespace dialogs {
 				RECT rc, rc2;
 
 				// Reset previous position
-				int currRow = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
-				int currCol = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN"));
+				int currRow = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
+				int currCol = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN"));
 				ListView_GetSubItemRect(hListWnd, currRow, currCol, LVIR_BOUNDS, &rc);
 				InvalidateRect(hListWnd, &rc, false);
 
 				currRow = wParam;
 				currCol = lParam;
 
-				SetProp(hWnd, TEXT("CURRENTROW"), IntToPtr(currRow));
-				SetProp(hWnd, TEXT("CURRENTCOLUMN"), IntToPtr(currCol));
+				SetProp(hWnd, T("CURRENTROW"), IntToPtr(currRow));
+				SetProp(hWnd, T("CURRENTCOLUMN"), IntToPtr(currCol));
 
 				ListView_GetSubItemRect(hListWnd, currRow, currCol, LVIR_BOUNDS, &rc);
 				GetClientRect(hListWnd, &rc2);
@@ -1472,7 +1476,7 @@ namespace dialogs {
 
 			case WMU_SYNC_CURRENT_CELL: {
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_ROWS);
-				int currCol = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN"));
+				int currCol = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN"));
 				int rowNo = ListView_GetNextItem(hListWnd, -1, LVNI_SELECTED);
 				SendMessage(hWnd, WMU_SET_CURRENT_CELL, rowNo, currCol);
 			}
@@ -1482,13 +1486,13 @@ namespace dialogs {
 			case WMU_SET_CURRENT_CELL_BLOB:
 			// wParam = text8, lParam = SQLITE_TYPE or 0 (auto for text, integer, float and null)
 			case WMU_SET_CURRENT_CELL_VALUE: {
-				int rowNo = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
-				int colNo = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN"));
-				char* tablename8 = (char*)GetProp(hWnd, TEXT("TABLENAME8"));
-				char* schema8 = (char*)GetProp(hWnd, TEXT("SCHEMA8"));
-				char* md5keys8 = (char*)GetProp(hWnd, TEXT("MD5KEYS8"));
-				bool hasRowid = GetProp(hWnd, TEXT("HASROWID"));
-				byte* decltypes = (byte*)GetProp(hWnd, TEXT("DECLTYPES"));
+				int rowNo = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
+				int colNo = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN"));
+				char* tablename8 = (char*)GetProp(hWnd, T("TABLENAME8"));
+				char* schema8 = (char*)GetProp(hWnd, T("SCHEMA8"));
+				char* md5keys8 = (char*)GetProp(hWnd, T("MD5KEYS8"));
+				bool hasRowid = GetProp(hWnd, T("HASROWID"));
+				byte* decltypes = (byte*)GetProp(hWnd, T("DECLTYPES"));
 
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_ROWS);
 				HWND hHeader = (HWND)ListView_GetHeader(hListWnd);
@@ -1496,10 +1500,10 @@ namespace dialogs {
 				TCHAR column16[256]{0};
 				Header_GetItemText(hHeader, colNo, column16, 255);
 
-				TCHAR*** cache = (TCHAR***)GetProp(hListWnd, TEXT("CACHE"));
-				int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
-				byte* datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
-				unsigned char** blobs = (unsigned char**)GetProp(hListWnd, TEXT("BLOBS"));
+				TCHAR*** cache = (TCHAR***)GetProp(hListWnd, T("CACHE"));
+				int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
+				byte* datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
+				unsigned char** blobs = (unsigned char**)GetProp(hListWnd, T("BLOBS"));
 
 				int _rowNo = resultset[rowNo];
 				TCHAR* rowid16 = cache[_rowNo][colCount - 1];
@@ -1555,7 +1559,7 @@ namespace dialogs {
 				delete [] column8;
 				delete [] rowid8;
 
-				if (GetProp(hWnd, TEXT("FORCEUPDATE")))
+				if (GetProp(hWnd, T("FORCEUPDATE")))
 					SendMessage(hWnd, WMU_UPDATE_DATA, 0, 0);
 			}
 			break;
@@ -1564,10 +1568,10 @@ namespace dialogs {
 			case WMU_EDIT_VALUE: {
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_ROWS);
 				bool withText = wParam != 0;
-				int currRow = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
-				int currCol = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN"));
+				int currRow = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
+				int currCol = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN"));
 
-				bool* generated = (bool*)GetProp(GetParent(hListWnd), TEXT("GENERATED"));
+				bool* generated = (bool*)GetProp(GetParent(hListWnd), T("GENERATED"));
 				bool isGenerated = (generated != NULL) && (generated[currCol] != 0);
 				if (isGenerated)
 					return MessageBeep(0);
@@ -1580,7 +1584,7 @@ namespace dialogs {
 				TCHAR* value16 = new TCHAR[MAX_TEXT_LENGTH + 1];
 				ListView_GetItemText(hListWnd, currRow, currCol, value16, MAX_TEXT_LENGTH);
 
-				if (_tcsstr(value16, TEXT("(BLOB:")) == value16 || currCol < 1) {
+				if (_tcsstr(value16, T("(BLOB:")) == value16 || currCol < 1) {
 					delete [] value16;
 					return true;
 				}
@@ -1601,8 +1605,8 @@ namespace dialogs {
 			// wParam - init text or NULL
 			case WMU_CREATE_VALUE_SELECTOR: {
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_ROWS);
-				int currRow = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
-				int currCol = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN"));
+				int currRow = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
+				int currCol = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN"));
 
 				RECT rc;
 				ListView_GetSubItemRect(hListWnd, currRow, currCol, LVIR_BOUNDS, &rc);
@@ -1611,8 +1615,8 @@ namespace dialogs {
 				ScreenToClient(hWnd, &p);
 				rc = {p.x, p.y, p.x + ListView_GetColumnWidth(hListWnd, currCol), 200};
 
-				char* tablename8 = (char*)GetProp(hWnd, TEXT("TABLENAME8"));
-				char* schema8 = (char*)GetProp(hWnd, TEXT("SCHEMA8"));
+				char* tablename8 = (char*)GetProp(hWnd, T("TABLENAME8"));
+				char* schema8 = (char*)GetProp(hWnd, T("SCHEMA8"));
 
 				TCHAR column16[256]{0};
 				Header_GetItemText(ListView_GetHeader(hListWnd), currCol, column16, 255);
@@ -1620,13 +1624,13 @@ namespace dialogs {
 
 				TCHAR value16[1024]{0};
 				if (wParam) {
-					_sntprintf(value16, 1023, TEXT("%ls"), (TCHAR*)wParam);
+					_sntprintf(value16, 1023, T("%ls"), (TCHAR*)wParam);
 				} else {
 					ListView_GetItemText(hListWnd, currRow, currCol, value16, 1023);
 				}
 
-				SetProp(hWnd, TEXT("VALUEROW"), IntToPtr(currRow));
-				SetProp(hWnd, TEXT("VALUECOLUMN"), IntToPtr(currCol));
+				SetProp(hWnd, T("VALUEROW"), IntToPtr(currRow));
+				SetProp(hWnd, T("VALUECOLUMN"), IntToPtr(currCol));
 
 				createValueSelector(hWnd, &rc, value16, schema8, tablename8, column8);
 				delete [] column8;
@@ -1640,10 +1644,10 @@ namespace dialogs {
 
 			case WM_NOTIFY: {
 				NMHDR* pHdr = (LPNMHDR)lParam;
-				bool hasRowid = GetProp(hWnd, TEXT("HASROWID"));
-				bool canInsert = GetProp(hWnd, TEXT("CANINSERT"));
-				bool canUpdate = GetProp(hWnd, TEXT("CANUPDATE"));
-				bool canDelete = GetProp(hWnd, TEXT("CANDELETE"));
+				bool hasRowid = GetProp(hWnd, T("HASROWID"));
+				bool canInsert = GetProp(hWnd, T("CANINSERT"));
+				bool canUpdate = GetProp(hWnd, T("CANUPDATE"));
+				bool canDelete = GetProp(hWnd, T("CANDELETE"));
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_ROWS);
 
 				if (pHdr->code == LVN_GETDISPINFO && pHdr->hwndFrom == hListWnd) {
@@ -1651,8 +1655,8 @@ namespace dialogs {
 					LV_ITEM* pItem = &(pDispInfo)->item;
 					HWND hListWnd = pHdr->hwndFrom;
 
-					TCHAR*** cache = (TCHAR***)GetProp(hListWnd, TEXT("CACHE"));
-					int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
+					TCHAR*** cache = (TCHAR***)GetProp(hListWnd, T("CACHE"));
+					int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
 					if(cache && resultset && pItem->mask & LVIF_TEXT) {
 						int rowNo = resultset[pItem->iItem];
 						pItem->pszText = cache[rowNo][pItem->iSubItem];
@@ -1682,15 +1686,15 @@ namespace dialogs {
 
 					HWND hHeader = ListView_GetHeader(hListWnd);
 					int colCount = Header_GetItemCount(hHeader);
-					BYTE* datatypes = (BYTE*)GetProp(hListWnd, TEXT("DATATYPES"));
-					int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
+					BYTE* datatypes = (BYTE*)GetProp(hListWnd, T("DATATYPES"));
+					int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
 					int _rowNo = resultset[ia->iItem];
 					BYTE type = datatypes[ia->iSubItem + (colCount - 1) * _rowNo];
 
 					EnableMenuItem(hMenu, IDM_RESULT_VALUE_FILTER, state[type == SQLITE_INTEGER || type == SQLITE_FLOAT || type == SQLITE_TEXT]);
 
 					if (hMenu == hEditDataMenu) {
-						bool* generated = (bool*)GetProp(GetParent(hListWnd), TEXT("GENERATED"));
+						bool* generated = (bool*)GetProp(GetParent(hListWnd), T("GENERATED"));
 						bool isGenerated = (generated != NULL) && (generated[ia->iSubItem] != 0);
 
 						EnableMenuItem(hMenu, IDM_VALUE_EDIT, state[!isGenerated && type != SQLITE_BLOB]);
@@ -1744,14 +1748,14 @@ namespace dialogs {
 					}
 
 					if (pCustomDraw->nmcd.dwDrawStage == (CDDS_ITEMPREPAINT | CDDS_SUBITEM)) {
-						int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
-						byte* datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
+						int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
+						byte* datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
 						int rowNo = pCustomDraw->nmcd.dwItemSpec;
 						int colNo = pCustomDraw->iSubItem;
 						int colCount = Header_GetItemCount(ListView_GetHeader(hListWnd)) - 1;
 
 						bool isSelectedRow = pCustomDraw->nmcd.lItemlParam == 1;
-						bool isCurrCell = rowNo == (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW")) && colNo == (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN")) && (GetFocus() == hListWnd);
+						bool isCurrCell = rowNo == (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW")) && colNo == (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN")) && (GetFocus() == hListWnd);
 
 						pCustomDraw->clrText = isSelectedRow && (!isCurrCell || (isCurrCell && utils::isColorDark(GRIDCOLORS[0]))) ? RGB(255, 255, 255) : RGB(0, 0, 0);
 						pCustomDraw->clrTextBk = isCurrCell ? GRIDCOLORS[0] :
@@ -1775,7 +1779,7 @@ namespace dialogs {
 					if (kd->wVKey == VK_RETURN) {
 						int pos = ListView_GetNextItem(hListWnd, -1, LVNI_SELECTED);
 						if (hListWnd == GetFocus() && pos != -1) {
-							SetProp(hWnd, TEXT("CURRENTROW"), IntToPtr(pos));
+							SetProp(hWnd, T("CURRENTROW"), IntToPtr(pos));
 							PostMessage(hWnd, WM_COMMAND, isAlt ? IDM_VALUE_EDIT : IDM_ROW_EDIT, 0);
 						}
 						return true;
@@ -1800,8 +1804,8 @@ namespace dialogs {
 						return true;
 					}
 
-					int currRow = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
-					int currCol = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN"));
+					int currRow = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
+					int currCol = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN"));
 					bool isValid = currRow >= 0 && currCol > 0;
 
 					if (kd->wVKey == 0x43 && isControl && isValid) { // Ctrl + C
@@ -1892,8 +1896,8 @@ namespace dialogs {
 						SendMessage(hWnd, WM_COMMAND, IDM_ROW_ADD, 0);
 
 					if (canUpdate && kd->wVKey == VK_SPACE && isControl) { // Ctrl + Space
-						int colNo = PtrToInt(GetProp(hWnd, TEXT("CURRENTCOLUMN")));
-						char** fkSelects = (char**)GetProp(hWnd, TEXT("FKSELECTS"));
+						int colNo = PtrToInt(GetProp(hWnd, T("CURRENTCOLUMN")));
+						char** fkSelects = (char**)GetProp(hWnd, T("FKSELECTS"));
 						bool hasFK = fkSelects && colNo != -1 && fkSelects[colNo];
 						SendMessage(hWnd, hasFK ? WMU_OPEN_FK_VALUE_SELECTOR : WMU_CREATE_VALUE_SELECTOR, 0, 0);
 						SetWindowLongPtr(hWnd, DWLP_MSGRESULT, TRUE);
@@ -1910,15 +1914,15 @@ namespace dialogs {
 					if (ia->iSubItem == 0 || ia->iSubItem == Header_GetItemCount(ListView_GetHeader(hListWnd)) - 1)
 						return true;
 
-					SetProp(hWnd, TEXT("CURRENTROW"), IntToPtr(ia->iItem));
-					SetProp(hWnd, TEXT("CURRENTCOLUMN"), IntToPtr(ia->iSubItem));
+					SetProp(hWnd, T("CURRENTROW"), IntToPtr(ia->iItem));
+					SetProp(hWnd, T("CURRENTCOLUMN"), IntToPtr(ia->iSubItem));
 					if (canUpdate)
 						return SendMessage(hWnd, WMU_EDIT_VALUE, 1, 0);
 				}
 
 				// This event is triggered on ListView_SetData too. So ListView is hiding to prevent processing of the notification.
 				if (pHdr->code == HDN_ITEMCHANGED && pHdr->hwndFrom == ListView_GetHeader(hListWnd) && IsWindowVisible(hListWnd)) {
-					int* widths = (int*)GetProp(hWnd, TEXT("WIDTHS"));
+					int* widths = (int*)GetProp(hWnd, T("WIDTHS"));
 					int colNo = ((LPNMHEADER)lParam)->iItem;
 					widths[colNo] = ListView_GetColumnWidth(hListWnd, colNo);
 					SendMessage(hWnd, WMU_UPDATE_COLSIZE, 0, 0);
@@ -1940,7 +1944,7 @@ namespace dialogs {
 					RECT rc, rc2;
 					GetWindowRect(pHdr->hwndFrom, &rc);
 					SendMessage(pHdr->hwndFrom, SB_GETRECT, id, (LPARAM)&rc2);
-					HMENU hMenu = (HMENU)GetProp(hWnd, id == SB_EDITADATA_TRIGGERS ? TEXT("TRIGGERMENU") : id == SB_EDITADATA_INDEXES ? TEXT("INDEXMENU") : 0);
+					HMENU hMenu = (HMENU)GetProp(hWnd, id == SB_EDITADATA_TRIGGERS ? T("TRIGGERMENU") : id == SB_EDITADATA_INDEXES ? T("INDEXMENU") : 0);
 
 					POINT p = {rc.left + rc2.left, rc.top};
 					TrackPopupMenu(hMenu, TPM_RIGHTBUTTON | TPM_BOTTOMALIGN | TPM_LEFTALIGN, p.x, p.y, 0, hWnd, NULL);
@@ -1951,19 +1955,19 @@ namespace dialogs {
 
 			case WM_COMMAND: {
 				WORD cmd = LOWORD(wParam);
-				bool hasRowid = GetProp(hWnd, TEXT("HASROWID"));
-				bool canUpdate = GetProp(hWnd, TEXT("CANUPDATE"));
-				char* md5keys8 = (char*)GetProp(hWnd, TEXT("MD5KEYS8"));
+				bool hasRowid = GetProp(hWnd, T("HASROWID"));
+				bool canUpdate = GetProp(hWnd, T("CANUPDATE"));
+				char* md5keys8 = (char*)GetProp(hWnd, T("MD5KEYS8"));
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_ROWS);
 				HWND hHeader = (HWND)ListView_GetHeader(hListWnd);
 				int colCount = Header_GetItemCount(hHeader);
-				TCHAR*** cache = (TCHAR***)GetProp(hListWnd, TEXT("CACHE"));
-				int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
-				byte* datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
-				unsigned char** blobs = (unsigned char**)GetProp(hListWnd, TEXT("BLOBS"));
+				TCHAR*** cache = (TCHAR***)GetProp(hListWnd, T("CACHE"));
+				int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
+				byte* datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
+				unsigned char** blobs = (unsigned char**)GetProp(hListWnd, T("BLOBS"));
 
-				int currRow = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
-				int currCol = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN"));
+				int currRow = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
+				int currCol = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN"));
 
 				if (cmd == IDC_DLG_CANCEL || cmd == IDCANCEL)
 					SendMessage(hWnd, WM_CLOSE, 0, 0);
@@ -1972,8 +1976,8 @@ namespace dialogs {
 					onListViewMenu(hListWnd, currRow, currCol, cmd, true);
 
 				if (cmd == IDM_VALUE_VIEW) {
-					int rowNo = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
-					int colNo = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN"));
+					int rowNo = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
+					int colNo = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN"));
 
 					TValue value = {0};
 					if (ListView_GetItemValue(hListWnd, rowNo, colNo, &value))
@@ -2014,7 +2018,7 @@ namespace dialogs {
 					TCHAR filter16[] = TEXT("Images (*.jpg, *.gif, *.png, *.bmp)\0*.jpg;*.jpeg;*.gif;*.png;*.bmp\0Text file (*.txt)\0*.txt\0Audio (*.mp3, *.ogg, *.wav)\0*.mp3,*.ogg,*.wav\0Binary(*.bin,*.dat)\0*.bin,*.dat\0All\0*.*\0");
 
 					auto saveToFile = [hWnd] (TCHAR* filepath16, TCHAR* value16, const unsigned char* data, int dataSize, bool isBlob) {
-						FILE* f = _tfopen (filepath16, TEXT("wb"));
+						FILE* f = _tfopen (filepath16, T("wb"));
 						if (f) {
 							if (isBlob) {
 								fwrite(data, dataSize, 1, f);
@@ -2026,7 +2030,7 @@ namespace dialogs {
 
 							fclose(f);
 						} else {
-							MessageBox(hWnd, TEXT("Save to file failed."), TEXT("Error"), MB_OK);
+							MessageBox(hWnd, T("Save to file failed."), T("Error"), MB_OK);
 						}
 					};
 
@@ -2037,13 +2041,13 @@ namespace dialogs {
 
 						SYSTEMTIME st;
 						GetLocalTime(&st);
-						_sntprintf(filepath16, MAX_PATH, TEXT("%ls\\blob-%.2u-%.2u-%.2u.%ls"), TMP_PATH, st.wHour, st.wMinute, st.wSecond, _tcslen(ext16) ? ext16 : TEXT("blob"));
+						_sntprintf(filepath16, MAX_PATH, T("%ls\\blob-%.2u-%.2u-%.2u.%ls"), TMP_PATH, st.wHour, st.wMinute, st.wSecond, _tcslen(ext16) ? ext16 : T("blob"));
 						saveToFile(filepath16, value16, blob + 4, blobSize, isBlob);
 
 						SHELLEXECUTEINFO sei{0};
 						sei.cbSize = sizeof(SHELLEXECUTEINFO);
 						sei.lpFile = filepath16;
-						sei.lpVerb = cmd == IDM_VALUE_FILE_OPEN ? TEXT("open") : TEXT("edit");
+						sei.lpVerb = cmd == IDM_VALUE_FILE_OPEN ? T("open") : T("edit");
 						sei.nShow = SW_SHOW;
 						ShellExecuteEx(&sei);
 					}
@@ -2054,15 +2058,15 @@ namespace dialogs {
 						if (isBlob)
 							utils::detectFileExtension((const char*)blob + 4, blobSize, ext16);
 
-						_sntprintf(filepath16, MAX_PATH, TEXT("blob.%ls"), ext16);
+						_sntprintf(filepath16, MAX_PATH, T("blob.%ls"), ext16);
 						if (utils::saveFile(filepath16, filter16, ext16, hWnd))
 							saveToFile(filepath16, value16, blob + 4, blobSize, isBlob);
 					}
 
 					if (cmd == IDM_VALUE_FILE_SET || cmd == IDM_VALUE_FILE_EDIT) {
 						if ((cmd == IDM_VALUE_FILE_SET && utils::openFile(filepath16, filter16, hWnd)) ||
-							(cmd == IDM_VALUE_FILE_EDIT && IDOK == MessageBox(hWnd, TEXT("Press OK when finished."), TEXT("Info"), MB_OKCANCEL))) {
-							FILE* f = _tfopen (filepath16, TEXT("rb"));
+							(cmd == IDM_VALUE_FILE_EDIT && IDOK == MessageBox(hWnd, T("Press OK when finished."), T("Info"), MB_OKCANCEL))) {
+							FILE* f = _tfopen (filepath16, T("rb"));
 							if (f) {
 								fseek(f, 0L, SEEK_END);
 								long fileSize = ftell(f);
@@ -2075,8 +2079,8 @@ namespace dialogs {
 
 								TCHAR ext16[32]{0};
 								_tsplitpath(filepath16, NULL, NULL, NULL, ext16);
-								bool isTxt = _tcscmp(TEXT(".txt"), ext16) == 0 || _tcscmp(TEXT(".xml"), ext16) == 0 || _tcscmp(TEXT(".json"), ext16) == 0 ||
-									_tcscmp(TEXT(".html"), ext16) == 0 || _tcscmp(TEXT(".yaml"), ext16) == 0 || _tcscmp(TEXT(".sql"), ext16) == 0;
+								bool isTxt = _tcscmp(T(".txt"), ext16) == 0 || _tcscmp(T(".xml"), ext16) == 0 || _tcscmp(T(".json"), ext16) == 0 ||
+									_tcscmp(T(".html"), ext16) == 0 || _tcscmp(T(".yaml"), ext16) == 0 || _tcscmp(T(".sql"), ext16) == 0;
 
 								if (isTxt)
 									SendMessage(hWnd, WMU_SET_CURRENT_CELL_VALUE, (WPARAM)data8, 0);
@@ -2121,7 +2125,7 @@ namespace dialogs {
 					if (!count)
 						return true;
 
-					if (prefs::get("ask-delete") && MessageBox(hWnd, TEXT("Are you sure you want to delete the row? "), TEXT("Delete confirmation"), MB_OKCANCEL) != IDOK)
+					if (prefs::get("ask-delete") && MessageBox(hWnd, T("Are you sure you want to delete the row? "), T("Delete confirmation"), MB_OKCANCEL) != IDOK)
 						return true;
 
 					char placeholders8[count * 2]{0}; // count = 3 => ?, ?, ?
@@ -2129,10 +2133,10 @@ namespace dialogs {
 						placeholders8[i] = i % 2 ? ',' : '?';
 					placeholders8[count * 2 - 1] = '\0';
 
-					TCHAR*** cache = (TCHAR***)GetProp(hListWnd, TEXT("CACHE"));
-					int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
-					char* tablename8 = (char*)GetProp(hWnd, TEXT("TABLENAME8"));
-					char* schema8 = (char*)GetProp(hWnd, TEXT("SCHEMA8"));
+					TCHAR*** cache = (TCHAR***)GetProp(hListWnd, T("CACHE"));
+					int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
+					char* tablename8 = (char*)GetProp(hWnd, T("TABLENAME8"));
+					char* schema8 = (char*)GetProp(hWnd, T("SCHEMA8"));
 
 					char sql8[1024 + strlen(tablename8) + strlen(schema8) + (hasRowid ? 0 : strlen(md5keys8)) + count * 2]{0};
 					sprintf(sql8, "delete from \"%s\".\"%s\" where %s in (%s)", schema8, tablename8, hasRowid ? "rowid" : md5keys8,  placeholders8);
@@ -2170,12 +2174,12 @@ namespace dialogs {
 						int _rowNo = resultset[pos];
 						TCHAR* rowid16 = cache[_rowNo][colCount - 1];
 						if (_tcslen(ids16))
-							_tcscat(ids16, TEXT(","));
+							_tcscat(ids16, T(","));
 						_tcscat(ids16, rowid16);
 					}
 
-					char* tablename8 = (char*)GetProp(hWnd, TEXT("TABLENAME8"));
-					char* schema8 = (char*)GetProp(hWnd, TEXT("SCHEMA8"));
+					char* tablename8 = (char*)GetProp(hWnd, T("TABLENAME8"));
+					char* schema8 = (char*)GetProp(hWnd, T("SCHEMA8"));
 					char* ids8 = utils::utf16to8(ids16);
 
 					char sql8[1024 + 2 * strlen(schema8) + 2 * strlen(tablename8) + (hasRowid ? 0 : strlen(md5keys8))]{0};
@@ -2198,7 +2202,7 @@ namespace dialogs {
 					HWND hToolbarWnd = GetDlgItem(hWnd, IDC_DLG_TOOLBAR);
 					bool isFilter = !Toolbar_GetButtonData(hToolbarWnd, IDM_FILTER_TYPE);
 					TCHAR title16[10]{0};
-					_tcscpy(title16, isFilter ? TEXT("Filter"): TEXT("Where"));
+					_tcscpy(title16, isFilter ? T("Filter"): T("Where"));
 
 					TBBUTTONINFO tbi{0};
 					tbi.cbSize = sizeof(TBBUTTONINFO);
@@ -2218,18 +2222,18 @@ namespace dialogs {
 
 				if ((wParam >= IDM_MENU_TRIGGER && wParam < IDM_MENU_TRIGGER + 50) ||(wParam >= IDM_MENU_INDEX && wParam < IDM_MENU_INDEX + 50)) {
 					bool isTrigger = wParam >= IDM_MENU_TRIGGER && wParam < IDM_MENU_TRIGGER + 50;
-					HMENU hMenu = (HMENU)GetProp(hWnd, isTrigger ? TEXT("TRIGGERMENU") : TEXT("INDEXMENU"));
+					HMENU hMenu = (HMENU)GetProp(hWnd, isTrigger ? T("TRIGGERMENU") : T("INDEXMENU"));
 					TCHAR name16[255];
 					GetMenuString(hMenu, wParam, name16, 255, MF_BYCOMMAND);
 
-					char* schema8 = (char*)GetProp(hWnd, TEXT("SCHEMA8"));
+					char* schema8 = (char*)GetProp(hWnd, T("SCHEMA8"));
 					TCHAR* schema16 = utils::utf8to16(schema8);
 					TCHAR* fullname16 = utils::getFullTableName(schema16, name16);
 					delete [] schema16;
 
 					int len = _tcslen(fullname16) + 2;
 					TCHAR buf16[len + 1];
-					_sntprintf(buf16, len, TEXT(" %ls"), fullname16);
+					_sntprintf(buf16, len, T(" %ls"), fullname16);
 					buf16[0] = MAKEWORD(1, isTrigger ? TRIGGER : INDEX); // view
 					DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_ADDVIEWEDIT), hWnd, (DLGPROC)cbDlgAddViewEdit, (LPARAM)buf16);
 					delete [] fullname16;
@@ -2247,76 +2251,76 @@ namespace dialogs {
 
 				HWND hValueWnd = FindWindowEx(hListWnd, 0, WC_EDIT, 0);
 				if (hValueWnd)
-					SetProp(hValueWnd, TEXT("ISCHANGED"), 0);
+					SetProp(hValueWnd, T("ISCHANGED"), 0);
 
-				char* tablename8 = (char*)GetProp(hWnd, TEXT("TABLENAME8"));
+				char* tablename8 = (char*)GetProp(hWnd, T("TABLENAME8"));
 				delete [] tablename8;
-				RemoveProp(hWnd, TEXT("TABLENAME8"));
+				RemoveProp(hWnd, T("TABLENAME8"));
 
-				char* schema8 = (char*)GetProp(hWnd, TEXT("SCHEMA8"));
+				char* schema8 = (char*)GetProp(hWnd, T("SCHEMA8"));
 				delete [] schema8;
-				RemoveProp(hWnd, TEXT("SCHEMA8"));
+				RemoveProp(hWnd, T("SCHEMA8"));
 
-				bool* generated = (bool*)GetProp(hWnd, TEXT("GENERATED"));
+				bool* generated = (bool*)GetProp(hWnd, T("GENERATED"));
 				if (generated != NULL) {
 					delete [] generated;
-					RemoveProp(hWnd, TEXT("GENERATED"));
+					RemoveProp(hWnd, T("GENERATED"));
 				}
 
-				int* widths = (int*)GetProp(hWnd, TEXT("WIDTHS"));
+				int* widths = (int*)GetProp(hWnd, T("WIDTHS"));
 				if (widths != NULL) {
 					delete [] widths;
-					RemoveProp(hWnd, TEXT("WIDTHS"));
+					RemoveProp(hWnd, T("WIDTHS"));
 				}
 
-				BYTE* decltypes = (BYTE*)GetProp(hWnd, TEXT("DECLTYPES"));
+				BYTE* decltypes = (BYTE*)GetProp(hWnd, T("DECLTYPES"));
 				if (decltypes != NULL) {
 					delete [] decltypes;
-					RemoveProp(hWnd, TEXT("DECLTYPES"));
+					RemoveProp(hWnd, T("DECLTYPES"));
 				}
 
-				int* fkColumns = (int*)GetProp(hWnd, TEXT("FKCOLUMNS"));
+				int* fkColumns = (int*)GetProp(hWnd, T("FKCOLUMNS"));
 				if (fkColumns != NULL) {
 					delete [] fkColumns;
-					RemoveProp(hWnd, TEXT("FKCOLUMNS"));
+					RemoveProp(hWnd, T("FKCOLUMNS"));
 				}
 
-				char** fkSelects = (char**)GetProp(hWnd, TEXT("FKSELECTS"));
+				char** fkSelects = (char**)GetProp(hWnd, T("FKSELECTS"));
 				if (fkSelects != NULL) {
 					for(int colNo = 0; colNo < colCount; colNo++) {
 						if (fkSelects[colNo + 1])
 							delete [] fkSelects[colNo + 1];
 					}
 					delete [] fkSelects;
-					RemoveProp(hWnd, TEXT("FKSELECTS"));
+					RemoveProp(hWnd, T("FKSELECTS"));
 				}
 
-				DestroyMenu((HMENU)GetProp(hWnd, TEXT("TRIGGERMENU")));
-				DestroyMenu((HMENU)GetProp(hWnd, TEXT("INDEXMENU")));
+				DestroyMenu((HMENU)GetProp(hWnd, T("TRIGGERMENU")));
+				DestroyMenu((HMENU)GetProp(hWnd, T("INDEXMENU")));
 
-				RemoveProp(hWnd, TEXT("ISTABLE"));
-				RemoveProp(hWnd, TEXT("HASROWID"));
-				RemoveProp(hWnd, TEXT("CANINSERT"));
-				RemoveProp(hWnd, TEXT("CANUPDATE"));
-				RemoveProp(hWnd, TEXT("CANDELETE"));
-				RemoveProp(hWnd, TEXT("KEYCOUNT"));
-				RemoveProp(hWnd, TEXT("FORCEUPDATE"));
+				RemoveProp(hWnd, T("ISTABLE"));
+				RemoveProp(hWnd, T("HASROWID"));
+				RemoveProp(hWnd, T("CANINSERT"));
+				RemoveProp(hWnd, T("CANUPDATE"));
+				RemoveProp(hWnd, T("CANDELETE"));
+				RemoveProp(hWnd, T("KEYCOUNT"));
+				RemoveProp(hWnd, T("FORCEUPDATE"));
 
-				RemoveProp(hWnd, TEXT("CURRENTROW"));
-				RemoveProp(hWnd, TEXT("CURRENTCOLUMN"));
+				RemoveProp(hWnd, T("CURRENTROW"));
+				RemoveProp(hWnd, T("CURRENTCOLUMN"));
 
-				RemoveProp(hWnd, TEXT("TRIGGERMENU"));
-				RemoveProp(hWnd, TEXT("INDEXMENU"));
+				RemoveProp(hWnd, T("TRIGGERMENU"));
+				RemoveProp(hWnd, T("INDEXMENU"));
 
-				char* keys = (char*)GetProp(hWnd, TEXT("KEYS8"));
+				char* keys = (char*)GetProp(hWnd, T("KEYS8"));
 				if (keys)
 					delete [] keys;
-				RemoveProp(hWnd, TEXT("KEYS8"));
+				RemoveProp(hWnd, T("KEYS8"));
 
-				char* md5keys8 = (char*)GetProp(hWnd, TEXT("MD5KEYS8"));
+				char* md5keys8 = (char*)GetProp(hWnd, T("MD5KEYS8"));
 				if (md5keys8 != NULL) {
 					delete [] md5keys8;
-					RemoveProp(hWnd, TEXT("MD5KEYS8"));
+					RemoveProp(hWnd, T("MD5KEYS8"));
 				}
 
 				EndDialog(hWnd, DLG_CANCEL);
@@ -2333,6 +2337,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgFKSelector (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, lParam);
 
 				HWND hParentDlg = (HWND)lParam;
@@ -2340,19 +2345,19 @@ namespace dialogs {
 
 				HWND hEditDataDlg = idc == IDD_EDITDATA ? hParentDlg : GetWindow(hParentDlg, GW_OWNER);
 				if (GetWindowLongPtr(hEditDataDlg, DWLP_USER) != IDD_EDITDATA) {
-					MessageBox(hWnd, TEXT("Internal error"), 0, MB_OK);
+					MessageBox(hWnd, T("Internal error"), 0, MB_OK);
 					return EndDialog(hWnd, DLG_CANCEL);
 				}
 
-				int colNo = (int)(LONG_PTR)GetProp(hParentDlg, TEXT("CURRENTCOLUMN"));
-				char** fkSelects = (char**)GetProp(hEditDataDlg, TEXT("FKSELECTS"));
-				int* fkColumns = (int*)GetProp(hEditDataDlg, TEXT("FKCOLUMNS"));
+				int colNo = (int)(LONG_PTR)GetProp(hParentDlg, T("CURRENTCOLUMN"));
+				char** fkSelects = (char**)GetProp(hEditDataDlg, T("FKSELECTS"));
+				int* fkColumns = (int*)GetProp(hEditDataDlg, T("FKCOLUMNS"));
 				if (colNo == -1 || fkSelects[colNo] == 0)
 					return EndDialog(hWnd, DLG_CANCEL);
 
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_ROWS);
 				SendMessage(hListWnd, WM_SETFONT, (WPARAM)hFont, FALSE);
-				SetProp(hWnd, TEXT("KEYCOLUMN"), IntToPtr(fkColumns[colNo] + 1));
+				SetProp(hWnd, T("KEYCOLUMN"), IntToPtr(fkColumns[colNo] + 1));
 
 				sqlite3_stmt* stmt;
 				if (SQLITE_OK == sqlite3_prepare_v2(db, fkSelects[colNo], -1, &stmt, 0))
@@ -2362,12 +2367,12 @@ namespace dialogs {
 				TCHAR value16[1024] {0};
 				if (idc == IDD_EDITDATA) {
 					HWND hParentListWnd = GetDlgItem(hParentDlg, IDC_DLG_ROWS);
-					int rowNo = (int)(LONG_PTR)GetProp(hParentDlg, TEXT("CURRENTROW"));
+					int rowNo = (int)(LONG_PTR)GetProp(hParentDlg, T("CURRENTROW"));
 					ListView_GetItemText(hParentListWnd, rowNo, colNo, value16, 1023);
 				}
 
 				if (idc == IDD_ROW) {
-					HWND hEdit = (HWND)GetProp(hParentDlg, TEXT("CURRENTEDIT"));
+					HWND hEdit = (HWND)GetProp(hParentDlg, T("CURRENTEDIT"));
 					GetWindowText(hEdit, value16, 1023);
 				}
 
@@ -2397,7 +2402,7 @@ namespace dialogs {
 
 			case WMU_SET_VALUE: {
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_ROWS);
-				int colNo = (int)(LONG_PTR)GetProp(hWnd, TEXT("KEYCOLUMN"));
+				int colNo = (int)(LONG_PTR)GetProp(hWnd, T("KEYCOLUMN"));
 				int rowNo = ListView_GetNextItem(hListWnd, -1, LVNI_SELECTED);
 				if (rowNo == -1) {
 					EndDialog(hWnd, DLG_CANCEL);
@@ -2415,7 +2420,7 @@ namespace dialogs {
 				}
 
 				if (GetWindowLongPtr(hParentDlg, DWLP_USER) == IDD_ROW) {
-					HWND hEdit = (HWND)GetProp(hParentDlg, TEXT("CURRENTEDIT"));
+					HWND hEdit = (HWND)GetProp(hParentDlg, T("CURRENTEDIT"));
 					SetWindowText(hEdit, value16);
 				}
 
@@ -2450,7 +2455,7 @@ namespace dialogs {
 						result = CDRF_NOTIFYSUBITEMDRAW | CDRF_NEWFONT;
 
 					if (pCustomDraw->nmcd.dwDrawStage == (CDDS_ITEMPREPAINT | CDDS_SUBITEM)) {
-						int colNo = (int)(LONG_PTR)GetProp(hWnd, TEXT("KEYCOLUMN"));
+						int colNo = (int)(LONG_PTR)GetProp(hWnd, T("KEYCOLUMN"));
 						pCustomDraw->clrTextBk = colNo == pCustomDraw->iSubItem ? RGB(255, 255, 225) : RGB(255, 255, 255);
 						result = CDRF_DODEFAULT;
 					}
@@ -2481,7 +2486,7 @@ namespace dialogs {
 			break;
 
 			case WM_CLOSE: {
-				RemoveProp(hWnd, TEXT("KEYCOLUMN"));
+				RemoveProp(hWnd, T("KEYCOLUMN"));
 				EndDialog(hWnd, DLG_CANCEL);
 			}
 			break;
@@ -2494,6 +2499,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgValueEditor (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, lParam);
 				HWND hEditorWnd = GetDlgItem(hWnd, IDC_DLG_EDITOR);
 				setEditorFont(hEditorWnd);
@@ -2566,15 +2572,16 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgValueViewer (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				HWND hPreviewWnd = CreateWindow(WC_STATIC, NULL, WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | SS_CENTER | SS_CENTERIMAGE, 0, 0, 100, 100, hWnd, (HMENU)IDC_PREVIEW, GetModuleHandle(0), NULL);
-				SetProp(hPreviewWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hPreviewWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewValueViewer));
-				SetProp(hPreviewWnd, TEXT("INFO"), (HANDLE)(new TCHAR[255]));
-				SetProp(hPreviewWnd, TEXT("EXT"), (HANDLE)(new TCHAR[32]));
+				SetProp(hPreviewWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hPreviewWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewValueViewer));
+				SetProp(hPreviewWnd, T("INFO"), (HANDLE)(new TCHAR[255]));
+				SetProp(hPreviewWnd, T("EXT"), (HANDLE)(new TCHAR[32]));
 
 				TValue* value = (TValue*)lParam;
-				SetProp(hPreviewWnd, TEXT("DATA"), (HANDLE)value->data);
-				SetProp(hPreviewWnd, TEXT("DATATYPE"), IntToPtr(value->dataType));
-				SetProp(hPreviewWnd, TEXT("DATALEN"), IntToPtr(value->dataLen));
+				SetProp(hPreviewWnd, T("DATA"), (HANDLE)value->data);
+				SetProp(hPreviewWnd, T("DATATYPE"), IntToPtr(value->dataType));
+				SetProp(hPreviewWnd, T("DATALEN"), IntToPtr(value->dataLen));
 
 				SendMessage(hPreviewWnd, WM_SETFONT, (LPARAM)hFont, 0);
 				CreateWindowEx(WS_EX_TOPMOST, WC_STATIC, NULL, WS_VISIBLE | WS_CHILD | SS_CENTER | SS_CENTERIMAGE | SS_NOTIFY, 20, 20, 100, 100, hPreviewWnd, (HMENU)IDC_PREVIEW_INFO, GetModuleHandle(0), NULL);
@@ -2627,7 +2634,7 @@ namespace dialogs {
 				WORD w = LOWORD(lParam);
 				WORD h = HIWORD(lParam);
 
-				HWND hPluginWnd = (HWND)GetProp(hWnd, TEXT("PLUGINWND"));
+				HWND hPluginWnd = (HWND)GetProp(hWnd, T("PLUGINWND"));
 				if (hPluginWnd) {
 					SetWindowPos(hPluginWnd, 0, 0, 0, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
 					SendMessage(hPluginWnd, WM_SIZE, wParam, lParam);
@@ -2649,13 +2656,13 @@ namespace dialogs {
 			break;
 
 			case WM_DESTROY: {
-				TCHAR* info16 = (TCHAR*)GetProp(hWnd, TEXT("INFO"));
+				TCHAR* info16 = (TCHAR*)GetProp(hWnd, T("INFO"));
 				delete [] info16;
-				RemoveProp(hWnd, TEXT("INFO"));
+				RemoveProp(hWnd, T("INFO"));
 
-				TCHAR* ext16 = (TCHAR*)GetProp(hWnd, TEXT("EXT"));
+				TCHAR* ext16 = (TCHAR*)GetProp(hWnd, T("EXT"));
 				delete [] ext16;
-				RemoveProp(hWnd, TEXT("EXT"));
+				RemoveProp(hWnd, T("EXT"));
 
 				HWND hParentWnd = GetAncestor(hWnd, GA_ROOT);
 				SendMessage(hWnd, WMU_RESET_PREVIEW, 0, 0);
@@ -2675,28 +2682,28 @@ namespace dialogs {
 				}
 
 				if (cmd == IDM_PREVIEW_TO_FILE || cmd == IDM_PREVIEW_AS_FILE) {
-					TCHAR* ext16 = (TCHAR*)GetProp(hWnd, TEXT("EXT"));
-					const unsigned char* data = (const unsigned char*)GetProp(hWnd, TEXT("DATA"));
-					int dataType = PtrToInt(GetProp(hWnd, TEXT("DATATYPE")));
-					int dataLen = PtrToInt(GetProp(hWnd, TEXT("DATALEN")));
+					TCHAR* ext16 = (TCHAR*)GetProp(hWnd, T("EXT"));
+					const unsigned char* data = (const unsigned char*)GetProp(hWnd, T("DATA"));
+					int dataType = PtrToInt(GetProp(hWnd, T("DATATYPE")));
+					int dataLen = PtrToInt(GetProp(hWnd, T("DATALEN")));
 
 					TCHAR path16[MAX_PATH + 1] {0};
 					if (cmd == IDM_PREVIEW_TO_FILE) {
-						_sntprintf(path16, MAX_PATH, TEXT("file.%ls"), _tcslen(ext16) ? ext16 : TEXT("blob"));
-						if (!utils::saveFile(path16, TEXT("All\0*.*\0"), ext16, hWnd))
+						_sntprintf(path16, MAX_PATH, T("file.%ls"), _tcslen(ext16) ? ext16 : T("blob"));
+						if (!utils::saveFile(path16, T("All\0*.*\0"), ext16, hWnd))
 							return false;
 					} else {
 						SYSTEMTIME st;
 						GetLocalTime(&st);
-						_sntprintf(path16, MAX_PATH, TEXT("%ls\\blob-%.2u-%.2u-%.2u.%ls"), TMP_PATH, st.wHour, st.wMinute, st.wSecond, _tcslen(ext16) ? ext16 : TEXT("blob"));
+						_sntprintf(path16, MAX_PATH, T("%ls\\blob-%.2u-%.2u-%.2u.%ls"), TMP_PATH, st.wHour, st.wMinute, st.wSecond, _tcslen(ext16) ? ext16 : T("blob"));
 					}
 
 					if (dataType == SQLITE_BLOB) {
-						FILE* f = _tfopen(path16, TEXT("wb"));
+						FILE* f = _tfopen(path16, T("wb"));
 						fwrite(data, dataLen, 1, f);
 						fclose(f);
 					} else {
-						FILE* f = _tfopen(path16, TEXT("wb, ccs=UTF-8"));
+						FILE* f = _tfopen(path16, T("wb, ccs=UTF-8"));
 						char* text8 = utils::utf16to8((TCHAR*)data);
 						fwrite(text8, strlen(text8), 1, f);
 						delete [] text8;
@@ -2713,21 +2720,21 @@ namespace dialogs {
 				}
 
 				if (cmd == IDM_PREVIEW_SWITCH_PLUGIN) {
-					SetProp(hWnd, TEXT("SWITCH"), IntToPtr(1));
+					SetProp(hWnd, T("SWITCH"), IntToPtr(1));
 					SendMessage(hWnd, WMU_UPDATE_PREVIEW, 0, 0);
 				}
 			}
 			break;
 
 			case WMU_RESET_PREVIEW: {
-				HWND hPluginWnd = (HWND)GetProp(hWnd, TEXT("PLUGINWND"));
-				int pluginNo = PtrToInt(GetProp(hWnd, TEXT("PLUGINNO")));
+				HWND hPluginWnd = (HWND)GetProp(hWnd, T("PLUGINWND"));
+				int pluginNo = PtrToInt(GetProp(hWnd, T("PLUGINNO")));
 				if (hPluginWnd)
 					plugins[pluginNo].close(hPluginWnd);
 
-				RemoveProp(hWnd, TEXT("PLUGINWND"));
-				if(!GetProp(hWnd, TEXT("SWITCH")))
-					RemoveProp(hWnd, TEXT("PLUGINNO"));
+				RemoveProp(hWnd, T("PLUGINWND"));
+				if(!GetProp(hWnd, T("SWITCH")))
+					RemoveProp(hWnd, T("PLUGINNO"));
 
 				HWND hInfoWnd = GetDlgItem(hWnd, IDC_PREVIEW_INFO);
 				ShowWindow(hInfoWnd, SW_HIDE);
@@ -2739,26 +2746,26 @@ namespace dialogs {
 				SendMessage(hWnd, WMU_RESET_PREVIEW, 0, 0);
 
 
-				bool isSwitch = PtrToInt(GetProp(hWnd, TEXT("SWITCH")));
-				RemoveProp(hWnd, TEXT("SWITCH"));
+				bool isSwitch = PtrToInt(GetProp(hWnd, T("SWITCH")));
+				RemoveProp(hWnd, T("SWITCH"));
 
 				HWND hInfoWnd = GetDlgItem(hWnd, IDC_PREVIEW_INFO);
 				ShowWindow(hInfoWnd, SW_HIDE);
 
-				const unsigned char* data = (const unsigned char*)GetProp(hWnd, TEXT("DATA"));
-				int dataType = PtrToInt(GetProp(hWnd, TEXT("DATATYPE")));
-				int dataLen = PtrToInt(GetProp(hWnd, TEXT("DATALEN")));
+				const unsigned char* data = (const unsigned char*)GetProp(hWnd, T("DATA"));
+				int dataType = PtrToInt(GetProp(hWnd, T("DATATYPE")));
+				int dataLen = PtrToInt(GetProp(hWnd, T("DATALEN")));
 
 				if (dataType == SQLITE_NULL) {
-					SetWindowText(hWnd, TEXT("The value is NULL"));
+					SetWindowText(hWnd, T("The value is NULL"));
 					return 0;
 				}
 
 				TCHAR infoText16[255] = {0x25B2, 0};
-				TCHAR* info16 = (TCHAR*)GetProp(hWnd, TEXT("INFO"));
-				TCHAR* ext16 = (TCHAR*)GetProp(hWnd, TEXT("EXT"));
+				TCHAR* info16 = (TCHAR*)GetProp(hWnd, T("INFO"));
+				TCHAR* ext16 = (TCHAR*)GetProp(hWnd, T("EXT"));
 
-				int pluginNo = isSwitch ? PtrToInt(GetProp(hWnd, TEXT("PLUGINNO"))) : -1;
+				int pluginNo = isSwitch ? PtrToInt(GetProp(hWnd, T("PLUGINNO"))) : -1;
 				for (int i = pluginNo + 1; i <= MAX_PLUGIN_COUNT + pluginNo; i++) {
 					TPlugin plugin = plugins[i % MAX_PLUGIN_COUNT];
 					if (plugin.hModule && plugin.type == ADDON_VALUE_VIEWER) {
@@ -2767,11 +2774,11 @@ namespace dialogs {
 						HWND hPluginWnd = plugin.view(hWnd, data, dataLen, dataType, info16, ext16);
 						if (hPluginWnd) {
 							pluginNo = i % MAX_PLUGIN_COUNT;
-							SetProp(hWnd, TEXT("PLUGINWND"), hPluginWnd);
-							SetProp(hWnd, TEXT("PLUGINNO"), IntToPtr(pluginNo));
+							SetProp(hWnd, T("PLUGINWND"), hPluginWnd);
+							SetProp(hWnd, T("PLUGINNO"), IntToPtr(pluginNo));
 
 							if (_tcslen(info16)) {
-								_tcscat(infoText16, TEXT(" "));
+								_tcscat(infoText16, T(" "));
 								_tcscat(infoText16, info16);
 							}
 							ShowWindow(hInfoWnd, SW_SHOW);
@@ -2781,7 +2788,7 @@ namespace dialogs {
 					}
 				}
 
-				SetWindowText(hWnd, pluginNo == -1 ? TEXT("No matched plugin found") : NULL);
+				SetWindowText(hWnd, pluginNo == -1 ? T("No matched plugin found") : NULL);
 				SetWindowText(hInfoWnd, infoText16);
 
 				RECT rc;
@@ -2791,13 +2798,14 @@ namespace dialogs {
 			}
 		}
 
-		return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+		return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 	}
 
 	// USERDATA = (mode, colCount)
 	BOOL CALLBACK cbDlgRow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, DWLP_USER, IDD_ROW);
 
 				int mode = LOWORD(lParam);
@@ -2807,7 +2815,7 @@ namespace dialogs {
 				int colCount = Header_GetItemCount(hHeader) - !isResultWnd;
 
 				int currRow = ListView_GetNextItem(hListWnd, -1, LVNI_SELECTED);
-				SetProp(hWnd, TEXT("CURRENTROW"), IntToPtr(currRow));
+				SetProp(hWnd, T("CURRENTROW"), IntToPtr(currRow));
 
 				if (!hHeader || !colCount)
 					EndDialog(hWnd, DLG_CANCEL);
@@ -2819,18 +2827,18 @@ namespace dialogs {
 
 					CreateWindow(WC_STATIC, colName, WS_VISIBLE | WS_CHILD | SS_RIGHT, 0, 0, 0, 0, hColumnsWnd, (HMENU)IntToPtr(IDC_ROW_LABEL + colNo), GetModuleHandle(0), 0);
 					HWND hEdit = CreateWindowEx(WS_EX_CLIENTEDGE, WC_EDIT, NULL, WS_VISIBLE | WS_CHILD | WS_TABSTOP | WS_CLIPSIBLINGS | ES_AUTOHSCROLL | (mode == ROW_VIEW ? ES_READONLY : 0), 0, 0, 0, 0, hColumnsWnd, (HMENU)IntToPtr(IDC_ROW_EDIT + colNo), GetModuleHandle(0), 0);
-					CreateWindow(WC_BUTTON, TEXT("..."), WS_VISIBLE | WS_CHILD, 0, 0, 0, 0, hColumnsWnd, (HMENU)IntToPtr(IDC_ROW_SWITCH + colNo), GetModuleHandle(0), 0);
+					CreateWindow(WC_BUTTON, T("..."), WS_VISIBLE | WS_CHILD, 0, 0, 0, 0, hColumnsWnd, (HMENU)IntToPtr(IDC_ROW_SWITCH + colNo), GetModuleHandle(0), 0);
 
-					SetProp(hEdit, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)cbNewRowEdit));
+					SetProp(hEdit, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)cbNewRowEdit));
 				}
 				EnumChildWindows(hWnd, (WNDENUMPROC)cbEnumChildren, (LPARAM)ACTION_SETPARENTFONT);
-				SetProp(hColumnsWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hColumnsWnd, GWLP_WNDPROC, (LONG_PTR)cbNewScroll));
+				SetProp(hColumnsWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hColumnsWnd, GWLP_WNDPROC, (LONG_PTR)cbNewScroll));
 
 				if (mode == ROW_ADD) {
-					SetWindowText(hWnd, TEXT("Add row"));
+					SetWindowText(hWnd, T("Add row"));
 					HWND hParentDlg = GetAncestor(hListWnd, GA_ROOT);
-					const char* tablename8 = (const char*)GetProp(hParentDlg, TEXT("TABLENAME8"));
-					const char* schema8 = (const char*)GetProp(hParentDlg, TEXT("SCHEMA8"));
+					const char* tablename8 = (const char*)GetProp(hParentDlg, T("TABLENAME8"));
+					const char* schema8 = (const char*)GetProp(hParentDlg, T("SCHEMA8"));
 
 					sqlite3_stmt* stmt;
 					if (SQLITE_OK == sqlite3_prepare_v2(db,
@@ -2866,7 +2874,7 @@ namespace dialogs {
 				}
 
 				HWND hOkBtn = GetDlgItem(hWnd, IDC_DLG_OK);
-				SetWindowText(hOkBtn, mode == ROW_ADD ? TEXT("Save and New") : mode == ROW_EDIT ? TEXT("Save and Next") : TEXT("Next"));
+				SetWindowText(hOkBtn, mode == ROW_ADD ? T("Save and New") : mode == ROW_EDIT ? T("Save and Next") : T("Next"));
 				if (mode != ROW_VIEW) {
 					POINTFLOAT s = utils::getDlgScale(hWnd);
 
@@ -2882,13 +2890,13 @@ namespace dialogs {
 				}
 
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, MAKELPARAM(mode, colCount));
-				SetProp(hWnd, TEXT("LISTVIEW"), hListWnd);
+				SetProp(hWnd, T("LISTVIEW"), hListWnd);
 
 				if (mode == ROW_ADD) {
-					bool* generated = (bool*)GetProp(GetParent(hListWnd), TEXT("GENERATED"));
+					bool* generated = (bool*)GetProp(GetParent(hListWnd), T("GENERATED"));
 					for (int i = 0; (i < colCount) && (generated != NULL); i++) {
 						if(generated[i] != 0) {
-							SetDlgItemText(hColumnsWnd, IDC_ROW_EDIT + i, TEXT("(generated)"));
+							SetDlgItemText(hColumnsWnd, IDC_ROW_EDIT + i, T("(generated)"));
 							EnableWindow(GetDlgItem(hColumnsWnd, IDC_ROW_EDIT + i), false);
 							EnableWindow(GetDlgItem(hColumnsWnd, IDC_ROW_SWITCH + i), false);
 						}
@@ -2898,7 +2906,7 @@ namespace dialogs {
 				}
 				SetFocus(GetDlgItem(hColumnsWnd, IDC_ROW_EDIT + 1));
 
-				BYTE* decltypes = (BYTE*)GetProp(GetParent(hListWnd), TEXT("DECLTYPES"));
+				BYTE* decltypes = (BYTE*)GetProp(GetParent(hListWnd), T("DECLTYPES"));
 				if ((mode == ROW_ADD || mode == ROW_EDIT) && decltypes) {
 					HBRUSH* brushes = new HBRUSH[colCount + 1]{0};
 					for (int colNo = 1; colNo < colCount; colNo++) {
@@ -2911,7 +2919,7 @@ namespace dialogs {
 							RGB(0, 0, 0);
 						brushes[colNo] = CreateSolidBrush(color);
 					}
-					SetProp(hWnd, TEXT("BRUSHES"), (HANDLE)brushes);
+					SetProp(hWnd, T("BRUSHES"), (HANDLE)brushes);
 				}
 
 				int lineH = 14;
@@ -2985,15 +2993,15 @@ namespace dialogs {
 			break;
 
 			case WMU_SET_DLG_ROW_DATA: {
-				HWND hListWnd = (HWND)GetProp(hWnd, TEXT("LISTVIEW"));
+				HWND hListWnd = (HWND)GetProp(hWnd, T("LISTVIEW"));
 				HWND hColumnsWnd = GetDlgItem(hWnd, IDC_DLG_COLUMNS);
-				int currRow = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
+				int currRow = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
 				int mode = LOWORD(GetWindowLongPtr(hWnd, GWLP_USERDATA));
 				int colCount = HIWORD(GetWindowLongPtr(hWnd, GWLP_USERDATA));
-				bool* generated = (bool*)GetProp(GetParent(hListWnd), TEXT("GENERATED"));
+				bool* generated = (bool*)GetProp(GetParent(hListWnd), T("GENERATED"));
 
 				TCHAR title[256];
-				_sntprintf(title, 255, mode == ROW_EDIT ? TEXT("Edit row #%i") : TEXT("View row #%i"), currRow + 1);
+				_sntprintf(title, 255, mode == ROW_EDIT ? T("Edit row #%i") : T("View row #%i"), currRow + 1);
 				SetWindowText(hWnd, title);
 
 				TCHAR val[MAX_TEXT_LENGTH];
@@ -3013,7 +3021,7 @@ namespace dialogs {
 			}
 
 			case WMU_SET_VALUE: {
-				int colNo = PtrToInt(GetProp(hWnd, TEXT("CURRENTCOLUMN")));
+				int colNo = PtrToInt(GetProp(hWnd, T("CURRENTCOLUMN")));
 				HWND hEdit = GetDlgItem(GetDlgItem(hWnd, IDC_DLG_COLUMNS), IDC_ROW_EDIT + colNo);
 				SetWindowText(hEdit, (TCHAR*)wParam);
 				SetFocus(hEdit);
@@ -3021,9 +3029,9 @@ namespace dialogs {
 			break;
 
 			case WM_COMMAND: {
-				HWND hListWnd = (HWND)GetProp(hWnd, TEXT("LISTVIEW"));
+				HWND hListWnd = (HWND)GetProp(hWnd, T("LISTVIEW"));
 				HWND hColumnsWnd = GetDlgItem(hWnd, IDC_DLG_COLUMNS);
-				int currRow = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
+				int currRow = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
 				int mode = LOWORD(GetWindowLongPtr(hWnd, GWLP_USERDATA));
 				int colCount = HIWORD(GetWindowLongPtr(hWnd, GWLP_USERDATA));
 
@@ -3036,8 +3044,8 @@ namespace dialogs {
 					if (mode == ROW_VIEW) {
 						DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_VALUE_EDITOR), hWnd, (DLGPROC)cbDlgValueEditor, (LPARAM)buf);
 					} else {
-						byte* datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
-						byte* decltypes = (byte*)GetProp(GetParent(hListWnd), TEXT("DECLTYPES"));
+						byte* datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
+						byte* decltypes = (byte*)GetProp(GetParent(hListWnd), T("DECLTYPES"));
 
 						int rc = (datatypes && datatypes[colNo] == SQLITE_BLOB) || (decltypes && decltypes[colNo] == SQLITE_BLOB) ?
 							utils::openFile(buf, NULL, hWnd) :
@@ -3063,14 +3071,14 @@ namespace dialogs {
 
 				if (wParam == IDC_DLG_OK) {
 					HWND hParentWnd = GetParent(hListWnd);
-					bool hasRowid = GetProp(hParentWnd, TEXT("HASROWID"));
-					char* md5keys8 = (char*)GetProp(hParentWnd, TEXT("MD5KEYS8"));
+					bool hasRowid = GetProp(hParentWnd, T("HASROWID"));
+					char* md5keys8 = (char*)GetProp(hParentWnd, T("MD5KEYS8"));
 
 					auto changeCurrentItem = [hListWnd, hWnd, mode]() {
 						ListView_SetItemState( hListWnd, -1, LVIF_STATE, LVIS_SELECTED);
 						int rowCount = ListView_GetItemCount(hListWnd);
 
-						int currRow = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
+						int currRow = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
 						currRow = mode != ROW_ADD ? (currRow + 1) % rowCount : rowCount - 1;
 						ListView_SetItemState (hListWnd, currRow, LVIS_FOCUSED | LVIS_SELECTED, 0x000F);
 						if (!ListView_EnsureVisible(hListWnd, currRow, false)) {
@@ -3078,7 +3086,7 @@ namespace dialogs {
 							ListView_GetItemRect(hListWnd, currRow, &rect, LVIR_LABEL);
 							ListView_Scroll(hListWnd, 0, rect.bottom);
 						}
-						SetProp(hWnd, TEXT("CURRENTROW"), IntToPtr(currRow));
+						SetProp(hWnd, T("CURRENTROW"), IntToPtr(currRow));
 					};
 
 					SendMessage(hWnd, WM_NEXTDLGCTL, (WPARAM)GetDlgItem(hColumnsWnd, IDC_ROW_EDIT + 1), true);
@@ -3108,9 +3116,9 @@ namespace dialogs {
 					char* columns8[colCount]{0};
 
 					HWND hDlgWnd = GetWindow(hWnd, GW_OWNER);
-					char* schema8 = (char*)GetProp(hDlgWnd, TEXT("SCHEMA8"));
-					char* tablename8 = (char*)GetProp(hDlgWnd, TEXT("TABLENAME8"));
-					byte* datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
+					char* schema8 = (char*)GetProp(hDlgWnd, T("SCHEMA8"));
+					char* tablename8 = (char*)GetProp(hDlgWnd, T("TABLENAME8"));
+					byte* datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
 
 					int len = 0;
 					// A first column in the listview is always a rowno. Should be ignored.
@@ -3186,7 +3194,7 @@ namespace dialogs {
 					sqlite3_stmt *stmt;
 					bool rc = SQLITE_OK == sqlite3_prepare_v2(db, sql8, -1, &stmt, 0);
 					if (rc) {
-						byte* decltypes = (byte*)GetProp(GetParent(hListWnd), TEXT("DECLTYPES"));
+						byte* decltypes = (byte*)GetProp(GetParent(hListWnd), T("DECLTYPES"));
 						int valNo = 1;
 						for (int i = 1; i < colCount; i++) {
 							HWND hEdit = GetDlgItem(hColumnsWnd, IDC_ROW_EDIT + i);
@@ -3195,9 +3203,9 @@ namespace dialogs {
 								((mode == ROW_EDIT && isChanged) || (mode == ROW_ADD && strlen(values8[i]) > 0))) {
 
 								if (datatypes && datatypes[i] == SQLITE_BLOB && utils::isFileExists(values16[i])) {
-									FILE *fp = _tfopen (values16[i], TEXT("rb"));
+									FILE *fp = _tfopen (values16[i], T("rb"));
 									if (!fp)
-										MessageBox(hWnd, TEXT("Opening the file for reading failed."), TEXT("Info"), MB_OK);
+										MessageBox(hWnd, T("Opening the file for reading failed."), T("Info"), MB_OK);
 
 									if (rc && fp) {
 										fseek(fp, 0L, SEEK_END);
@@ -3239,8 +3247,8 @@ namespace dialogs {
 						if (hasRowid) {
 							sqlite3_bind_int64(stmt, 1, hud.rowid);
 						} else {
-							char* keys8 = (char*)GetProp(hParentWnd, TEXT("KEYS8"));
-							int keyCount = (int)(LONG_PTR)GetProp(hParentWnd, TEXT("KEYCOUNT"));
+							char* keys8 = (char*)GetProp(hParentWnd, T("KEYS8"));
+							int keyCount = (int)(LONG_PTR)GetProp(hParentWnd, T("KEYCOUNT"));
 							char placeholders8[(keyCount + 1) * 2]{0}; // count = 3 => ?, ?, ?
 							for (int i = 0; i < (keyCount + 1) * 2 - 3; i++)
 								placeholders8[i] = i % 2 ? ',' : '?';
@@ -3274,12 +3282,12 @@ namespace dialogs {
 						if (SQLITE_ROW == sqlite3_step(stmt)) {
 							if (mode == ROW_ADD) {
 								SendMessage(hListWnd, WMU_ADD_EMPTY_ROW, 0, 0);
-								datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
+								datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
 							}
 
-							TCHAR*** cache = (TCHAR***)GetProp(hListWnd, TEXT("CACHE"));
-							int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
-							unsigned char** blobs = (unsigned char**)GetProp(hListWnd, TEXT("BLOBS"));
+							TCHAR*** cache = (TCHAR***)GetProp(hListWnd, T("CACHE"));
+							int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
+							unsigned char** blobs = (unsigned char**)GetProp(hListWnd, T("BLOBS"));
 							int rowNo = resultset[mode == ROW_ADD ? ListView_GetItemCount(hListWnd)  - 1: currRow];
 							for (int colNo = 0; colNo < sqlite3_column_count(stmt); colNo++) {
 								int colType = sqlite3_column_type(stmt, colNo);
@@ -3309,7 +3317,7 @@ namespace dialogs {
 						SetFocus(GetDlgItem(hColumnsWnd, IDC_ROW_EDIT + 1));
 
 						for (int i = 1; prefs::get("clear-values") && (mode == ROW_ADD) && (i <= colCount); i++)
-							SetDlgItemText(hColumnsWnd, IDC_ROW_EDIT + i, TEXT(""));
+							SetDlgItemText(hColumnsWnd, IDC_ROW_EDIT + i, T(""));
 					} else
 						showDbError(hWnd);
 
@@ -3337,7 +3345,7 @@ namespace dialogs {
 				int colCount = HIWORD(GetWindowLongPtr(hWnd, GWLP_USERDATA));
 				int id = GetDlgCtrlID((HWND)lParam);
 				if (id >= IDC_ROW_EDIT && id < IDC_ROW_EDIT + colCount) {
-					HBRUSH* brushes = (HBRUSH*)GetProp(hWnd, TEXT("BRUSHES"));
+					HBRUSH* brushes = (HBRUSH*)GetProp(hWnd, T("BRUSHES"));
 					if (!brushes) {
 						HBRUSH hBrush = (HBRUSH)GetStockObject(WHITE_BRUSH);
 						SetWindowLongPtr(hWnd, DWLP_MSGRESULT, (INT_PTR)hBrush);
@@ -3354,16 +3362,16 @@ namespace dialogs {
 			break;
 
 			case WM_DESTROY: {
-				HBRUSH* brushes = (HBRUSH*)GetProp(hWnd, TEXT("BRUSHES"));
+				HBRUSH* brushes = (HBRUSH*)GetProp(hWnd, T("BRUSHES"));
 				if (brushes) {
 					for (int i = 0; i < 5; i++)
 						DeleteObject(brushes[i]);
 					delete [] brushes;
 				}
-				RemoveProp(hWnd, TEXT("BRUSHES"));
+				RemoveProp(hWnd, T("BRUSHES"));
 
-				RemoveProp(hWnd, TEXT("LISTVIEW"));
-				RemoveProp(hWnd, TEXT("CURRENTROW"));
+				RemoveProp(hWnd, T("LISTVIEW"));
+				RemoveProp(hWnd, T("CURRENTROW"));
 			}
 			break;
 		}
@@ -3375,15 +3383,16 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgAddColumn (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				TCHAR* table16 = (TCHAR*)lParam;
 				TCHAR buf[256];
-				_sntprintf(buf, 255, TEXT("Add column to \"%ls\""), table16);
+				_sntprintf(buf, 255, T("Add column to \"%ls\""), table16);
 				SetWindowText(hWnd, buf);
 
 				TCHAR* schema16 = utils::getTableName(table16, true);
 				TCHAR* tablename16 = utils::getTableName(table16);
-				SetProp(hWnd, TEXT("TABLENAME16"), (HANDLE)tablename16);
-				SetProp(hWnd, TEXT("SCHEMA16"), (HANDLE)schema16);
+				SetProp(hWnd, T("TABLENAME16"), (HANDLE)tablename16);
+				SetProp(hWnd, T("SCHEMA16"), (HANDLE)schema16);
 
 				HWND hColType = GetDlgItem(hWnd, IDC_DLG_COLTYPE);
 				for (int i = 0; DATATYPES16[i]; i++)
@@ -3405,23 +3414,23 @@ namespace dialogs {
 
 					TCHAR _check16[256] = {0}, check16[300] = {0};
 					GetDlgItemText(hWnd, IDC_DLG_CHECK, _check16, 255);
-					_sntprintf(check16, 255, _tcslen(_check16) > 0 ? TEXT("check(%ls)") : TEXT("%ls"), _check16);
+					_sntprintf(check16, 255, _tcslen(_check16) > 0 ? T("check(%ls)") : T("%ls"), _check16);
 
 					TCHAR _defValue16[256] = {0}, defValue16[300] = {0};
 					GetDlgItemText(hWnd, IDC_DLG_DEFVALUE, _defValue16, 255);
 					if (_tcslen(_defValue16))
-						_sntprintf(defValue16, 255, utils::isNumber(_defValue16, 0) ? TEXT("default %ls") : TEXT("default \"%ls\""), _defValue16);
+						_sntprintf(defValue16, 255, utils::isNumber(_defValue16, 0) ? T("default %ls") : T("default \"%ls\""), _defValue16);
 
 					bool isNotNull = Button_GetCheck(GetDlgItem(hWnd, IDC_DLG_ISNOTNULL));
 					bool isUnique = Button_GetCheck(GetDlgItem(hWnd, IDC_DLG_ISUNIQUE));
 
-					TCHAR* schema16 = (TCHAR*)GetProp(hWnd, TEXT("SCHEMA16"));
+					TCHAR* schema16 = (TCHAR*)GetProp(hWnd, T("SCHEMA16"));
 
-					TCHAR* tablename16 = (TCHAR*)GetProp(hWnd, TEXT("TABLENAME16"));
+					TCHAR* tablename16 = (TCHAR*)GetProp(hWnd, T("TABLENAME16"));
 					int len = 2000 + _tcslen(schema16) + _tcslen(tablename16);
 					TCHAR query16[len + 1]{0};
-					_sntprintf(query16, len, TEXT("alter table \"%ls\".\"%ls\" add column \"%ls\" %ls %ls %ls %ls %ls"),
-						schema16, tablename16, colName16, colType16, isNotNull ? TEXT("NOT NULL") : TEXT(""), defValue16, check16, isUnique ? TEXT("UNIQUE") : TEXT(""));
+					_sntprintf(query16, len, T("alter table \"%ls\".\"%ls\" add column \"%ls\" %ls %ls %ls %ls %ls"),
+						schema16, tablename16, colName16, colType16, isNotNull ? T("NOT NULL") : T(""), defValue16, check16, isUnique ? T("UNIQUE") : T(""));
 
 					char* query8 = utils::utf16to8(query16);
 					if (SQLITE_OK != sqlite3_exec(db, query8, NULL, NULL, NULL))
@@ -3437,13 +3446,13 @@ namespace dialogs {
 			break;
 
 			case WM_CLOSE: {
-				TCHAR* tablename16 = (TCHAR*)GetProp(hWnd, TEXT("TABLENAME16"));
+				TCHAR* tablename16 = (TCHAR*)GetProp(hWnd, T("TABLENAME16"));
 				delete [] tablename16;
-				RemoveProp(hWnd, TEXT("TABLENAME16"));
+				RemoveProp(hWnd, T("TABLENAME16"));
 
-				TCHAR* schema16 = (TCHAR*)GetProp(hWnd, TEXT("SCHEMA16"));
+				TCHAR* schema16 = (TCHAR*)GetProp(hWnd, T("SCHEMA16"));
 				delete [] schema16;
-				RemoveProp(hWnd, TEXT("SCHEMA16"));
+				RemoveProp(hWnd, T("SCHEMA16"));
 			}
 			break;
 		}
@@ -3455,23 +3464,24 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgAddIndex (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				TCHAR* fullname16 = (TCHAR*)lParam;
 				TCHAR buf[1024];
 				TCHAR* ufullname16 = _tcsdup(fullname16);
 				_tcsupr(ufullname16);
-				_sntprintf(buf, 1023, TEXT("Add index to %ls"), ufullname16);
+				_sntprintf(buf, 1023, T("Add index to %ls"), ufullname16);
 				free(ufullname16);
 				SetWindowText(hWnd, buf);
 
 				TCHAR* schema16 = utils::getTableName(fullname16, true);
 				TCHAR* tablename16 = utils::getTableName(fullname16);
 
-				SetProp(hWnd, TEXT("SCHEMA16"), (HANDLE)schema16);
-				SetProp(hWnd, TEXT("TABLENAME16"), (HANDLE)tablename16);
+				SetProp(hWnd, T("SCHEMA16"), (HANDLE)schema16);
+				SetProp(hWnd, T("TABLENAME16"), (HANDLE)tablename16);
 
 				int len = _tcslen(fullname16) + 10;
 				TCHAR idxName16[len + 1];
-				_sntprintf(idxName16, len, TEXT("idx_%ls_"), tablename16);
+				_sntprintf(idxName16, len, T("idx_%ls_"), tablename16);
 				SetDlgItemText(hWnd, IDC_DLG_IDXNAME, idxName16);
 
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_COLUMNS);
@@ -3511,7 +3521,7 @@ namespace dialogs {
 					if (isDesc)
 						name16[_tcslen(name16) - 5] = 0;
 					else
-						_tcscat(name16, TEXT(" desc"));
+						_tcscat(name16, T(" desc"));
 
 					ListBox_DeleteString(hListWnd, rowNo);
 					ListBox_InsertString(hListWnd, rowNo, name16);
@@ -3532,8 +3542,8 @@ namespace dialogs {
 				}
 
 				if (wParam == IDC_DLG_OK) {
-					TCHAR* schema16 = (TCHAR*)GetProp(hWnd, TEXT("SCHEMA16"));
-					TCHAR* tablename16 = (TCHAR*)GetProp(hWnd, TEXT("TABLENAME16"));
+					TCHAR* schema16 = (TCHAR*)GetProp(hWnd, T("SCHEMA16"));
+					TCHAR* tablename16 = (TCHAR*)GetProp(hWnd, T("TABLENAME16"));
 
 					TCHAR idxName16[256] = {0};
 					GetDlgItemText(hWnd, IDC_DLG_IDXNAME, idxName16, 255);
@@ -3543,12 +3553,12 @@ namespace dialogs {
 					int colCount = ListBox_GetCount(hListWnd);
 
 					if (_tcslen(idxName16) == 0) {
-						MessageBox(hWnd, TEXT("The index name can't be empty"), NULL, MB_OK);
+						MessageBox(hWnd, T("The index name can't be empty"), NULL, MB_OK);
 						return 0;
 					}
 
 					if (colCount == 0) {
-						MessageBox(hWnd, TEXT("You should specify at least one indexed column"), NULL, MB_OK);
+						MessageBox(hWnd, T("You should specify at least one indexed column"), NULL, MB_OK);
 						return 0;
 					}
 
@@ -3560,7 +3570,7 @@ namespace dialogs {
 					TCHAR* qschema16 = utils::double_quote(schema16);
 					TCHAR* qtablename16 = utils::double_quote(tablename16);
 					TCHAR* qidxname16 = utils::double_quote(idxName16);
-					_sntprintf(query16, len, TEXT("create%ls index %ls.%ls on %ls ("), isUnique ? TEXT(" unique") : TEXT(""), qschema16, qidxname16, qtablename16);
+					_sntprintf(query16, len, T("create%ls index %ls.%ls on %ls ("), isUnique ? T(" unique") : T(""), qschema16, qidxname16, qtablename16);
 					delete [] qschema16;
 					delete [] qtablename16;
 					delete [] qidxname16;
@@ -3575,7 +3585,7 @@ namespace dialogs {
 
 						TCHAR buf16[len + 11];
 						TCHAR* qname16 = utils::double_quote(name16);
-						_sntprintf(buf16, len + 10, TEXT("%ls%ls%ls"), qname16, isDesc ? TEXT(" desc") : TEXT(""), colNo != colCount - 1 ? TEXT(", ") : TEXT(")"));
+						_sntprintf(buf16, len + 10, T("%ls%ls%ls"), qname16, isDesc ? T(" desc") : T(""), colNo != colCount - 1 ? T(", ") : T(")"));
 						delete [] qname16;
 						_tcscat(query16, buf16);
 					}
@@ -3583,7 +3593,7 @@ namespace dialogs {
 					if (wsize > 0) {
 						TCHAR where16[wsize + 1];
 						GetWindowText(hWhereWnd, where16, wsize + 1);
-						_tcscat(query16, TEXT(" where "));
+						_tcscat(query16, T(" where "));
 						_tcscat(query16, where16);
 					}
 
@@ -3601,13 +3611,13 @@ namespace dialogs {
 			break;
 
 			case WM_CLOSE: {
-				TCHAR* tablename16 = (TCHAR*)GetProp(hWnd, TEXT("TABLENAME16"));
+				TCHAR* tablename16 = (TCHAR*)GetProp(hWnd, T("TABLENAME16"));
 				delete [] tablename16;
-				RemoveProp(hWnd, TEXT("TABLENAME16"));
+				RemoveProp(hWnd, T("TABLENAME16"));
 
-				TCHAR* schema16 = (TCHAR*)GetProp(hWnd, TEXT("SCHEMA16"));
+				TCHAR* schema16 = (TCHAR*)GetProp(hWnd, T("SCHEMA16"));
 				delete [] schema16;
-				RemoveProp(hWnd, TEXT("SCHEMA16"));
+				RemoveProp(hWnd, T("SCHEMA16"));
 			}
 			break;
 		}
@@ -3645,6 +3655,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgFind (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				HWND hEditorWnd = (HWND)lParam;
 
 				TCHAR* word = getCurrentText(hEditorWnd);
@@ -3656,9 +3667,9 @@ namespace dialogs {
 
 				EnableWindow(GetAncestor(hEditorWnd, GA_ROOT), false);
 				HWND hEdit = GetDlgItem(hWnd, IDC_DLG_FIND_STRING);
-				SetProp(hEdit, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)&cbNewEdit));
+				SetProp(hEdit, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)&cbNewEdit));
 				hEdit = GetDlgItem(hWnd, IDC_DLG_REPLACE_STRING);
-				SetProp(hEdit, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)&cbNewEdit));
+				SetProp(hEdit, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)&cbNewEdit));
 
 				for (int type = 1; type < 3; type++) {
 					HWND hComboxWnd	= GetDlgItem(hWnd, type == 1 ? IDC_DLG_FIND_STRING : IDC_DLG_REPLACE_STRING);
@@ -3741,6 +3752,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgTableName (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetDlgItemText(hWnd, IDC_DLG_TABLENAME, (TCHAR*)lParam);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, lParam);
 
@@ -3770,6 +3782,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgResultsComparison (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowText(hWnd, (TCHAR*)lParam);
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_COMPARED);
 				SendMessage(hListWnd, WM_SETFONT, (WPARAM)hFont, false);
@@ -3787,7 +3800,7 @@ namespace dialogs {
 				sqlite3_finalize(stmt);
 
 				if (ListView_GetItemCount(hListWnd) == 0) {
-					MessageBox(hWnd, TEXT("The results are the same"), TEXT("Info"), MB_OK);
+					MessageBox(hWnd, T("The results are the same"), T("Info"), MB_OK);
 					SendMessage(hWnd, WM_CLOSE, 0, 0);
 				}
 
@@ -3831,8 +3844,9 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgShortcuts (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				HWND hEditorWnd = GetDlgItem(hWnd, IDC_DLG_EDITOR);
-				SetProp(hEditorWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hEditorWnd, GWLP_WNDPROC, (LONG_PTR)cbNewEditor));
+				SetProp(hEditorWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hEditorWnd, GWLP_WNDPROC, (LONG_PTR)cbNewEditor));
 				SendMessage(hEditorWnd, EM_SETEVENTMASK, 0, ENM_CHANGE | ENM_SELCHANGE | ENM_KEYEVENTS);
 				setEditorFont(hEditorWnd);
 				if (prefs::get("word-wrap"))
@@ -3854,7 +3868,7 @@ namespace dialogs {
 				sqlite3_finalize(stmt);
 
 				if (ListBox_GetCount(hListWnd) == 0) {
-					MessageBox(hWnd, TEXT("Shortcuts table is corrupted.\nOpen prefs.sqlite and drop this\ntable and restart application."), TEXT("Error"), MB_OK);
+					MessageBox(hWnd, T("Shortcuts table is corrupted.\nOpen prefs.sqlite and drop this\ntable and restart application."), T("Error"), MB_OK);
 					EndDialog(hWnd, DLG_CANCEL);
 					return false;
 				}
@@ -3980,13 +3994,14 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgAttachODBC (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				HWND hDriverWnd = GetDlgItem(hWnd, IDC_DLG_DRIVER);
-				ComboBox_AddString(hDriverWnd, TEXT("(none)"));
+				ComboBox_AddString(hDriverWnd, T("(none)"));
 
 				TCHAR buf16[1024];
 				DWORD bufSize = 1024;
 				HKEY hKey;
-				if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, TEXT("SOFTWARE\\ODBC\\ODBCINST.INI\\ODBC Drivers"), 0, KEY_READ, &hKey) == ERROR_SUCCESS) {
+				if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, T("SOFTWARE\\ODBC\\ODBCINST.INI\\ODBC Drivers"), 0, KEY_READ, &hKey) == ERROR_SUCCESS) {
 					int idx = 0;
 					while (RegEnumValue(hKey, idx++, buf16, &bufSize, NULL, NULL, NULL, NULL) != ERROR_NO_MORE_ITEMS) {
 						ComboBox_AddString(hDriverWnd, buf16);
@@ -4034,8 +4049,8 @@ namespace dialogs {
 			case WM_COMMAND: {
 				if (wParam == IDC_DLG_HELP) {
 					TCHAR buf[MAX_TEXT_LENGTH];
-					LoadString(GetModuleHandle(NULL), IDS_ATTACH_ODBC_HELP, buf, MAX_TEXT_LENGTH);
-					MessageBox(hWnd, buf, TEXT("Help"), MB_OK);
+					i18n::loadString(GetModuleHandle(NULL), IDS_ATTACH_ODBC_HELP, buf, MAX_TEXT_LENGTH);
+					MessageBox(hWnd, buf, T("Help"), MB_OK);
 				}
 
 				if (HIWORD(wParam) == CBN_SELCHANGE && LOWORD(wParam) == IDC_DLG_DRIVER) {
@@ -4043,13 +4058,13 @@ namespace dialogs {
 					GetDlgItemText(hWnd, IDC_DLG_DRIVER, driver16, 512);
 
 					SetDlgItemText(hWnd, IDC_DLG_OPTIONS,
-						_tcscmp(driver16, TEXT("(none)")) == 0 ? TEXT("") :
-						_tcsstr(driver16, TEXT("Access")) && _tcsstr(driver16, TEXT("*.mdb")) ? TEXT("DBQ=C:\\MyDB.mdb;") :
-						_tcsstr(driver16, TEXT("Excel")) && _tcsstr(driver16, TEXT("*.xls")) ? TEXT("DBQ=C:\\MyBook.xlsx;\nHeader=1;") :
-						_tcsstr(driver16, TEXT("*.csv")) ? TEXT("DBQ=C:\\CSV;\nExtensions=csv,tab,txt") :
-						_tcsstr(driver16, TEXT("SQL Server")) ? TEXT("Server=10.10.0.78,1433;\nDatabase=myDB;\nUser Id=admin;\nPassword=1234;") :
-						_tcsstr(driver16, TEXT("*.dbf")) ? TEXT("DBQ=C:\\DbfFiles;") :
-						TEXT("")
+						_tcscmp(driver16, T("(none)")) == 0 ? T("") :
+						_tcsstr(driver16, T("Access")) && _tcsstr(driver16, T("*.mdb")) ? T("DBQ=C:\\MyDB.mdb;") :
+						_tcsstr(driver16, T("Excel")) && _tcsstr(driver16, T("*.xls")) ? T("DBQ=C:\\MyBook.xlsx;\nHeader=1;") :
+						_tcsstr(driver16, T("*.csv")) ? T("DBQ=C:\\CSV;\nExtensions=csv,tab,txt") :
+						_tcsstr(driver16, T("SQL Server")) ? T("Server=10.10.0.78,1433;\nDatabase=myDB;\nUser Id=admin;\nPassword=1234;") :
+						_tcsstr(driver16, T("*.dbf")) ? T("DBQ=C:\\DbfFiles;") :
+						T("")
 					);
 				}
 
@@ -4099,7 +4114,7 @@ namespace dialogs {
 					}
 
 					if (!isOk)
-						MessageBox(hWnd, strlen(alias8) ? TEXT("Can't connect with provided parameters") : TEXT("Alias is mandatory"), 0, MB_ICONEXCLAMATION);
+						MessageBox(hWnd, strlen(alias8) ? T("Can't connect with provided parameters") : T("Alias is mandatory"), 0, MB_ICONEXCLAMATION);
 
 					delete [] alias8;
 					delete [] driver8;
@@ -4124,16 +4139,17 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgAddonManager (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				int type = lParam;
 				char* repository8 =
 					type == ADDON_SQLITE_EXTENSION ? prefs::get("extension-repository", EXTENSION_REPOSITORY) :
 					type == ADDON_COLUMN_MODIFIER ? prefs::get("modifier-repository", MODIFIER_REPOSITORY) :
 					type == ADDON_VALUE_VIEWER ? prefs::get("viewer-repository", VIEWER_REPOSITORY) :
 					0;
-				SetProp(hWnd, TEXT("REPOSITORY8"), repository8);
+				SetProp(hWnd, T("REPOSITORY8"), repository8);
 
 				if (repository8 == 0) {
-					MessageBox(hMainWnd, TEXT("Unsupported plugin type"), 0, 0);
+					MessageBox(hMainWnd, T("Unsupported plugin type"), 0, 0);
 					EndDialog(hWnd, DLG_CANCEL);
 					return DLG_CANCEL;
 				}
@@ -4152,7 +4168,7 @@ namespace dialogs {
 				// Prepare temporary folder for new downloads
 				TCHAR uploadPath16[MAX_PATH + 1];
 				GetTempPath(MAX_PATH, uploadPath16);
-				_tcscat(uploadPath16, TEXT("sqlite-gui\\update\\"));
+				_tcscat(uploadPath16, T("sqlite-gui\\update\\"));
 				SHFILEOPSTRUCT fo = {NULL, FO_DELETE, uploadPath16, NULL, FOF_NOCONFIRMATION | FOF_NOERRORUI | FOF_SILENT, false, 0, NULL};
 				SHFileOperation(&fo);
 				SHCreateDirectoryEx(0, uploadPath16, 0);
@@ -4182,12 +4198,12 @@ namespace dialogs {
 						"from json_each(?1)", -1, &stmt, 0)) {
 						sqlite3_bind_text(stmt, 1, repo8, strlen(repo8), SQLITE_TRANSIENT);
 						if(SQLITE_DONE != sqlite3_step(stmt))
-							PostMessage(hStatusWnd, SB_SETTEXT, 0, (LPARAM)TEXT("The repository is invalid"));
+							PostMessage(hStatusWnd, SB_SETTEXT, 0, (LPARAM)T("The repository is invalid"));
 					}
 					sqlite3_finalize(stmt);
 					delete [] repo8;
 				} else {
-					PostMessage(hStatusWnd, SB_SETTEXT, 0, (LPARAM)TEXT("The repository is unavailable"));
+					PostMessage(hStatusWnd, SB_SETTEXT, 0, (LPARAM)T("The repository is unavailable"));
 				}
 
 				// Drive
@@ -4235,15 +4251,15 @@ namespace dialogs {
 					ListView_InsertColumn(hListWnd, 0, &lvc);
 
 					lvc.iSubItem = 1;
-					lvc.pszText = TEXT("Name");
+					lvc.pszText = T("Name");
 					ListView_InsertColumn(hListWnd, 1, &lvc);
 
 					lvc.iSubItem = 2;
-					lvc.pszText = TEXT("Status");
+					lvc.pszText = T("Status");
 					ListView_InsertColumn(hListWnd, 2, &lvc);
 
 					lvc.iSubItem = 3;
-					lvc.pszText = TEXT("Info");
+					lvc.pszText = T("Info");
 					ListView_InsertColumn(hListWnd, 3, &lvc);
 
 					int rowNo = 0;
@@ -4282,7 +4298,7 @@ namespace dialogs {
 				GetClientRect(hListWnd, &rc);
 
 				HWND hHeader = ListView_GetHeader(hListWnd);
-				SetWindowTheme(hHeader, TEXT(" "), TEXT(" "));
+				SetWindowTheme(hHeader, T(" "), T(" "));
 				int colCount = Header_GetItemCount(hHeader);
 				Header_GetItemRect(hHeader, colCount - 1, &rc2);
 
@@ -4331,24 +4347,24 @@ namespace dialogs {
 							TCHAR status16[32];
 							ListView_GetItemText(hListWnd, rowNo, 1, name16, 511);
 							ListView_GetItemText(hListWnd, rowNo, 2, status16, 31);
-							bool isObsolete = _tcscmp(status16, TEXT("obsolete")) == 0;
-							char* repository8 = (char*)GetProp(hWnd, TEXT("REPOSITORY8"));
+							bool isObsolete = _tcscmp(status16, T("obsolete")) == 0;
+							char* repository8 = (char*)GetProp(hWnd, T("REPOSITORY8"));
 
-							if (_tcscmp(status16, TEXT("installed")) != 0) {
+							if (_tcscmp(status16, T("installed")) != 0) {
 								TCHAR msg16[1024];
 								if (type == ADDON_SQLITE_EXTENSION) {
 									if (isObsolete)
-										_sntprintf(msg16, 1023, TEXT("Are you sure you want to update the extension?"));
+										_sntprintf(msg16, 1023, T("Are you sure you want to update the extension?"));
 									else
 										_sntprintf(msg16, 1023, TEXT("Are you sure you want to install the extension?\nThe extension will be downloaded to %ls" EXTENSION_DIRECTORY "%ls.dll"), APP_PATH, name16);
 								} else {
 									if (isObsolete)
-										_sntprintf(msg16, 1023, TEXT("Are you sure you want to update the plugin?"));
+										_sntprintf(msg16, 1023, T("Are you sure you want to update the plugin?"));
 									else
 										_sntprintf(msg16, 1023, TEXT("Are you sure you want to install the plugin?\nThe plugin will be downloaded to %ls" PLUGIN_DIRECTORY "%ls\\%ls.%ls"), APP_PATH, type16, name16, type16);
 								}
 
-								if (MessageBox(hWnd, msg16, TEXT("Confirmation"), MB_OKCANCEL) != IDOK) {
+								if (MessageBox(hWnd, msg16, T("Confirmation"), MB_OKCANCEL) != IDOK) {
 									SetWindowLongPtr(hWnd, DWLP_MSGRESULT, !isObsolete);
 									return !isObsolete;
 								}
@@ -4372,18 +4388,18 @@ namespace dialogs {
 									if (TINF_OK == (tinf_uncompress(data8, &unpackLen, buf8 + 30 + nameLen + nameExLen, packLen))) {
 										TCHAR path16[MAX_PATH + 1];
 										GetTempPath(MAX_PATH, path16);
-										_tcscat(path16, TEXT("sqlite-gui\\update\\"));
+										_tcscat(path16, T("sqlite-gui\\update\\"));
 
 										_tcscat(path16, name16);
-										_tcscat(path16, TEXT("."));
+										_tcscat(path16, T("."));
 										_tcscat(path16, type16);
 
-										FILE* f = _tfopen(path16, TEXT("wb"));
+										FILE* f = _tfopen(path16, T("wb"));
 										if (f) {
 											fwrite(data8, 1, unpackLen, f);
 											fclose(f);
 
-											ListView_SetItemText(hListWnd, rowNo, 2, TEXT("installed"));
+											ListView_SetItemText(hListWnd, rowNo, 2, T("installed"));
 
 											sqlite3_stmt* stmt;
 											if (SQLITE_OK == sqlite3_prepare_v2(prefs::db,
@@ -4418,7 +4434,7 @@ namespace dialogs {
 
 									if (buf8) {
 										if (!prefs::applyHelp(buf8, name8))
-											MessageBox(hWnd, TEXT("Can't update the extension help"), 0, MB_OK);
+											MessageBox(hWnd, T("Can't update the extension help"), 0, MB_OK);
 
 										delete [] buf8;
 									}
@@ -4426,7 +4442,7 @@ namespace dialogs {
 								}
 
 								if (!isDone) {
-									MessageBox(hWnd, type == ADDON_SQLITE_EXTENSION ? TEXT("Can't install the extension") : TEXT("Can't install the plugin"), 0, MB_OK);
+									MessageBox(hWnd, type == ADDON_SQLITE_EXTENSION ? T("Can't install the extension") : T("Can't install the plugin"), 0, MB_OK);
 									isDone = isObsolete; // Allow to enable the obsolete version
 								}
 
@@ -4460,7 +4476,7 @@ namespace dialogs {
 						}
 						sqlite3_finalize(stmt);
 
-						SetProp(hWnd, TEXT("CHANGED"), IntToPtr(1));
+						SetProp(hWnd, T("CHANGED"), IntToPtr(1));
 					}
 
 					if ((pLV->uChanged & LVIF_STATE) && (pLV->uNewState & LVIS_SELECTED)) {
@@ -4491,7 +4507,7 @@ namespace dialogs {
 
 				if (pHdr->code == (DWORD)LVN_ITEMCHANGED && pHdr->idFrom == IDC_DLG_ADDON_LIST && ListView_GetSelectedCount(pHdr->hwndFrom) == 0) {
 					HWND hStatusWnd = GetDlgItem(hWnd, IDC_DLG_STATUSBAR);
-					SendMessage(hStatusWnd, SB_SETTEXT, 0, (LPARAM)(type == ADDON_SQLITE_EXTENSION ? TEXT(" Re-check an extension to update it") : TEXT(" Re-check a plugin to update it")));
+					SendMessage(hStatusWnd, SB_SETTEXT, 0, (LPARAM)(type == ADDON_SQLITE_EXTENSION ? T(" Re-check an extension to update it") : T(" Re-check a plugin to update it")));
 				}
 
 				if (pHdr->code == (DWORD)NM_DBLCLK && pHdr->idFrom == IDC_DLG_ADDON_LIST) {
@@ -4502,7 +4518,7 @@ namespace dialogs {
 
 					char url8[1024];
 					char* name8 = utils::utf16to8(name16);
-					char* repository8 = (char*)GetProp(hWnd, TEXT("REPOSITORY8"));
+					char* repository8 = (char*)GetProp(hWnd, T("REPOSITORY8"));
 					snprintf(url8, 1023, "raw.githubusercontent.com/%s/main/%s/help.json", repository8, name8);
 					delete [] name8;
 
@@ -4539,7 +4555,7 @@ namespace dialogs {
 
 							TDlgParam dp = {
 								info16,
-								TEXT("Information")
+								T("Information")
 							};
 
 							DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_INFO), hWnd, (DLGPROC)dialogs::cbDlgInfo, (LPARAM)&dp);
@@ -4553,12 +4569,12 @@ namespace dialogs {
 			break;
 
 			case WM_CLOSE: {
-				char* repository8 = (char*)GetProp(hWnd, TEXT("REPOSITORY8"));
+				char* repository8 = (char*)GetProp(hWnd, T("REPOSITORY8"));
 				delete [] repository8;
-				RemoveProp(hWnd, TEXT("REPOSITORY88"));
+				RemoveProp(hWnd, T("REPOSITORY88"));
 
-				EndDialog(hWnd, GetProp(hWnd, TEXT("CHANGED")) ? DLG_OK : DLG_CANCEL);
-				RemoveProp(hWnd, TEXT("CHANGED"));
+				EndDialog(hWnd, GetProp(hWnd, T("CHANGED")) ? DLG_OK : DLG_CANCEL);
+				RemoveProp(hWnd, T("CHANGED"));
 			}
 			break;
 		}
@@ -4569,13 +4585,14 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgCustomFunctions (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				TBBUTTON tbButtons [] = {
-					{0, IDM_ADD, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Add")},
-					{1, IDM_DELETE, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Delete")},
-					{2, IDM_SAVE, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Save")},
-					{3, IDM_TEST, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Test")},
+					{0, IDM_ADD, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Add")},
+					{1, IDM_DELETE, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Delete")},
+					{2, IDM_SAVE, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Save")},
+					{3, IDM_TEST, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Test")},
 					{-1, IDM_LAST_SEPARATOR, TBSTATE_ENABLED, TBSTYLE_SEP, {0}, 0L, 0},
-					{4, IDM_HELP, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Help")},
+					{4, IDM_HELP, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Help")},
 				};
 
 				HWND hToolbarWnd = CreateToolbarEx (hWnd, WS_CHILD | WS_BORDER | WS_VISIBLE | TBSTYLE_TOOLTIPS | TBSTYLE_FLAT | TBSTYLE_LIST, IDC_DLG_TOOLBAR, 0, NULL, 0,
@@ -4602,7 +4619,7 @@ namespace dialogs {
 
 				HWND hNameWnd = GetDlgItem(hWnd, IDC_DLG_NAME);
 				HWND hCodeWnd = GetDlgItem(hWnd, IDC_DLG_CODE);
-				SetProp(hCodeWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hCodeWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEditor));
+				SetProp(hCodeWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hCodeWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEditor));
 				setEditorFont(hCodeWnd);
 				SendMessage(hCodeWnd, EM_SETEVENTMASK, 0, ENM_CHANGE | ENM_SELCHANGE | ENM_KEYEVENTS);
 
@@ -4643,7 +4660,7 @@ namespace dialogs {
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_FUNCTIONS);
 
 				if (SendMessage(hToolbarWnd, TB_GETSTATE, IDM_SAVE, 0) & TBSTATE_ENABLED &&
-					IDYES == MessageBox(hWnd, TEXT("Save changes?"), TEXT("Confirmation"), MB_YESNO)) {
+					IDYES == MessageBox(hWnd, T("Save changes?"), T("Confirmation"), MB_YESNO)) {
 					SendMessage(hWnd, WMU_FUNCTION_SAVE, ListBox_GetCurSel(hListWnd), 0);
 				}
 			}
@@ -4672,7 +4689,7 @@ namespace dialogs {
 					SendMessage(hListWnd, WM_SETREDRAW, FALSE, 0);
 					if (prev != -1 &&
 							prevId != currId && SendMessage(hToolbarWnd, TB_GETSTATE, IDM_SAVE, 0) & TBSTATE_ENABLED &&
-							IDYES == MessageBox(hWnd, TEXT("Save changes?"), TEXT("Confirmation"), MB_YESNO)) {
+							IDYES == MessageBox(hWnd, T("Save changes?"), T("Confirmation"), MB_YESNO)) {
 						SendMessage(hWnd, WMU_FUNCTION_SAVE, prev, 0);
 						if ((SendMessage(hToolbarWnd, TB_GETSTATE, IDM_SAVE, 0) & TBSTATE_ENABLED) == 0) {
 							ListBox_SetCurSel(hListWnd, curr);
@@ -4715,7 +4732,7 @@ namespace dialogs {
 				if (wParam == IDM_ADD) {
 					int prev = ListBox_GetCurSel(hListWnd);
 					if (prev != -1 && (SendMessage(hToolbarWnd, TB_GETSTATE, IDM_SAVE, 0) & TBSTATE_ENABLED)) {
-						if (IDYES == MessageBox(hWnd, TEXT("Save changes?"), TEXT("Confirmation"), MB_YESNO)) {
+						if (IDYES == MessageBox(hWnd, T("Save changes?"), T("Confirmation"), MB_YESNO)) {
 							SendMessage(hWnd, WMU_FUNCTION_SAVE, prev, 0);
 							if (SendMessage(hToolbarWnd, TB_GETSTATE, IDM_SAVE, 0) & TBSTATE_ENABLED)
 								return false;
@@ -4743,7 +4760,7 @@ namespace dialogs {
 					if (pos == -1)
 						return false;
 
-					if (IDYES != MessageBox(hWnd, TEXT("Are you sure you want to delete?"), TEXT("Confirmation"), MB_YESNO))
+					if (IDYES != MessageBox(hWnd, T("Are you sure you want to delete?"), T("Confirmation"), MB_YESNO))
 						return false;
 
 
@@ -4790,10 +4807,10 @@ namespace dialogs {
 						int rc = sqlite3_step(stmt);
 						if (rc == SQLITE_ROW) {
 							TCHAR* value16 = utils::utf8to16((const char*)sqlite3_column_text(stmt, 0));
-							MessageBox(hWnd, value16, TEXT("Result"), MB_OK);
+							MessageBox(hWnd, value16, T("Result"), MB_OK);
 							delete [] value16;
 						} else if (rc == SQLITE_DONE)
-							MessageBox(hWnd, TEXT("Done"), TEXT("Result"), MB_OK);
+							MessageBox(hWnd, T("Done"), T("Result"), MB_OK);
 						else {
 							showDbError(hWnd);
 						}
@@ -4806,8 +4823,8 @@ namespace dialogs {
 
 				if (wParam == IDM_HELP) {
 					TCHAR buf[MAX_TEXT_LENGTH];
-					LoadString(GetModuleHandle(NULL), IDS_FUNCTIONS_HELP, buf, MAX_TEXT_LENGTH);
-					MessageBox(hWnd, buf, TEXT("User-defined functions"), MB_OK);
+					i18n::loadString(GetModuleHandle(NULL), IDS_FUNCTIONS_HELP, buf, MAX_TEXT_LENGTH);
+					MessageBox(hWnd, buf, T("User-defined functions"), MB_OK);
 				}
 
 				if ((LOWORD(wParam) == IDC_DLG_NAME || LOWORD(wParam) == IDC_DLG_CODE || LOWORD(wParam) == IDC_DLG_HELP) && HIWORD(wParam) == EN_CHANGE) {
@@ -4864,12 +4881,12 @@ namespace dialogs {
 				TCHAR name16[256]{0};
 				GetDlgItemText(hWnd, IDC_DLG_NAME, name16, 255);
 				if (_tcslen(name16) == 0) {
-					MessageBox(hWnd, TEXT("The name is missing"), TEXT("Error"), MB_OK);
+					MessageBox(hWnd, T("The name is missing"), T("Error"), MB_OK);
 					return false;
 				}
 
 				if (_istdigit(name16[0])) {
-					MessageBox(hWnd, TEXT("The name must begin with a letter, _ or $"), TEXT("Error"), MB_OK);
+					MessageBox(hWnd, T("The name must begin with a letter, _ or $"), T("Error"), MB_OK);
 					return false;
 				}
 
@@ -4877,7 +4894,7 @@ namespace dialogs {
 					if (_istalnum(name16[i]) || name16[i] == TEXT('_') || name16[i] == TEXT('$'))
 						continue;
 
-					MessageBox(hWnd, TEXT("Only letters, _, 0 - 9 or $ are allowed in the name"), TEXT("Error"), MB_OK);
+					MessageBox(hWnd, T("Only letters, _, 0 - 9 or $ are allowed in the name"), T("Error"), MB_OK);
 					return false;
 				}
 
@@ -4892,7 +4909,7 @@ namespace dialogs {
 				sqlite3_finalize(stmt);
 
 				if (!isCodeValid) {
-					MessageBox(hWnd, TEXT("The code is invalid"), TEXT("Error"), MB_OK);
+					MessageBox(hWnd, T("The code is invalid"), T("Error"), MB_OK);
 					return false;
 				}
 
@@ -4942,13 +4959,14 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgReferences (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				TBBUTTON tbButtons [] = {
-					{0, IDM_ADD, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Add")},
-					{1, IDM_DELETE, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Delete")},
-					{2, IDM_SAVE, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Save")},
-					{3, IDM_TEST, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Test")},
+					{0, IDM_ADD, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Add")},
+					{1, IDM_DELETE, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Delete")},
+					{2, IDM_SAVE, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Save")},
+					{3, IDM_TEST, 0, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Test")},
 					{-1, IDM_LAST_SEPARATOR, TBSTATE_ENABLED, TBSTYLE_SEP, {0}, 0L, 0},
-					{4, IDM_HELP, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Help")},
+					{4, IDM_HELP, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Help")},
 				};
 
 				HWND hToolbarWnd = CreateToolbarEx (hWnd, WS_CHILD | WS_BORDER | WS_VISIBLE | TBSTYLE_TOOLTIPS | TBSTYLE_FLAT | TBSTYLE_LIST, IDC_DLG_TOOLBAR, 0, NULL, 0,
@@ -4958,7 +4976,7 @@ namespace dialogs {
 				SendMessage(hToolbarWnd, TB_SETIMAGELIST, 0, (LPARAM)ImageList_LoadBitmap(GetModuleHandle(0), MAKEINTRESOURCE(idc), 0, 0, RGB(255,255,255)));
 
 				char* dbname8 = utils::getFileName(sqlite3_db_filename(db, 0));
-				SetProp(hWnd, TEXT("DBNAME8"), dbname8);
+				SetProp(hWnd, T("DBNAME8"), dbname8);
 
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_REFERENCES);
 				HWND hTableWnd = GetDlgItem(hWnd, IDC_DLG_TABLENAME);
@@ -4971,7 +4989,7 @@ namespace dialogs {
 				SendMessage(hWnd, WMU_UPDATE_REFERENCES, 0, 0);
 
 				setEditorFont(hQueryWnd);
-				SetProp(hQueryWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hQueryWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEditor));
+				SetProp(hQueryWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hQueryWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEditor));
 				setEditorFont(hQueryWnd);
 				SendMessage(hQueryWnd, EM_SETEVENTMASK, 0, ENM_CHANGE | ENM_SELCHANGE | ENM_KEYEVENTS);
 
@@ -5013,13 +5031,13 @@ namespace dialogs {
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_REFERENCES);
 
 				if (SendMessage(hToolbarWnd, TB_GETSTATE, IDM_SAVE, 0) & TBSTATE_ENABLED &&
-					IDYES == MessageBox(hWnd, TEXT("Save changes?"), TEXT("Confirmation"), MB_YESNO)) {
+					IDYES == MessageBox(hWnd, T("Save changes?"), T("Confirmation"), MB_YESNO)) {
 					SendMessage(hWnd, WMU_FUNCTION_SAVE, ListBox_GetCurSel(hListWnd), 0);
 				}
 
-				char* dbname8 = (char*)GetProp(hWnd, TEXT("DBNAME8"));
+				char* dbname8 = (char*)GetProp(hWnd, T("DBNAME8"));
 				delete [] dbname8;
-				RemoveProp(hWnd, TEXT("DBNAME8"));
+				RemoveProp(hWnd, T("DBNAME8"));
 			}
 			break;
 
@@ -5044,7 +5062,7 @@ namespace dialogs {
 					int prevRowNo = GetWindowLongPtr(hListWnd, GWLP_USERDATA);
 					if (prevRowNo != -1 && prevRowNo != rowNo &&
 						SendMessage(hToolbarWnd, TB_GETSTATE, IDM_SAVE, 0) & TBSTATE_ENABLED &&
-						IDYES == MessageBox(hWnd, TEXT("Save changes?"), TEXT("Confirmation"), MB_YESNO)) {
+						IDYES == MessageBox(hWnd, T("Save changes?"), T("Confirmation"), MB_YESNO)) {
 						if (!SendMessage(hWnd, WMU_SAVE_REFERENCE, prevRowNo, 0))
 							return false;
 					}
@@ -5073,7 +5091,7 @@ namespace dialogs {
 						sqlite3_bind_text(stmt, 2, colname8, -1, SQLITE_TRANSIENT);
 						delete [] colname8;
 
-						sqlite3_bind_text(stmt, 3, (char*)GetProp(hWnd, TEXT("DBNAME8")), -1, SQLITE_TRANSIENT);
+						sqlite3_bind_text(stmt, 3, (char*)GetProp(hWnd, T("DBNAME8")), -1, SQLITE_TRANSIENT);
 
 						sqlite3_step(stmt);
 
@@ -5102,7 +5120,7 @@ namespace dialogs {
 				if (wParam == IDM_ADD) {
 					int prevRowNo = ListBox_GetCurSel(hListWnd);
 					if (prevRowNo != -1 && (SendMessage(hToolbarWnd, TB_GETSTATE, IDM_SAVE, 0) & TBSTATE_ENABLED)) {
-						if (IDYES == MessageBox(hWnd, TEXT("Save changes?"), TEXT("Confirmation"), MB_YESNO)) {
+						if (IDYES == MessageBox(hWnd, T("Save changes?"), T("Confirmation"), MB_YESNO)) {
 							SendMessage(hWnd, WMU_SAVE_REFERENCE, prevRowNo, 0);
 							if (SendMessage(hToolbarWnd, TB_GETSTATE, IDM_SAVE, 0) & TBSTATE_ENABLED)
 								return false;
@@ -5141,7 +5159,7 @@ namespace dialogs {
 					if (rowNo == -1)
 						return false;
 
-					if (IDYES != MessageBox(hWnd, TEXT("Are you sure you want to delete?"), TEXT("Confirmation"), MB_YESNO))
+					if (IDYES != MessageBox(hWnd, T("Are you sure you want to delete?"), T("Confirmation"), MB_YESNO))
 						return false;
 
 					int len = ListBox_GetTextLen(hListWnd, rowNo);
@@ -5160,7 +5178,7 @@ namespace dialogs {
 						sqlite3_bind_text(stmt, 2, colname8, -1, SQLITE_TRANSIENT);
 						delete [] colname8;
 
-						sqlite3_bind_text(stmt, 3, (char*)GetProp(hWnd, TEXT("DBNAME8")), -1, SQLITE_TRANSIENT);
+						sqlite3_bind_text(stmt, 3, (char*)GetProp(hWnd, T("DBNAME8")), -1, SQLITE_TRANSIENT);
 
 						if (SQLITE_DONE == sqlite3_step(stmt) && sqlite3_changes(prefs::db) == 1) {
 							ListBox_DeleteString(hListWnd, rowNo);
@@ -5177,7 +5195,7 @@ namespace dialogs {
 							Toolbar_SetButtonState(hToolbarWnd, IDM_SAVE, 0);
 							Toolbar_SetButtonState(hToolbarWnd, IDM_TEST, 0);
 						} else {
-							MessageBox(hWnd, TEXT("Can't remove the reference"), NULL, MB_YESNO);
+							MessageBox(hWnd, T("Can't remove the reference"), NULL, MB_YESNO);
 						}
 					}
 					sqlite3_finalize(stmt);
@@ -5196,7 +5214,7 @@ namespace dialogs {
 					char* query8 = utils::utf16to8(query16);
 					sqlite3_stmt *stmt;
 					if (SQLITE_OK == sqlite3_prepare_v2(db, query8, -1, &stmt, 0)) {
-						MessageBox(hWnd, sqlite3_bind_parameter_count(stmt) != 1 ? TEXT("Error: Query have to use one parameter") : TEXT("OK"), TEXT("Result"), MB_OK);
+						MessageBox(hWnd, sqlite3_bind_parameter_count(stmt) != 1 ? T("Error: Query have to use one parameter") : T("OK"), T("Result"), MB_OK);
 					} else {
 						showDbError(hWnd);
 					}
@@ -5208,8 +5226,8 @@ namespace dialogs {
 
 				if (wParam == IDM_HELP) {
 					TCHAR buf[MAX_TEXT_LENGTH];
-					LoadString(GetModuleHandle(NULL), IDS_REFERENCES_HELP, buf, MAX_TEXT_LENGTH);
-					MessageBox(hWnd, buf, TEXT("References"), MB_OK);
+					i18n::loadString(GetModuleHandle(NULL), IDS_REFERENCES_HELP, buf, MAX_TEXT_LENGTH);
+					MessageBox(hWnd, buf, T("References"), MB_OK);
 				}
 
 				if ((LOWORD(wParam) == IDC_DLG_TITLE || LOWORD(wParam) == IDC_DLG_QUERY) && HIWORD(wParam) == EN_CHANGE) {
@@ -5287,7 +5305,7 @@ namespace dialogs {
 
 				if (GetWindowTextLength(GetDlgItem(hWnd, IDC_DLG_TABLENAME)) == 0 ||
 					GetWindowTextLength(GetDlgItem(hWnd, IDC_DLG_COLNAME)) == 0) {
-					MessageBox(hWnd, TEXT("Table and column are mandatory"), NULL, MB_OK);
+					MessageBox(hWnd, T("Table and column are mandatory"), NULL, MB_OK);
 					return rc;
 				}
 
@@ -5306,7 +5324,7 @@ namespace dialogs {
 						delete [] value8;
 						delete [] value16;
 					}
-					sqlite3_bind_text(stmt, 5, (char*)GetProp(hWnd, TEXT("DBNAME8")), -1, SQLITE_TRANSIENT);
+					sqlite3_bind_text(stmt, 5, (char*)GetProp(hWnd, T("DBNAME8")), -1, SQLITE_TRANSIENT);
 
 					if (SQLITE_ROW == sqlite3_step(stmt)) {
 						rc = true;
@@ -5342,7 +5360,7 @@ namespace dialogs {
 
 			case WMU_UPDATE_REFERENCES: {
 				HWND hListWnd = GetDlgItem(hWnd, IDC_DLG_REFERENCES);
-				char* dbname8 = (char*)GetProp(hWnd, TEXT("DBNAME8"));
+				char* dbname8 = (char*)GetProp(hWnd, T("DBNAME8"));
 
 				ListBox_ResetContent(hListWnd);
 
@@ -5375,6 +5393,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgResultFind (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, lParam);
 				Button_SetCheck(GetDlgItem(hWnd, IDC_DLG_CASE_SENSITIVE), prefs::get("case-sensitive") ? BST_CHECKED : BST_UNCHECKED);
 
@@ -5423,6 +5442,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgUriDbPath (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, lParam);
 
 				HWND hComboxWnd	= GetDlgItem(hWnd, IDC_DLG_DATABASE);
@@ -5449,7 +5469,7 @@ namespace dialogs {
 					HWND hComboxWnd	= GetDlgItem(hWnd, IDC_DLG_DATABASE);
 					GetWindowText(hComboxWnd, buf16, MAX_PATH);
 					TCHAR* trimmed16 = utils::trim(buf16);
-					_sntprintf(path16, MAX_PATH, TEXT("%ls"), _tcslen(trimmed16) ? trimmed16 : TEXT("file::memory:?cache=shared"));
+					_sntprintf(path16, MAX_PATH, T("%ls"), _tcslen(trimmed16) ? trimmed16 : T("file::memory:?cache=shared"));
 					delete [] trimmed16;
 					EndDialog(hWnd, DLG_OK);
 				}
@@ -5472,6 +5492,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgInfo (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				HWND hInfoWnd = GetDlgItem(hWnd, IDC_DLG_INFO);
 				TDlgParam* dp = (TDlgParam*)lParam;
 
@@ -5547,20 +5568,20 @@ namespace dialogs {
 		HWND hWnd = GetParent(hChartWnd);
 		HWND hOptionsWnd = GetDlgItem(hWnd, IDC_DLG_CHART_OPTIONS);
 
-		int type = (int)(LONG_PTR)GetProp(hWnd, TEXT("TYPE"));
-		double* data = (double*)GetProp(hWnd, TEXT("DATA"));
-		int colCount = (int)(LONG_PTR)GetProp(hWnd, TEXT("COLCOUNT"));
-		int rowCount = (int)(LONG_PTR)GetProp(hWnd, TEXT("ROWCOUNT"));
-		double* minmax = (double*)GetProp(hWnd, TEXT("MINMAX"));
+		int type = (int)(LONG_PTR)GetProp(hWnd, T("TYPE"));
+		double* data = (double*)GetProp(hWnd, T("DATA"));
+		int colCount = (int)(LONG_PTR)GetProp(hWnd, T("COLCOUNT"));
+		int rowCount = (int)(LONG_PTR)GetProp(hWnd, T("ROWCOUNT"));
+		double* minmax = (double*)GetProp(hWnd, T("MINMAX"));
 		double minX = minmax[0];
 		double maxX = minmax[1];
 		double minY = minmax[2];
 		double maxY = minmax[3];
-		bool* isColumns = (bool*)GetProp(hWnd, TEXT("ISCOLUMNS"));
-		int* colTypes = (int*)GetProp(hWnd, TEXT("COLTYPES"));
-		BYTE* colColors = (BYTE*)GetProp(hWnd, TEXT("COLCOLORS"));
+		bool* isColumns = (bool*)GetProp(hWnd, T("ISCOLUMNS"));
+		int* colTypes = (int*)GetProp(hWnd, T("COLTYPES"));
+		BYTE* colColors = (BYTE*)GetProp(hWnd, T("COLCOLORS"));
 
-		int colBase = (int)(LONG_PTR)GetProp(hWnd, TEXT("COLBASE"));
+		int colBase = (int)(LONG_PTR)GetProp(hWnd, T("COLBASE"));
 		int colBaseType = colTypes[colBase];
 		bool isExport = _scrollY < 0;
 		int scrollY = _scrollY < 0 ? 0 : _scrollY;
@@ -5623,9 +5644,9 @@ namespace dialogs {
 					// Value and title on bar
 					TCHAR val16[64];
 					if (isNull)
-						_sntprintf(val16, 63, TEXT("N/A"));
+						_sntprintf(val16, 63, T("N/A"));
 					else
-						_sntprintf(val16, 63, TEXT("%g"), data[colNo + rowNo * colCount]);
+						_sntprintf(val16, 63, T("%g"), data[colNo + rowNo * colCount]);
 					SIZE s = {0};
 					GetTextExtentPoint32(hdc, val16, _tcslen(val16), &s);
 
@@ -5650,7 +5671,7 @@ namespace dialogs {
 				TCHAR name[256]{0};
 				ListView_GetItemText(hListWnd, rowNo, colBase, name, 255);
 				if (_tcslen(name) == 0)
-					_sntprintf(name, 10, TEXT("<<Empty>>"));
+					_sntprintf(name, 10, T("<<Empty>>"));
 
 				SetTextColor(hdc, RGB(0, 0, 0));
 				SetBkColor(hdc, RGB(255, 255, 255));
@@ -5670,14 +5691,14 @@ namespace dialogs {
 		}
 
 		if (type == CHART_LINES || type == CHART_DOTS || type == CHART_AREAS || type == CHART_HISTOGRAM) {
-			double zoom = PtrToInt(GetProp(hChartWnd, TEXT("ZOOM"))) / 10.0;
+			double zoom = PtrToInt(GetProp(hChartWnd, T("ZOOM"))) / 10.0;
 			minX /= zoom;
 			maxX /= zoom;
 
 			RECT rc{0};
 			GetClientRect(hChartWnd, &rc);
 			int w = rc.right;
-			double offsetX = (double)PtrToInt(GetProp(hChartWnd, TEXT("POSITION")));
+			double offsetX = (double)PtrToInt(GetProp(hChartWnd, T("POSITION")));
 			offsetX = map(offsetX, 0, w - 2 * CHART_BORDER, 0, maxX - minX);
 
 			minX -= offsetX;
@@ -5721,7 +5742,7 @@ namespace dialogs {
 					TCHAR val[64];
 					time_t rawtime = x0;
 					struct tm ts = *localtime(&rawtime);
-					_tcsftime(val, 64, d < DAY ? TEXT("%Y-%m-%d %H:%M") : TEXT("%Y-%m-%d"), &ts);
+					_tcsftime(val, 64, d < DAY ? T("%Y-%m-%d %H:%M") : T("%Y-%m-%d"), &ts);
 
 					RECT rc {x - 30, 10, x + 30, CHART_BORDER + 5};
 					DrawText(hdc, val, _tcslen(val), &rc, DT_BOTTOM | DT_WORDBREAK | DT_CENTER | DT_CALCRECT);
@@ -5743,7 +5764,7 @@ namespace dialogs {
 					LineTo(hdc, x, h - CHART_BORDER);
 
 					TCHAR val[64];
-					_sntprintf(val, 63, TEXT("%g"), x0);
+					_sntprintf(val, 63, T("%g"), x0);
 
 					RECT rc {x - 30, 0, x + 30, CHART_BORDER - 5};
 					DrawText(hdc, val, _tcslen(val), &rc, DT_BOTTOM | DT_SINGLELINE | DT_CENTER | DT_CALCRECT);
@@ -5769,7 +5790,7 @@ namespace dialogs {
 				LineTo(hdc, x, h - y);
 
 				TCHAR val[64];
-				_sntprintf(val, 63, TEXT("%g"), y0);
+				_sntprintf(val, 63, T("%g"), y0);
 				RECT rc {0, h - y - 10, CHART_BORDER - 5, h - y + 10};
 				DrawText(hdc, val, _tcslen(val), &rc, DT_RIGHT | DT_SINGLELINE | DT_VCENTER);
 				RECT rc2 {x + 5, h - y - 10, w, h - y + 8};
@@ -5982,6 +6003,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgChart (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, lParam);
 				for (int i = 0; i < MAX_CHART_COLOR_COUNT; i++) {
 					hPens[i] = CreatePen(PS_SOLID, 2, COLORS[i]);
@@ -6042,34 +6064,34 @@ namespace dialogs {
 				bool *isColumns = new bool[colCount]{0};
 				BYTE *colColors = new BYTE[colCount]{0};
 
-				SetProp(hWnd, TEXT("COLTYPES"), (HANDLE)colTypes);
-				SetProp(hWnd, TEXT("COLCOLORS"), (HANDLE)colColors);
-				SetProp(hWnd, TEXT("DATA"), (HANDLE)data); // <row><row>...<row>
-				SetProp(hWnd, TEXT("MINMAX"), (HANDLE)minmax); // minX, maxX, minY, maxY
-				SetProp(hWnd, TEXT("ISCOLUMNS"), (HANDLE)isColumns); // render or not
-				SetProp(hWnd, TEXT("COLCOUNT"), IntToPtr(colCount)); // include one hidden
-				SetProp(hWnd, TEXT("ROWCOUNT"), IntToPtr(rowCount));
-				SetProp(hWnd, TEXT("TYPE"), (HANDLE)CHART_NONE);
-				SetProp(hWnd, TEXT("COLBASE"), (HANDLE)0);
+				SetProp(hWnd, T("COLTYPES"), (HANDLE)colTypes);
+				SetProp(hWnd, T("COLCOLORS"), (HANDLE)colColors);
+				SetProp(hWnd, T("DATA"), (HANDLE)data); // <row><row>...<row>
+				SetProp(hWnd, T("MINMAX"), (HANDLE)minmax); // minX, maxX, minY, maxY
+				SetProp(hWnd, T("ISCOLUMNS"), (HANDLE)isColumns); // render or not
+				SetProp(hWnd, T("COLCOUNT"), IntToPtr(colCount)); // include one hidden
+				SetProp(hWnd, T("ROWCOUNT"), IntToPtr(rowCount));
+				SetProp(hWnd, T("TYPE"), (HANDLE)CHART_NONE);
+				SetProp(hWnd, T("COLBASE"), (HANDLE)0);
 
-				SetProp(hWnd, TEXT("MENU"), (HANDLE)LoadMenu(GetModuleHandle(0), MAKEINTRESOURCE(IDC_MENU_CHART)));
+				SetProp(hWnd, T("MENU"), (HANDLE)LoadMenu(GetModuleHandle(0), MAKEINTRESOURCE(IDC_MENU_CHART)));
 
 				HWND hChartWnd = GetDlgItem(hWnd, IDC_DLG_CHART);
 				SetWindowLongPtr(hChartWnd, GWLP_WNDPROC, (LONG_PTR)cbNewChart);
 
 				HWND hOptionsWnd = GetDlgItem(hWnd, IDC_DLG_CHART_OPTIONS);
 				HINSTANCE hInstance = GetModuleHandle(0);
-				CreateWindow(WC_STATIC, TEXT("Type"), WS_VISIBLE | WS_CHILD, 10, 13, 50, 20, hOptionsWnd, NULL, hInstance, NULL);
+				CreateWindow(WC_STATIC, T("Type"), WS_VISIBLE | WS_CHILD, 10, 13, 50, 20, hOptionsWnd, NULL, hInstance, NULL);
 
 				HWND hTypeWnd = CreateWindow(WC_COMBOBOX, NULL, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VISIBLE | WS_CHILD | WS_TABSTOP, 60, 10, 122, 200, hOptionsWnd, (HMENU)IDC_DLG_CHART_TYPE, hInstance, NULL);
-				const TCHAR* types[] = {TEXT("Lines"), TEXT("Dots"), TEXT("Areas"), TEXT("Histogram"), TEXT("Bars")};
+				const TCHAR* types[] = {T("Lines"), T("Dots"), T("Areas"), T("Histogram"), T("Bars")};
 				for (int i = 0; i < 5; i++) {
 					int pos = ComboBox_AddString(hTypeWnd, types[i]);
 					ComboBox_SetItemData(hTypeWnd, pos, i);
 				}
 
 				CreateWindow(WC_STATIC, NULL, WS_VISIBLE | WS_CHILD | SS_ETCHEDHORZ, 10, 40, 174, 1, hOptionsWnd, NULL, hInstance, NULL);
-				CreateWindow(WC_STATIC, TEXT(""), WS_VISIBLE | WS_CHILD, 10, 53, 50, 20, hOptionsWnd, (HMENU)IDC_DLG_CHART_BASE_LABEL, hInstance, NULL);
+				CreateWindow(WC_STATIC, T(""), WS_VISIBLE | WS_CHILD, 10, 53, 50, 20, hOptionsWnd, (HMENU)IDC_DLG_CHART_BASE_LABEL, hInstance, NULL);
 				CreateWindow(WC_COMBOBOX, NULL, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VISIBLE | WS_CHILD | WS_TABSTOP, 60, 50, 122, 200, hOptionsWnd, (HMENU)IDC_DLG_CHART_BASE, hInstance, NULL);
 
 				for (int colNo = 1; colNo < colCount; colNo++) {
@@ -6088,40 +6110,40 @@ namespace dialogs {
 			break;
 
 			case WM_DESTROY: {
-				double* data = (double*)GetProp(hWnd, TEXT("DATA"));
+				double* data = (double*)GetProp(hWnd, T("DATA"));
 				delete [] data;
-				RemoveProp(hWnd, TEXT("DATA"));
+				RemoveProp(hWnd, T("DATA"));
 
-				int* isColumns = (int*)GetProp(hWnd, TEXT("ISCOLUMNS"));
+				int* isColumns = (int*)GetProp(hWnd, T("ISCOLUMNS"));
 				delete [] isColumns;
-				RemoveProp(hWnd, TEXT("ISCOLUMNS"));
+				RemoveProp(hWnd, T("ISCOLUMNS"));
 
-				int* colTypes = (int*)GetProp(hWnd, TEXT("COLTYPES"));
+				int* colTypes = (int*)GetProp(hWnd, T("COLTYPES"));
 				delete [] colTypes;
-				RemoveProp(hWnd, TEXT("COLTYPES"));
+				RemoveProp(hWnd, T("COLTYPES"));
 
-				BYTE* colColors = (BYTE*)GetProp(hWnd, TEXT("COLCOLORS"));
+				BYTE* colColors = (BYTE*)GetProp(hWnd, T("COLCOLORS"));
 				delete [] colColors;
-				RemoveProp(hWnd, TEXT("COLCOLORS"));
+				RemoveProp(hWnd, T("COLCOLORS"));
 
-				double* minmax = (double*)GetProp(hWnd, TEXT("MINMAX"));
+				double* minmax = (double*)GetProp(hWnd, T("MINMAX"));
 				delete [] minmax;
-				RemoveProp(hWnd, TEXT("MINMAX"));
+				RemoveProp(hWnd, T("MINMAX"));
 
-				RemoveProp(hWnd, TEXT("COLCOUNT"));
-				RemoveProp(hWnd, TEXT("ROWCOUNT"));
-				RemoveProp(hWnd, TEXT("COLBASE"));
-				RemoveProp(hWnd, TEXT("TYPE"));
+				RemoveProp(hWnd, T("COLCOUNT"));
+				RemoveProp(hWnd, T("ROWCOUNT"));
+				RemoveProp(hWnd, T("COLBASE"));
+				RemoveProp(hWnd, T("TYPE"));
 
-				DestroyMenu((HMENU)GetProp(hWnd, TEXT("MENU")));
-				RemoveProp(hWnd, TEXT("MENU"));
+				DestroyMenu((HMENU)GetProp(hWnd, T("MENU")));
+				RemoveProp(hWnd, T("MENU"));
 
 				for (int i = 0; i < MAX_CHART_COLOR_COUNT; i++) {
 					DeleteObject(hPens[i]);
 					DeleteObject(hBrushes[i]);
 				}
 
-				RemoveProp(hWnd, TEXT("SCROLLY"));
+				RemoveProp(hWnd, T("SCROLLY"));
 			}
 			break;
 
@@ -6141,17 +6163,17 @@ namespace dialogs {
 			break;
 
 			case WMU_RESORT_DATA: {
-				int colCount = (int)(LONG_PTR)GetProp(hWnd, TEXT("COLCOUNT"));
-				int rowCount = (int)(LONG_PTR)GetProp(hWnd, TEXT("ROWCOUNT"));
+				int colCount = (int)(LONG_PTR)GetProp(hWnd, T("COLCOUNT"));
+				int rowCount = (int)(LONG_PTR)GetProp(hWnd, T("ROWCOUNT"));
 				int size = colCount * rowCount;
 
 				double* data = new double[size];
 				for (int i = 0; i < size; i++)
 					data[i] = CHART_NULL;
 
-				double* srcData = (double*)GetProp(hWnd, TEXT("DATA"));
-				int* colTypes = (int*)GetProp(hWnd, TEXT("COLTYPES"));
-				int colBase = (int)(LONG_PTR)GetProp(hWnd, TEXT("COLBASE"));
+				double* srcData = (double*)GetProp(hWnd, T("DATA"));
+				int* colTypes = (int*)GetProp(hWnd, T("COLTYPES"));
+				int colBase = (int)(LONG_PTR)GetProp(hWnd, T("COLBASE"));
 				if (colTypes[colBase] == CHART_TEXT)
 					colBase = 0;
 
@@ -6169,26 +6191,26 @@ namespace dialogs {
 				}
 
 				delete [] srcData;
-				SetProp(hWnd, TEXT("DATA"), data);
+				SetProp(hWnd, T("DATA"), data);
 			}
 			break;
 
 			case WMU_UPDATE_MINMAX: {
-				int colCount = (int)(LONG_PTR)GetProp(hWnd, TEXT("COLCOUNT"));
-				int rowCount = (int)(LONG_PTR)GetProp(hWnd, TEXT("ROWCOUNT"));
+				int colCount = (int)(LONG_PTR)GetProp(hWnd, T("COLCOUNT"));
+				int rowCount = (int)(LONG_PTR)GetProp(hWnd, T("ROWCOUNT"));
 
-				bool* isColumns = (bool*)GetProp(hWnd, TEXT("ISCOLUMNS"));
-				double* minmax = (double*)GetProp(hWnd, TEXT("MINMAX"));
-				double* data = (double*)GetProp(hWnd, TEXT("DATA"));
+				bool* isColumns = (bool*)GetProp(hWnd, T("ISCOLUMNS"));
+				double* minmax = (double*)GetProp(hWnd, T("MINMAX"));
+				double* data = (double*)GetProp(hWnd, T("DATA"));
 
 
-				int colBase = (int)(LONG_PTR)GetProp(hWnd, TEXT("COLBASE"));
+				int colBase = (int)(LONG_PTR)GetProp(hWnd, T("COLBASE"));
 				double minX = CHART_MAX;
 				double maxX = -CHART_MAX;
 				double minY = CHART_MAX;
 				double maxY = -CHART_MAX;
 
-				int* colTypes = (int*)GetProp(hWnd, TEXT("COLTYPES"));
+				int* colTypes = (int*)GetProp(hWnd, T("COLTYPES"));
 				for (int colNo = 0; colNo < colCount; colNo++) {
 					if (colTypes[colNo] == CHART_TEXT)
 							continue;
@@ -6230,6 +6252,7 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgBindParameters (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, (LONG)lParam);
 
 				sqlite3_stmt* stmt = (sqlite3_stmt*)lParam;
@@ -6246,7 +6269,7 @@ namespace dialogs {
 					const char* name8 = (char*)sqlite3_bind_parameter_name(stmt, i);
 					TCHAR* name16 = utils::utf8to16(name8);
 
-					CreateWindow(WC_STATIC, _tcslen(name16) ? name16 : TEXT("(Unnamed)"), WS_VISIBLE | WS_CHILD | SS_RIGHT, 5 * s.x, 6 * s.y + lineH * (i - 1) * s.y, 95 * s.x, 12 * s.y, hWnd, (HMENU)IntToPtr(IDC_ROW_LABEL +  i), GetModuleHandle(0), 0);
+					CreateWindow(WC_STATIC, _tcslen(name16) ? name16 : T("(Unnamed)"), WS_VISIBLE | WS_CHILD | SS_RIGHT, 5 * s.x, 6 * s.y + lineH * (i - 1) * s.y, 95 * s.x, 12 * s.y, hWnd, (HMENU)IntToPtr(IDC_ROW_LABEL +  i), GetModuleHandle(0), 0);
 
 					if (_tcslen(name16)) {
 						HWND hComboWnd = CreateWindow(WC_COMBOBOX, NULL, WS_VISIBLE | WS_CHILD | WS_BORDER | WS_CLIPSIBLINGS | WS_TABSTOP | CBS_DROPDOWN, 105 * s.x, 5 * s.y + lineH * (i - 1) * s.y, 185 * s.x, 200 * s.y, hWnd, (HMENU)IntToPtr(IDC_ROW_EDIT + i), GetModuleHandle(0), 0);
@@ -6322,12 +6345,13 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgDrop (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, (LONG)lParam);
 				HWND hTypeWnd = GetDlgItem(hWnd, IDC_DLG_TYPE);
-				ComboBox_AddString(hTypeWnd, TEXT("SELECT"));
-				ComboBox_AddString(hTypeWnd, TEXT("UPDATE"));
-				ComboBox_AddString(hTypeWnd, TEXT("INSERT"));
-				ComboBox_AddString(hTypeWnd, TEXT("DELETE"));
+				ComboBox_AddString(hTypeWnd, T("SELECT"));
+				ComboBox_AddString(hTypeWnd, T("UPDATE"));
+				ComboBox_AddString(hTypeWnd, T("INSERT"));
+				ComboBox_AddString(hTypeWnd, T("DELETE"));
 				ComboBox_SetCurSel(hTypeWnd, 0);
 
 				POINTFLOAT s = utils::getDlgScale(hWnd);
@@ -6357,7 +6381,7 @@ namespace dialogs {
 					}
 					EnumChildWindows(hColumnsWnd, (WNDENUMPROC)cbEnumChildren, (LPARAM)ACTION_SETPARENTFONT);
 
-					SetProp(hColumnsWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hColumnsWnd, GWLP_WNDPROC, (LONG_PTR)cbNewScroll));
+					SetProp(hColumnsWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hColumnsWnd, GWLP_WNDPROC, (LONG_PTR)cbNewScroll));
 					SendMessage(hColumnsWnd, WMU_SET_SCROLL_HEIGHT, colNo * lineH * s.y, 0);
 
 				}
@@ -6402,26 +6426,26 @@ namespace dialogs {
 						GetWindowText(hColumnWnd, colName, 255);
 
 						if (_tcslen(columns) > 0)
-							_tcscat(columns, type == OP_SELECT ? TEXT(",\n       ") : type == OP_DELETE ? TEXT(" and ") : TEXT(", "));
+							_tcscat(columns, type == OP_SELECT ? T(",\n       ") : type == OP_DELETE ? T(" and ") : T(", "));
 						_tcscat(columns, colName);
 						if (type == OP_UPDATE || type == OP_DELETE)
-							_tcscat(columns, TEXT(" = ?"));
+							_tcscat(columns, T(" = ?"));
 
 						valCount++;
 					}
 
 					if (type == OP_SELECT)
-						_sntprintf(res, 255, TEXT("select %ls\n  from %ls"), columns, fullname16);
+						_sntprintf(res, 255, T("select %ls\n  from %ls"), columns, fullname16);
 					if (type == OP_UPDATE)
-						_sntprintf(res, 255, TEXT("update %ls set %ls where"), fullname16, columns);
+						_sntprintf(res, 255, T("update %ls set %ls where"), fullname16, columns);
 					if (type == OP_INSERT) {
 						TCHAR placeholders[valCount * 3 + 1]{0};
 						for (int i= 0; i < valCount; i++)
-							_tcscat(placeholders, i == 0 ? TEXT("?") : TEXT(", ?"));
-						_sntprintf(res, 255, TEXT("insert into %ls (%ls) values (%ls)"), fullname16, columns, placeholders);
+							_tcscat(placeholders, i == 0 ? T("?") : T(", ?"));
+						_sntprintf(res, 255, T("insert into %ls (%ls) values (%ls)"), fullname16, columns, placeholders);
 					}
 					if (type == OP_DELETE)
-						_sntprintf(res, 255, TEXT("delete from %ls where %ls"), fullname16, columns);
+						_sntprintf(res, 255, T("delete from %ls where %ls"), fullname16, columns);
 
 					free(fullname16);
 
@@ -6488,7 +6512,7 @@ namespace dialogs {
 	LRESULT CALLBACK cbNewTabSettings(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_GETDLGCODE: {
-				return DLGC_WANTALLKEYS | CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+				return DLGC_WANTALLKEYS | CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 			}
 			break;
 
@@ -6503,7 +6527,7 @@ namespace dialogs {
 				if (HIWORD(wParam) == STN_CLICKED && (LOWORD(wParam) >= IDC_DLG_COLOR && LOWORD(wParam) < IDC_DLG_COLOR + SETTING_COLOR_COUNT)) {
 					COLORREF colors[16] = {GetSysColor(COLOR_BTNFACE)}; // Fix bug: sometimes dialog has filled background as the first custom color.
 
-					HBRUSH* brushes = (HBRUSH*)GetProp(GetParent(hWnd), TEXT("BRUSHES"));
+					HBRUSH* brushes = (HBRUSH*)GetProp(GetParent(hWnd), T("BRUSHES"));
 					int brushNo = LOWORD(wParam) - IDC_DLG_COLOR;
 					CHOOSECOLOR cc = {0};
 					cc.lStructSize = sizeof(cc);
@@ -6525,12 +6549,12 @@ namespace dialogs {
 
 				if (HIWORD(wParam) == STN_CLICKED && LOWORD(wParam) == IDC_DLG_USE_LOGGER) {
 					TCHAR loggerPath16[MAX_PATH + 1];
-					_sntprintf(loggerPath16, MAX_PATH, TEXT("%ls\\logger.exe"), APP_PATH);
+					_sntprintf(loggerPath16, MAX_PATH, T("%ls\\logger.exe"), APP_PATH);
 					if (Button_GetCheck(GetDlgItem(hWnd, IDC_DLG_USE_LOGGER)) && !utils::isFileExists(loggerPath16) && !IsWindow(hLoggerWnd)) {
 						TCHAR msg16[2048];
-						_sntprintf(msg16, 1023, TEXT("The special logger.exe is required. Do you want to download it to %ls? Check Wiki if you have questions about it."), loggerPath16);
+						_sntprintf(msg16, 1023, T("The special logger.exe is required. Do you want to download it to %ls? Check Wiki if you have questions about it."), loggerPath16);
 
-						if (IDOK == MessageBox(hWnd, msg16, TEXT("Confirmation"), MB_OKCANCEL)) {
+						if (IDOK == MessageBox(hWnd, msg16, T("Confirmation"), MB_OKCANCEL)) {
 								char url8[1024];
 								snprintf(url8, 1023, "github.com/little-brother/logger/releases/latest/download/logger-x%i.zip", GUI_PLATFORM);
 
@@ -6547,7 +6571,7 @@ namespace dialogs {
 
 									unsigned char* data8 = new unsigned char[MAX(unpackLen, 1)] {0};
 									if (TINF_OK == (tinf_uncompress(data8, &unpackLen, buf8 + 30 + nameLen + nameExLen, packLen))) {
-										FILE* f = _tfopen(loggerPath16, TEXT("wb"));
+										FILE* f = _tfopen(loggerPath16, T("wb"));
 										if (f) {
 											fwrite(data8, 1, unpackLen, f);
 											fclose(f);
@@ -6562,7 +6586,7 @@ namespace dialogs {
 
 								if (!isDone) {
 									CheckDlgButton(hWnd, IDC_DLG_USE_LOGGER, BST_UNCHECKED);
-									MessageBox(hWnd, TEXT("Can't download and run logger.exe.\nCheck an ethernet connection."), TEXT("Error"), MB_OK);
+									MessageBox(hWnd, T("Can't download and run logger.exe.\nCheck an ethernet connection."), T("Error"), MB_OK);
 								}
 						} else {
 							CheckDlgButton(hWnd, IDC_DLG_USE_LOGGER, BST_UNCHECKED);
@@ -6575,7 +6599,7 @@ namespace dialogs {
 			case WM_CTLCOLORSTATIC: {
 				int id = GetDlgCtrlID((HWND)lParam);
 				if (id >= IDC_DLG_COLOR && id < IDC_DLG_COLOR + SETTING_COLOR_COUNT) {
-					HBRUSH* brushes = (HBRUSH*)GetProp(GetParent(hWnd), TEXT("BRUSHES"));
+					HBRUSH* brushes = (HBRUSH*)GetProp(GetParent(hWnd), T("BRUSHES"));
 					int brushNo = id - IDC_DLG_COLOR;
 					HBRUSH hBrush = brushes[brushNo];
 					HDC hDC = (HDC)wParam;
@@ -6593,7 +6617,7 @@ namespace dialogs {
 			break;
 		}
 
-		return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+		return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 	}
 
 
@@ -6601,24 +6625,25 @@ namespace dialogs {
 	BOOL CALLBACK cbDlgSettings (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				HWND hTabWnd = GetDlgItem(hWnd, IDC_DLG_SETTING_TAB);
 				TCITEM tci;
 				tci.mask = TCIF_TEXT | TCIF_IMAGE;
 				tci.iImage = 0;
-				tci.pszText = TEXT("General");
+				tci.pszText = T("General");
 				tci.cchTextMax = 10;
 				TabCtrl_InsertItem(hTabWnd, 0, &tci);
-				tci.pszText = TEXT("Appearance");
+				tci.pszText = T("Appearance");
 				tci.cchTextMax = 20;
 				TabCtrl_InsertItem(hTabWnd, 1, &tci);
-				tci.pszText = TEXT("Extra");
+				tci.pszText = T("Extra");
 				tci.cchTextMax = 20;
 				TabCtrl_InsertItem(hTabWnd, 2, &tci);
-				SetWindowTheme(hTabWnd, TEXT(" "), TEXT(" "));
+				SetWindowTheme(hTabWnd, T(" "), T(" "));
 
 				EnumChildWindows(hWnd, (WNDENUMPROC)cbEnumFixEditHeights, (LPARAM)utils::getEditHeight(hWnd));
 				EnumChildWindows(hWnd, (WNDENUMPROC)cbEnumChildrenReparent, (LPARAM)hTabWnd);
-				SetProp(hTabWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hTabWnd, GWLP_WNDPROC, (LONG_PTR)cbNewTabSettings));
+				SetProp(hTabWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hTabWnd, GWLP_WNDPROC, (LONG_PTR)cbNewTabSettings));
 
 				// There is a some issue for edit after the combobox reparenting
 				// So just recreate it. Use for font family and size
@@ -6648,21 +6673,21 @@ namespace dialogs {
 				for (int i = 0; i < 11; i++) {
 					idx = fontSize == sizes[i] ? i : idx;
 					TCHAR buf[4];
-					_sntprintf(buf, 3, TEXT("%i"), sizes[i]);
+					_sntprintf(buf, 3, T("%i"), sizes[i]);
 					ComboBox_AddString(hFontSize, buf);
 				}
 				if (idx != -1) {
 					ComboBox_SetCurSel(hFontSize, idx);
 				} else {
 					TCHAR fs[10];
-					_sntprintf(fs, 9, TEXT("%i"), fontSize);
+					_sntprintf(fs, 9, T("%i"), fontSize);
 					ComboBox_SetText(hFontSize, fs);
 				}
 
 				HWND hExitByEscape = GetDlgItem(hTabWnd, IDC_DLG_EXIT_BY_ESCAPE);
-				ComboBox_AddString(hExitByEscape, TEXT("Do nothing"));
-				ComboBox_AddString(hExitByEscape, TEXT("Close application"));
-				ComboBox_AddString(hExitByEscape, TEXT("Ask before closing the app"));
+				ComboBox_AddString(hExitByEscape, T("Do nothing"));
+				ComboBox_AddString(hExitByEscape, T("Close application"));
+				ComboBox_AddString(hExitByEscape, T("Ask before closing the app"));
 				ComboBox_SetCurSel(hExitByEscape, prefs::get("exit-by-escape"));
 
 				HWND hFontFamily = recreateDropDown(IDC_DLG_FONT_FAMILY);
@@ -6695,16 +6720,16 @@ namespace dialogs {
 				Button_SetCheck(GetDlgItem(hTabWnd, IDC_DLG_ENABLE_AI), prefs::get("ai-enable") ? BST_CHECKED : BST_UNCHECKED);
 
 				TCHAR buf[256];
-				_sntprintf(buf, 255, TEXT("%i"), prefs::get("row-limit"));
+				_sntprintf(buf, 255, T("%i"), prefs::get("row-limit"));
 				SetDlgItemText(hTabWnd, IDC_DLG_ROW_LIMIT, buf);
 
-				_sntprintf(buf, 255, TEXT("%i"), prefs::get("cli-row-limit"));
+				_sntprintf(buf, 255, T("%i"), prefs::get("cli-row-limit"));
 				SetDlgItemText(hTabWnd, IDC_DLG_CLI_ROW_LIMIT, buf);
 
-				_sntprintf(buf, 255, TEXT("%i"), prefs::get("beep-query-duration"));
+				_sntprintf(buf, 255, T("%i"), prefs::get("beep-query-duration"));
 				SetDlgItemText(hTabWnd, IDC_DLG_BEEP_ON_QUERY_END, buf);
 
-				_sntprintf(buf, 255, TEXT("%i"), prefs::get("http-server-port"));
+				_sntprintf(buf, 255, T("%i"), prefs::get("http-server-port"));
 				SetDlgItemText(hTabWnd, IDC_DLG_HTTP_SERVER_PORT, buf);
 				EnableWindow(GetDlgItem(hTabWnd, IDC_DLG_HTTP_SERVER_PORT), prefs::get("http-server"));
 
@@ -6727,7 +6752,7 @@ namespace dialogs {
 
 				HWND hDelimiter = GetDlgItem(hTabWnd, IDC_DLG_DELIMITER);
 				for (int i = 0; i < 4; i++)
-					ComboBox_AddString(hDelimiter, i != 2 ? tools::DELIMITERS[i] : TEXT("Tab"));
+					ComboBox_AddString(hDelimiter, i != 2 ? tools::DELIMITERS[i] : T("Tab"));
 				ComboBox_SetCurSel(hDelimiter, prefs::get("copy-to-clipboard-delimiter"));
 
 				HBRUSH* brushes = new HBRUSH[SETTING_COLOR_COUNT]{0};
@@ -6744,7 +6769,7 @@ namespace dialogs {
 				brushes[9] = CreateSolidBrush(prefs::get("color-integer"));
 				brushes[10] = CreateSolidBrush(prefs::get("color-real"));
 				brushes[11] = CreateSolidBrush(prefs::get("color-current-cell"));
-				SetProp(hWnd, TEXT("BRUSHES"), (HANDLE)brushes);
+				SetProp(hWnd, T("BRUSHES"), (HANDLE)brushes);
 
 				SendMessage(hWnd, WMU_TAB_CHANGED, lParam < TabCtrl_GetItemCount(hTabWnd) ? lParam : 0, 0);
 				utils::alignDialog(hWnd, hMainWnd);
@@ -6805,7 +6830,7 @@ namespace dialogs {
 					prefs::set("google-api-key", googleApiKey8);
 					delete [] googleApiKey8;
 
-					HBRUSH* brushes = (HBRUSH*)GetProp(hWnd, TEXT("BRUSHES"));
+					HBRUSH* brushes = (HBRUSH*)GetProp(hWnd, T("BRUSHES"));
 					prefs::set("color-keyword", GetBrushColor(brushes[0]));
 					prefs::set("color-function", GetBrushColor(brushes[1]));
 					prefs::set("color-quoted", GetBrushColor(brushes[2]));
@@ -6873,11 +6898,11 @@ namespace dialogs {
 			break;
 
 			case WM_CLOSE: {
-				HBRUSH* brushes = (HBRUSH*)GetProp(hWnd, TEXT("BRUSHES"));
+				HBRUSH* brushes = (HBRUSH*)GetProp(hWnd, T("BRUSHES"));
 				for (int i = 0; i < SETTING_COLOR_COUNT; i++)
 					DeleteObject(brushes[i]);
 				delete [] brushes;
-				RemoveProp(hWnd, TEXT("BRUSHES"));
+				RemoveProp(hWnd, T("BRUSHES"));
 			}
 			break;
 		}
@@ -6945,7 +6970,7 @@ namespace dialogs {
 			return 0;
 		}
 
-		return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+		return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 	}
 
 	// USERDATA = lParam
@@ -6955,69 +6980,70 @@ namespace dialogs {
 			encrypt database - db can execute query, lParam is not set, lParam = 0
 			attach database - db can execute query, lParam is set as "attach database as ...", lParam = dbpath8
 	*/
-	const TCHAR* ciphers[7] = {TEXT(""), TEXT("aes128cbc"), TEXT("aes256cbc"), TEXT("chacha20"), TEXT("sqlcipher"), TEXT("rc4"), TEXT("ascon128")};
+	const TCHAR* ciphers[7] = {T(""), T("aes128cbc"), T("aes256cbc"), T("chacha20"), T("sqlcipher"), T("rc4"), T("ascon128")};
 	BOOL CALLBACK cbDlgEncryption (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_INITDIALOG: {
+			i18n::translateWindow(hWnd);
 				SetWindowLongPtr(hWnd, GWLP_USERDATA, lParam);
 
 				HWND hCombo = GetDlgItem(hWnd, IDC_DLG_CIPHER);
-				ComboBox_AddString(hCombo, TEXT("None"));
-				ComboBox_AddString(hCombo, TEXT("wxSQLite3: AES 128 Bit CBC"));
-				ComboBox_AddString(hCombo, TEXT("wxSQLite3: AES 256 Bit CBC"));
-				ComboBox_AddString(hCombo, TEXT("sqleet: ChaCha20"));
-				ComboBox_AddString(hCombo, TEXT("SQLCipher: AES 256 Bit CBC"));
-				ComboBox_AddString(hCombo, TEXT("System.Data.SQLite: RC4"));
-				ComboBox_AddString(hCombo, TEXT("Ascon: Ascon-128 v1.2"));
+				ComboBox_AddString(hCombo, T("None"));
+				ComboBox_AddString(hCombo, T("wxSQLite3: AES 128 Bit CBC"));
+				ComboBox_AddString(hCombo, T("wxSQLite3: AES 256 Bit CBC"));
+				ComboBox_AddString(hCombo, T("sqleet: ChaCha20"));
+				ComboBox_AddString(hCombo, T("SQLCipher: AES 256 Bit CBC"));
+				ComboBox_AddString(hCombo, T("System.Data.SQLite: RC4"));
+				ComboBox_AddString(hCombo, T("Ascon: Ascon-128 v1.2"));
 				ComboBox_SetCurSel(hCombo, 0);
 
 				hCombo = GetDlgItem(hWnd, IDC_DLG_CIPHER_PAGESIZE);
-				ComboBox_AddString(hCombo, TEXT("0"));
-				ComboBox_AddString(hCombo, TEXT("512"));
-				ComboBox_AddString(hCombo, TEXT("1024"));
-				ComboBox_AddString(hCombo, TEXT("2048"));
-				ComboBox_AddString(hCombo, TEXT("4096"));
-				ComboBox_AddString(hCombo, TEXT("8192"));
-				ComboBox_AddString(hCombo, TEXT("16384"));
-				ComboBox_AddString(hCombo, TEXT("32768"));
-				ComboBox_AddString(hCombo, TEXT("65536"));
+				ComboBox_AddString(hCombo, T("0"));
+				ComboBox_AddString(hCombo, T("512"));
+				ComboBox_AddString(hCombo, T("1024"));
+				ComboBox_AddString(hCombo, T("2048"));
+				ComboBox_AddString(hCombo, T("4096"));
+				ComboBox_AddString(hCombo, T("8192"));
+				ComboBox_AddString(hCombo, T("16384"));
+				ComboBox_AddString(hCombo, T("32768"));
+				ComboBox_AddString(hCombo, T("65536"));
 				ComboBox_SetCurSel(hCombo, 0);
 
 				hCombo = GetDlgItem(hWnd, IDC_DLG_CIPHER_KDF_ALGORITHM);
-				ComboBox_AddString(hCombo, TEXT("SHA1"));
-				ComboBox_AddString(hCombo, TEXT("SHA256"));
-				ComboBox_AddString(hCombo, TEXT("SHA512"));
+				ComboBox_AddString(hCombo, T("SHA1"));
+				ComboBox_AddString(hCombo, T("SHA256"));
+				ComboBox_AddString(hCombo, T("SHA512"));
 
 				hCombo = GetDlgItem(hWnd, IDC_DLG_CIPHER_HMAC_ALGORITHM);
-				ComboBox_AddString(hCombo, TEXT("SHA1"));
-				ComboBox_AddString(hCombo, TEXT("SHA256"));
-				ComboBox_AddString(hCombo, TEXT("SHA512"));
+				ComboBox_AddString(hCombo, T("SHA1"));
+				ComboBox_AddString(hCombo, T("SHA256"));
+				ComboBox_AddString(hCombo, T("SHA512"));
 
 				hCombo = GetDlgItem(hWnd, IDC_DLG_CIPHER_HMAC_PGNO);
-				ComboBox_AddString(hCombo, TEXT("native"));
-				ComboBox_AddString(hCombo, TEXT("little endian"));
-				ComboBox_AddString(hCombo, TEXT("big-endian"));
+				ComboBox_AddString(hCombo, T("native"));
+				ComboBox_AddString(hCombo, T("little endian"));
+				ComboBox_AddString(hCombo, T("big-endian"));
 
 				hCombo = GetDlgItem(hWnd, IDC_DLG_CIPHER_HMAC_USE);
-				ComboBox_AddString(hCombo, TEXT("no"));
-				ComboBox_AddString(hCombo, TEXT("yes"));
+				ComboBox_AddString(hCombo, T("no"));
+				ComboBox_AddString(hCombo, T("yes"));
 
 				hCombo = GetDlgItem(hWnd, IDC_DLG_CIPHER_PROFILE);
-				ComboBox_AddString(hCombo, TEXT("Custom"));
-				ComboBox_AddString(hCombo, TEXT("v1"));
-				ComboBox_AddString(hCombo, TEXT("v2"));
-				ComboBox_AddString(hCombo, TEXT("v3"));
-				ComboBox_AddString(hCombo, TEXT("v4"));
+				ComboBox_AddString(hCombo, T("Custom"));
+				ComboBox_AddString(hCombo, T("v1"));
+				ComboBox_AddString(hCombo, T("v2"));
+				ComboBox_AddString(hCombo, T("v3"));
+				ComboBox_AddString(hCombo, T("v4"));
 				ComboBox_SetCurSel(hCombo, 0);
 
 				bool isOpen = SQLITE_OK == sqlite3_exec(db, "select * from sqlite_master limit 1", 0, 0, 0);
 				int mode = !isOpen ? ENCRYPT_MODE_OPEN : isOpen && !lParam ? ENCRYPT_MODE_REKEY : ENCRYPT_MODE_ATTACH;
-				SetProp(hWnd, TEXT("MODE"), IntToPtr(mode));
+				SetProp(hWnd, T("MODE"), IntToPtr(mode));
 
 				const char* dbpath8 = mode == ENCRYPT_MODE_OPEN ? sqlite3_db_filename((sqlite3*)lParam, 0) :
 					mode == ENCRYPT_MODE_REKEY ? sqlite3_db_filename(db, 0) :
 					(const char*) lParam;
-				SetProp(hWnd, TEXT("DBPATH8"), (HANDLE)dbpath8);
+				SetProp(hWnd, T("DBPATH8"), (HANDLE)dbpath8);
 
 				sqlite3_stmt *stmt;
 				if (SQLITE_OK == sqlite3_prepare_v2(prefs::db,
@@ -7044,19 +7070,19 @@ namespace dialogs {
 						} else {
 							SendMessage(hWnd, WMU_SET_VALUE, idc, sqlite3_column_int(stmt, 1));
 						}
-						SetProp(GetDlgItem(hWnd, idc), TEXT("PROTECTED"), IntToPtr(1));
+						SetProp(GetDlgItem(hWnd, idc), T("PROTECTED"), IntToPtr(1));
 					}
 				}
 				sqlite3_finalize(stmt);
 
 				SendMessage(hWnd, WMU_CIPHER_CHANGED, 0, 0);
 				for (int idc = IDC_DLG_CIPHER_KEY; idc <= IDC_DLG_CIPHER_HEADER_SIZE; idc++)
-					RemoveProp(GetDlgItem(hWnd, idc), TEXT("PROTECTED"));
+					RemoveProp(GetDlgItem(hWnd, idc), T("PROTECTED"));
 
 				HICON hIcon = ImageList_GetIcon(hIconsImageList, 1, 0);
 				HWND hKeyIconWnd = GetDlgItem(hWnd, IDC_DLG_CIPHER_SHOW_KEY);
 				SendMessage(hKeyIconWnd, STM_SETICON, (LPARAM)hIcon, 0);
-				SetProp(hKeyIconWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hKeyIconWnd, GWLP_WNDPROC, (LONG_PTR)cbNewKeyIcon));
+				SetProp(hKeyIconWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hKeyIconWnd, GWLP_WNDPROC, (LONG_PTR)cbNewKeyIcon));
 
 				EnumChildWindows(hWnd, (WNDENUMPROC)cbEnumFixEditHeights, (LPARAM)utils::getEditHeight(hWnd));
 			}
@@ -7107,15 +7133,15 @@ namespace dialogs {
 				}
 
 				if (wParam == IDC_DLG_HELP)
-					ShellExecute(0, 0, TEXT("https://utelle.github.io/SQLite3MultipleCiphers/docs/ciphers/cipher_legacy_mode/"), 0, 0 , SW_SHOW);
+					ShellExecute(0, 0, T("https://utelle.github.io/SQLite3MultipleCiphers/docs/ciphers/cipher_legacy_mode/"), 0, 0 , SW_SHOW);
 
 				if (wParam == IDC_DLG_CANCEL || wParam == IDCANCEL)
 					EndDialog(hWnd, DLG_CANCEL);
 
 				if (wParam == IDC_DLG_OK || wParam == IDOK) {
 					sqlite3* prefsDb = prefs::db;
-					int mode = PtrToInt(GetProp(hWnd, TEXT("MODE")));
-					const char* dbpath8 = (const char*)GetProp(hWnd, TEXT("DBPATH8"));
+					int mode = PtrToInt(GetProp(hWnd, T("MODE")));
+					const char* dbpath8 = (const char*)GetProp(hWnd, T("DBPATH8"));
 					int iCipher = ComboBox_GetCurSel(GetDlgItem(hWnd, IDC_DLG_CIPHER));
 
 					bool isLegacy = Button_GetState(GetDlgItem(hWnd, IDC_DLG_CIPHER_LEGACY)) == BST_CHECKED;
@@ -7134,8 +7160,8 @@ namespace dialogs {
 						GetDlgItemText(hWnd, IDC_DLG_CIPHER_PAGESIZE, buf16, 64);
 						pageSizeTo = _ttoi(buf16);
 
-						if (GetProp(hMainWnd, TEXT("ISENCRYPT")) && pageSizeTo != 0 && pageSizeFrom != pageSizeTo) {
-							MessageBox(hWnd, TEXT("New parameters require to change a page size. It doesn't supported for an encrypted database. Disable the current cipher and apply new parameters over the unencrypted database."), 0, MB_OK);
+						if (GetProp(hMainWnd, T("ISENCRYPT")) && pageSizeTo != 0 && pageSizeFrom != pageSizeTo) {
+							MessageBox(hWnd, T("New parameters require to change a page size. It doesn't supported for an encrypted database. Disable the current cipher and apply new parameters over the unencrypted database."), 0, MB_OK);
 							return false;
 						}
 
@@ -7143,7 +7169,7 @@ namespace dialogs {
 							char query8[256];
 							snprintf(query8, 256, "pragma page_size = %i; vacuum;", pageSizeTo);
 							if (SQLITE_OK != sqlite3_exec(db, query8, 0, 0, 0)) {
-								MessageBox(hWnd, TEXT("Error: Can't change page size before rekey"), 0, MB_OK);
+								MessageBox(hWnd, T("Error: Can't change page size before rekey"), 0, MB_OK);
 								return false;
 							}
 						}
@@ -7155,17 +7181,17 @@ namespace dialogs {
 						HWND hCtrl = GetDlgItem(hWnd, idc);
 
 						if (idc == IDC_DLG_CIPHER)
-							_sntprintf(buf16, 63, TEXT("%ls"), ciphers[ComboBox_GetCurSel(hCtrl)]);
+							_sntprintf(buf16, 63, T("%ls"), ciphers[ComboBox_GetCurSel(hCtrl)]);
 
 						if (idc == IDC_DLG_CIPHER_LEGACY)
-							_sntprintf(buf16, 63, TEXT("%i"), Button_GetState(hCtrl) == BST_CHECKED);
+							_sntprintf(buf16, 63, T("%i"), Button_GetState(hCtrl) == BST_CHECKED);
 
 						if (idc == IDC_DLG_CIPHER_PROFILE)
-							_sntprintf(buf16, 63, TEXT("%i"), ComboBox_GetCurSel(hCtrl));
+							_sntprintf(buf16, 63, T("%i"), ComboBox_GetCurSel(hCtrl));
 
 						if (idc == IDC_DLG_CIPHER_KDF_ALGORITHM || idc == IDC_DLG_CIPHER_HMAC_ALGORITHM ||
 							idc == IDC_DLG_CIPHER_HMAC_PGNO || idc == IDC_DLG_CIPHER_HMAC_USE)
-							_sntprintf(buf16, 63, TEXT("%i"), ComboBox_GetCurSel(hCtrl));
+							_sntprintf(buf16, 63, T("%i"), ComboBox_GetCurSel(hCtrl));
 
 						char* buf8 = utils::utf16to8(buf16);
 						char sql8[1024];
@@ -7248,7 +7274,7 @@ namespace dialogs {
 					}
 
 					if (mode == ENCRYPT_MODE_REKEY) {
-						int rcBackup = MessageBox(hWnd, TEXT("Encryption can damage the database. Create a backup?"), TEXT("Alert"), MB_ICONASTERISK | MB_YESNOCANCEL);
+						int rcBackup = MessageBox(hWnd, T("Encryption can damage the database. Create a backup?"), T("Alert"), MB_ICONASTERISK | MB_YESNOCANCEL);
 						rc = rcBackup == IDCANCEL ? SQLITE_ABORT : SQLITE_OK;
 
 						if (rcBackup == IDYES) {
@@ -7260,7 +7286,7 @@ namespace dialogs {
 							delete [] dbname8;
 							delete [] dbname16;
 
-							if (utils::saveFile(path16, TEXT("Databases (*.sqlite, *.sqlite3, *.db, *.db3)\0*.sqlite;*.sqlite3;*.db;*.db3\0All\0*.*\0"), TEXT("sqlite"), hWnd)) {
+							if (utils::saveFile(path16, T("Databases (*.sqlite, *.sqlite3, *.db, *.db3)\0*.sqlite;*.sqlite3;*.db;*.db3\0All\0*.*\0"), T("sqlite"), hWnd)) {
 								char* path8 = utils::utf16to8(path16);
 								char query8[strlen(path8) + 256];
 								sprintf(query8, "vacuum main into '%s'", path8);
@@ -7317,12 +7343,12 @@ namespace dialogs {
 			case WMU_SET_VALUE: {
 				TCHAR buf[64];
 				HWND hCtrl = GetDlgItem(hWnd, wParam);
-				if (GetProp(hCtrl, TEXT("PROTECTED")))
+				if (GetProp(hCtrl, T("PROTECTED")))
 					return false;
 
 				GetClassName((HWND)hCtrl, buf, 64);
 				if (wParam == IDC_DLG_CIPHER_PAGESIZE) {
-					_sntprintf(buf, 63, TEXT("%i"), lParam);
+					_sntprintf(buf, 63, T("%i"), lParam);
 					int pos = ComboBox_FindStringExact(hCtrl, 0, buf);
 					ComboBox_SetCurSel(hCtrl, MAX(0, pos));
 				} else if (_tcscmp(buf, WC_COMBOBOX) == 0) {
@@ -7330,8 +7356,8 @@ namespace dialogs {
 				} else if ((_tcscmp(buf, WC_BUTTON) == 0) && (GetWindowLongPtr(hCtrl, GWL_STYLE) & BS_CHECKBOX) == BS_CHECKBOX) {
 					Button_SetCheck(hCtrl, lParam > 0 ? BST_CHECKED : BST_UNCHECKED);
 				} else {
-					_sntprintf(buf, 63, TEXT("%i"), lParam);
-					SetWindowText(hCtrl, lParam == -1 ? TEXT("") : buf);
+					_sntprintf(buf, 63, T("%i"), lParam);
+					SetWindowText(hCtrl, lParam == -1 ? T("") : buf);
 				}
 			}
 			break;
@@ -7349,7 +7375,7 @@ namespace dialogs {
 					return true;
 
 				HWND hLegacyBox = GetDlgItem(hWnd, IDC_DLG_CIPHER_LEGACY);
-				bool isInit = GetProp(hLegacyBox, TEXT("PROTECTED"));
+				bool isInit = GetProp(hLegacyBox, T("PROTECTED"));
 				bool isLegacy = isInit ? Button_GetCheck(hLegacyBox) == BST_CHECKED : prefs::get("cipher-legacy") || iCipher == CIPHER_SYSTEM_DATA;
 
 				ShowWindow(GetDlgItem(hWnd, IDC_DLG_CIPHER_LEGACY), SW_SHOW);
@@ -7401,8 +7427,8 @@ namespace dialogs {
 			break;
 
 			case WM_CLOSE: {
-				RemoveProp(hWnd, TEXT("MODE"));
-				RemoveProp(hWnd, TEXT("DBPATH8"));
+				RemoveProp(hWnd, T("MODE"));
+				RemoveProp(hWnd, T("DBPATH8"));
 				EndDialog(hWnd, DLG_CANCEL);
 			}
 			break;
@@ -7420,7 +7446,7 @@ namespace dialogs {
 
 			case WM_DESTROY: {
 				HWND hListWnd = GetParent(hWnd);
-				BOOL isChanged = !!GetProp(hWnd, TEXT("ISCHANGED"));
+				BOOL isChanged = !!GetProp(hWnd, T("ISCHANGED"));
 				if (isChanged) {
 					int len = GetWindowTextLength(hWnd);
 					TCHAR* value16 = new TCHAR[len + 1]{0};
@@ -7434,7 +7460,7 @@ namespace dialogs {
 				if (!FindWindowExW(hListWnd, 0, WC_COMBOBOX, NULL))
 					SetFocus(hListWnd);
 
-				RemoveProp(hWnd, TEXT("ISCHANGED"));
+				RemoveProp(hWnd, T("ISCHANGED"));
 			}
 			break;
 
@@ -7444,9 +7470,9 @@ namespace dialogs {
 			break;
 
 			case WM_KEYDOWN: {
-				SetProp(hWnd, TEXT("ISCHANGED"), (HANDLE)1);
+				SetProp(hWnd, T("ISCHANGED"), (HANDLE)1);
 				if (wParam == VK_SPACE && HIWORD(GetKeyState(VK_CONTROL))) {
-					SetProp(hWnd, TEXT("ISCHANGED"), 0);
+					SetProp(hWnd, T("ISCHANGED"), 0);
 
 					int size = GetWindowTextLength(hWnd);
 					TCHAR* value16 = new TCHAR[size + 1]{0};
@@ -7462,7 +7488,7 @@ namespace dialogs {
 				}
 
 				if (wParam == VK_ESCAPE) {
-					SetProp(hWnd, TEXT("ISCHANGED"), 0);
+					SetProp(hWnd, T("ISCHANGED"), 0);
 					DestroyWindow(hWnd);
 					return true;
 				}
@@ -7476,7 +7502,7 @@ namespace dialogs {
 
 			case WM_PASTE:
 			case WM_CUT: {
-				SetProp(hWnd, TEXT("ISCHANGED"), (HANDLE)1);
+				SetProp(hWnd, T("ISCHANGED"), (HANDLE)1);
 			}
 			break;
 
@@ -7567,7 +7593,7 @@ namespace dialogs {
 			ClientToScreen(hWnd, &p);
 
 			TCHAR text16[1024];
-			_sntprintf(text16, 1023, TEXT("%s"), tooltips[hi.iItem]);
+			_sntprintf(text16, 1023, T("%s"), tooltips[hi.iItem]);
 			showTooltip(p.x, p.y, text16);
 
 			SetWindowLongPtr(hWnd, GWLP_USERDATA, hi.iItem);
@@ -7693,15 +7719,15 @@ namespace dialogs {
 
 				HWND hDlg = GetAncestor(hWnd, GA_ROOT);
 				int colNo = GetDlgCtrlID(hWnd) - IDC_ROW_EDIT;
-				SetProp(hDlg, TEXT("CURRENTEDIT"), hWnd);
-				SetProp(hDlg, TEXT("CURRENTCOLUMN"), IntToPtr(colNo));
+				SetProp(hDlg, T("CURRENTEDIT"), hWnd);
+				SetProp(hDlg, T("CURRENTCOLUMN"), IntToPtr(colNo));
 
 				HWND hEditDataDlg = GetWindow(hDlg, GW_OWNER);
 				if (GetWindowLongPtr(hEditDataDlg, DWLP_USER) != IDD_EDITDATA) {
-					MessageBox(hWnd, TEXT("Internal error"), 0, MB_OK);
+					MessageBox(hWnd, T("Internal error"), 0, MB_OK);
 					return 0;
 				}
-				char** fkSelects = (char**)GetProp(hEditDataDlg, TEXT("FKSELECTS"));
+				char** fkSelects = (char**)GetProp(hEditDataDlg, T("FKSELECTS"));
 				bool hasFK = fkSelects && colNo != -1 && fkSelects[colNo];
 				if (hasFK) {
 					DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_FK_SELECTOR), hWnd, (DLGPROC)cbDlgFKSelector, (LPARAM)hDlg);
@@ -7710,8 +7736,8 @@ namespace dialogs {
 					GetWindowRect(hWnd, &rc);
 					MapWindowPoints(HWND_DESKTOP, hDlg, (POINT*)&rc, 2);
 
-					char* tablename8 = (char*)GetProp(hEditDataDlg, TEXT("TABLENAME8"));
-					char* schema8 = (char*)GetProp(hEditDataDlg, TEXT("SCHEMA8"));
+					char* tablename8 = (char*)GetProp(hEditDataDlg, T("TABLENAME8"));
+					char* schema8 = (char*)GetProp(hEditDataDlg, T("SCHEMA8"));
 
 					TCHAR column16[256]{0};
 					GetDlgItemText(GetParent(hWnd), IDC_ROW_LABEL + colNo, column16, 255);
@@ -7730,7 +7756,7 @@ namespace dialogs {
 		if (processEditKeys(hWnd, msg, wParam, lParam))
 			return 0;
 
-		return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+		return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 	}
 
 	LRESULT CALLBACK cbNewScroll(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -7742,7 +7768,7 @@ namespace dialogs {
 
 			case WM_VSCROLL: {
 				WORD action = LOWORD(wParam);
-				int scrollY = (int)(LONG_PTR)GetProp(hWnd, TEXT("SCROLLY"));
+				int scrollY = (int)(LONG_PTR)GetProp(hWnd, T("SCROLLY"));
 
 				int pos = action == SB_THUMBPOSITION ? HIWORD(wParam) :
 					action == SB_THUMBTRACK ? HIWORD(wParam) :
@@ -7766,7 +7792,7 @@ namespace dialogs {
 				LPtoDP(hdc, &p, 1);
 				ReleaseDC(hWnd, hdc);
 				ScrollWindow(hWnd, 0, -p.y, NULL, NULL);
-				SetProp(hWnd, TEXT("SCROLLY"), IntToPtr(pos));
+				SetProp(hWnd, T("SCROLLY"), IntToPtr(pos));
 
 				return 0;
 			}
@@ -7792,7 +7818,7 @@ namespace dialogs {
 			break;
 
 			case WM_DESTROY: {
-				RemoveProp(hWnd, TEXT("SCROLLY"));
+				RemoveProp(hWnd, T("SCROLLY"));
 			}
 			break;
 
@@ -7820,15 +7846,15 @@ namespace dialogs {
 			break;
 		}
 
-		return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+		return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 	}
 
 	LRESULT CALLBACK cbNewChart(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_DESTROY: {
-				RemoveProp(hWnd, TEXT("SCROLLY"));
-				RemoveProp(hWnd, TEXT("ZOOM"));
-				RemoveProp(hWnd, TEXT("POSITION"));
+				RemoveProp(hWnd, T("SCROLLY"));
+				RemoveProp(hWnd, T("ZOOM"));
+				RemoveProp(hWnd, T("POSITION"));
 			}
 			break;
 
@@ -7847,7 +7873,7 @@ namespace dialogs {
 				HBITMAP hBmp = CreateCompatibleBitmap(hdc, w, h);
 				HBITMAP hOldBmp = (HBITMAP)SelectObject(memDC, hBmp);
 
-				drawChart(hWnd, memDC, w, h, (int)(LONG_PTR)GetProp(hWnd, TEXT("SCROLLY")));
+				drawChart(hWnd, memDC, w, h, (int)(LONG_PTR)GetProp(hWnd, T("SCROLLY")));
 				BitBlt(hdc, 0, 0, w, h, memDC, 0, 0, SRCCOPY);
 
 				SelectObject(memDC, hOldBmp);
@@ -7862,7 +7888,7 @@ namespace dialogs {
 
 			case WM_CONTEXTMENU: {
 				POINT p = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
-				HMENU hMenu = (HMENU)GetProp(GetParent(hWnd), TEXT("MENU"));
+				HMENU hMenu = (HMENU)GetProp(GetParent(hWnd), T("MENU"));
 				TrackPopupMenu(GetSubMenu(hMenu, 0), TPM_RIGHTBUTTON | TPM_TOPALIGN | TPM_LEFTALIGN, p.x, p.y, 0, hWnd, NULL);
 			}
 			break;
@@ -7886,8 +7912,8 @@ namespace dialogs {
 					drawChart(hWnd, hCompatDC, rc.right, rc.bottom, -1);
 
 					TCHAR path[MAX_PATH + 1];
-					_sntprintf(path, MAX_PATH, TEXT("chart.png"));
-					if (wParam == IDM_EXPORT_PNG && utils::saveFile(path, TEXT("PNG files\0*.png\0All\0*.*\0"), TEXT("png"), hWnd)) {
+					_sntprintf(path, MAX_PATH, T("chart.png"));
+					if (wParam == IDM_EXPORT_PNG && utils::saveFile(path, T("PNG files\0*.png\0All\0*.*\0"), T("png"), hWnd)) {
 						const CLSID pngClsid = { 0x557cf406, 0x1a04, 0x11d3, {0x9a,0x73,0x00,0x00,0xf8,0x1e,0xf3,0x2e}};
 
 						Gdiplus::Bitmap* bitmap = new Gdiplus::Bitmap(hBitmap, NULL);
@@ -7908,15 +7934,15 @@ namespace dialogs {
 				}
 
 				if (wParam == IDM_CHART_RESET) {
-					SetProp(hWnd, TEXT("ZOOM"), IntToPtr(10));
-					SetProp(hWnd, TEXT("POSITION"), 0);
+					SetProp(hWnd, T("ZOOM"), IntToPtr(10));
+					SetProp(hWnd, T("POSITION"), 0);
 					InvalidateRect(hWnd, NULL, TRUE);
 				}
 			}
 			break;
 
 			case WM_LBUTTONDOWN: {
-				SetProp(hWnd, TEXT("LAST_POSITION"), IntToPtr(GET_X_LPARAM(lParam)));
+				SetProp(hWnd, T("LAST_POSITION"), IntToPtr(GET_X_LPARAM(lParam)));
 				SetCapture(hWnd);
 				SetFocus(hWnd);
 				return true;
@@ -7931,21 +7957,21 @@ namespace dialogs {
 
 			case WM_MOUSEMOVE: {
 				HWND hParentWnd = GetParent(hWnd);
-				int type = (int)(LONG_PTR)GetProp(hParentWnd, TEXT("TYPE"));
+				int type = (int)(LONG_PTR)GetProp(hParentWnd, T("TYPE"));
 
 				if (wParam & MK_LBUTTON) {
-					int pos = PtrToInt(GetProp(hWnd, TEXT("POSITION")));
-					int delta = PtrToInt(GetProp(hWnd, TEXT("LAST_POSITION"))) - GET_X_LPARAM(lParam);
-					SetProp(hWnd, TEXT("POSITION"), IntToPtr(pos - delta));
-					SetProp(hWnd, TEXT("LAST_POSITION"), IntToPtr(GET_X_LPARAM(lParam)));
+					int pos = PtrToInt(GetProp(hWnd, T("POSITION")));
+					int delta = PtrToInt(GetProp(hWnd, T("LAST_POSITION"))) - GET_X_LPARAM(lParam);
+					SetProp(hWnd, T("POSITION"), IntToPtr(pos - delta));
+					SetProp(hWnd, T("LAST_POSITION"), IntToPtr(GET_X_LPARAM(lParam)));
 					InvalidateRect(hWnd, NULL, TRUE);
 				}
 
 				if (type == CHART_LINES || type == CHART_DOTS || type == CHART_AREAS || type == CHART_HISTOGRAM) {
-					int* colTypes = (int*)GetProp(hParentWnd, TEXT("COLTYPES"));
-					int colBase = (int)(LONG_PTR)GetProp(hParentWnd, TEXT("COLBASE"));
+					int* colTypes = (int*)GetProp(hParentWnd, T("COLTYPES"));
+					int colBase = (int)(LONG_PTR)GetProp(hParentWnd, T("COLBASE"));
 
-					double* minmax = (double*)GetProp(hParentWnd, TEXT("MINMAX"));
+					double* minmax = (double*)GetProp(hParentWnd, T("MINMAX"));
 					double minX = minmax[0];
 					double maxX = minmax[1];
 					double minY = minmax[2];
@@ -7957,10 +7983,10 @@ namespace dialogs {
 					int w = rc.right;
 					int h = rc.bottom;
 
-					double zoom = PtrToInt(GetProp(hWnd, TEXT("ZOOM"))) / 10.0;
+					double zoom = PtrToInt(GetProp(hWnd, T("ZOOM"))) / 10.0;
 					minX /= zoom;
 					maxX /= zoom;
-					int offsetX = PtrToInt(GetProp(hWnd, TEXT("POSITION")));
+					int offsetX = PtrToInt(GetProp(hWnd, T("POSITION")));
 
 					TCHAR title[255]{0};
 					double x = GET_X_LPARAM(lParam) - offsetX;
@@ -7972,10 +7998,10 @@ namespace dialogs {
 						TCHAR val[64];
 						time_t rawtime = x;
 						struct tm ts = *localtime(&rawtime);
-						_tcsftime(val, 64, TEXT("%Y-%m-%d %H:%M"), &ts);
-						_sntprintf(title, 63, TEXT("X: %ls, Y: %g"), val, y);
+						_tcsftime(val, 64, T("%Y-%m-%d %H:%M"), &ts);
+						_sntprintf(title, 63, T("X: %ls, Y: %g"), val, y);
 					} else {
-						_sntprintf(title, 63, TEXT("X: %g, Y: %g"), x, y);
+						_sntprintf(title, 63, T("X: %g, Y: %g"), x, y);
 					}
 					SetWindowText(hParentWnd, title);
 				}
@@ -7985,7 +8011,7 @@ namespace dialogs {
 			case WM_MOUSEWHEEL: {
 				HWND hParentWnd = GetParent(hWnd);
 
-				int type = (int)(LONG_PTR)GetProp(hParentWnd, TEXT("TYPE"));
+				int type = (int)(LONG_PTR)GetProp(hParentWnd, T("TYPE"));
 				bool isUp = GET_WHEEL_DELTA_WPARAM(wParam) > 0;
 				if (type == CHART_BARS) {
 					int action = isUp ? SB_LINEUP : SB_LINEDOWN;
@@ -7999,15 +8025,15 @@ namespace dialogs {
 					ScreenToClient(hWnd, &p);
 					double aspect = (double)(p.x - CHART_BORDER) / (w - 2.0 * CHART_BORDER);
 
-					int zoom = PtrToInt(GetProp(hWnd, TEXT("ZOOM")));
-					int pos = PtrToInt(GetProp(hWnd, TEXT("POSITION")));
+					int zoom = PtrToInt(GetProp(hWnd, T("ZOOM")));
+					int pos = PtrToInt(GetProp(hWnd, T("POSITION")));
 
 					int prevZoom = zoom;
 					zoom = MAX(zoom + (isUp ? 2 : -2), 10);
 					pos -= (w - 2.0 * CHART_BORDER) * (zoom - prevZoom) / 10. * aspect;
 
-					SetProp(hWnd, TEXT("ZOOM"), IntToPtr(zoom));
-					SetProp(hWnd, TEXT("POSITION"), IntToPtr(pos));
+					SetProp(hWnd, T("ZOOM"), IntToPtr(zoom));
+					SetProp(hWnd, T("POSITION"), IntToPtr(pos));
 
 					InvalidateRect(hWnd, NULL, TRUE);
 				}
@@ -8016,7 +8042,7 @@ namespace dialogs {
 
 			case WM_VSCROLL: {
 				WORD action = LOWORD(wParam);
-				int scrollY = (int)(LONG_PTR)GetProp(hWnd, TEXT("SCROLLY"));
+				int scrollY = (int)(LONG_PTR)GetProp(hWnd, T("SCROLLY"));
 
 				int pos = action == SB_THUMBPOSITION ? HIWORD(wParam) :
 					action == SB_THUMBTRACK ? HIWORD(wParam) :
@@ -8040,7 +8066,7 @@ namespace dialogs {
 				LPtoDP(hdc, &p, 1);
 				ReleaseDC(hWnd, hdc);
 				ScrollWindow(hWnd, 0, -p.y, NULL, NULL);
-				SetProp(hWnd, TEXT("SCROLLY"), IntToPtr(pos));
+				SetProp(hWnd, T("SCROLLY"), IntToPtr(pos));
 				SetFocus(hWnd);
 
 				return 0;
@@ -8050,10 +8076,10 @@ namespace dialogs {
 			case WM_SIZE: {
 				HWND hParentWnd = GetParent(hWnd);
 
-				int type = (int)(LONG_PTR)GetProp(hParentWnd, TEXT("TYPE"));
+				int type = (int)(LONG_PTR)GetProp(hParentWnd, T("TYPE"));
 				if (type == CHART_BARS) {
-					int colCount = (int)(LONG_PTR)GetProp(hParentWnd, TEXT("COLCOUNT"));
-					int rowCount = (int)(LONG_PTR)GetProp(hParentWnd, TEXT("ROWCOUNT"));
+					int colCount = (int)(LONG_PTR)GetProp(hParentWnd, T("COLCOUNT"));
+					int rowCount = (int)(LONG_PTR)GetProp(hParentWnd, T("ROWCOUNT"));
 					int dataColCount = 0;
 					HWND hOptionsWnd = GetDlgItem(hParentWnd, IDC_DLG_CHART_OPTIONS);
 					for (int colNo = 0; colNo < colCount; colNo++) {
@@ -8070,7 +8096,7 @@ namespace dialogs {
 					si.nPos = 0;
 					si.nTrackPos = 0;
 					SetScrollInfo(hWnd, SB_VERT, &si, true);
-					SetProp(hWnd, TEXT("SCROLLY"), 0);
+					SetProp(hWnd, T("SCROLLY"), 0);
 				} else {
 					PostMessage(hWnd, WM_COMMAND, IDM_CHART_RESET, 0);
 				}
@@ -8088,14 +8114,14 @@ namespace dialogs {
 	LRESULT CALLBACK cbNewChartOptions(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		switch (msg) {
 			case WM_MOUSEMOVE: {
-				SetWindowText(GetParent(hWnd), TEXT(""));
+				SetWindowText(GetParent(hWnd), T(""));
 			}
 			break;
 
 			case WM_CTLCOLORSTATIC: {
 				HWND hParentWnd = GetParent(hWnd);
-				int colCount = (int)(LONG_PTR)GetProp(hParentWnd, TEXT("COLCOUNT"));
-				BYTE* colColors = (BYTE*)GetProp(hParentWnd, TEXT("COLCOLORS"));
+				int colCount = (int)(LONG_PTR)GetProp(hParentWnd, T("COLCOUNT"));
+				BYTE* colColors = (BYTE*)GetProp(hParentWnd, T("COLCOLORS"));
 
 				for (int colNo = 1; colNo < colCount; colNo++) {
 					HWND hColumnWnd = GetDlgItem(hWnd, IDC_DLG_CHART_COLUMN + colNo);
@@ -8115,7 +8141,7 @@ namespace dialogs {
 			case WM_COMMAND: {
 				HWND hParentWnd = GetParent(hWnd);
 				HWND hChartWnd = GetDlgItem(hParentWnd, IDC_DLG_CHART);
-				int colCount = (int)(LONG_PTR)GetProp(hParentWnd, TEXT("COLCOUNT"));
+				int colCount = (int)(LONG_PTR)GetProp(hParentWnd, T("COLCOUNT"));
 
 				if (LOWORD(wParam) == IDC_DLG_CHART_TYPE && HIWORD(wParam) == CBN_SELCHANGE) {
 					HWND hTypeWnd = GetDlgItem(hWnd, IDC_DLG_CHART_TYPE);
@@ -8123,12 +8149,12 @@ namespace dialogs {
 					HWND hBaseWnd = GetDlgItem(hWnd, IDC_DLG_CHART_BASE);
 
 					int type = ComboBox_GetItemData(hTypeWnd, ComboBox_GetCurSel(hTypeWnd));
-					SetProp(hParentWnd, TEXT("TYPE"), IntToPtr(type));
+					SetProp(hParentWnd, T("TYPE"), IntToPtr(type));
 
-					SetWindowText(hBaseLabel, type == CHART_BARS ? TEXT("Group by") : TEXT("Axis-X"));
+					SetWindowText(hBaseLabel, type == CHART_BARS ? T("Group by") : T("Axis-X"));
 					ComboBox_ResetContent(hBaseWnd);
 
-					int* colTypes = (int*)GetProp(hParentWnd, TEXT("COLTYPES"));
+					int* colTypes = (int*)GetProp(hParentWnd, T("COLTYPES"));
 
 					bool isFirstColumn = true;
 					for (int colNo = 0; colNo < colCount; colNo++) {
@@ -8167,14 +8193,14 @@ namespace dialogs {
 
 				if (LOWORD(wParam) == IDC_DLG_CHART_BASE && HIWORD(wParam) == CBN_SELCHANGE) {
 					HWND hParentWnd = GetParent(hWnd);
-					int* colTypes = (int*)GetProp(hParentWnd, TEXT("COLTYPES"));
-					BYTE* colColors = (BYTE*)GetProp(hParentWnd, TEXT("COLCOLORS"));
-					bool* isColumns = (bool*)GetProp(hParentWnd, TEXT("ISCOLUMNS"));
+					int* colTypes = (int*)GetProp(hParentWnd, T("COLTYPES"));
+					BYTE* colColors = (BYTE*)GetProp(hParentWnd, T("COLCOLORS"));
+					bool* isColumns = (bool*)GetProp(hParentWnd, T("ISCOLUMNS"));
 
 					HWND hBaseWnd = GetDlgItem(hWnd, IDC_DLG_CHART_BASE);
 					int colBase = ComboBox_GetItemData(hBaseWnd, ComboBox_GetCurSel(hBaseWnd));
 					SetWindowLongPtr(hBaseWnd, GWLP_USERDATA, colBase);
-					SetProp(hParentWnd, TEXT("COLBASE"), IntToPtr(colBase));
+					SetProp(hParentWnd, T("COLBASE"), IntToPtr(colBase));
 
 					int no = 1;
 					for (int colNo = 1; colNo < colCount; colNo++) {
@@ -8198,14 +8224,14 @@ namespace dialogs {
 				}
 
 				if (LOWORD(wParam) > IDC_DLG_CHART_COLUMN && (LOWORD(wParam) < IDC_DLG_CHART_COLUMN + colCount) && HIWORD(wParam) == BN_CLICKED) {
-					bool* isColumns = (bool*)GetProp(hParentWnd, TEXT("ISCOLUMNS"));
+					bool* isColumns = (bool*)GetProp(hParentWnd, T("ISCOLUMNS"));
 					isColumns[wParam - IDC_DLG_CHART_COLUMN] = Button_GetCheck((HWND)lParam) == BST_CHECKED;
 
 					SendMessage(hParentWnd, WMU_UPDATE_MINMAX, 0, 0);
 					SendMessage(hChartWnd, WM_PAINT, 0, 0);
 					InvalidateRect(hWnd, NULL, true);
 
-					int type = (int)(LONG_PTR)GetProp(hParentWnd, TEXT("TYPE"));
+					int type = (int)(LONG_PTR)GetProp(hParentWnd, T("TYPE"));
 					if (type == CHART_BARS) {
 						RECT rc{0};
 						GetClientRect(hChartWnd, &rc);

@@ -1,0 +1,63 @@
+name: Build sqlite-gui
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: x64
+            msystem: MINGW64
+            pkg: mingw-w64-x86_64-gcc
+            libdir: lib/x64
+            cflags: -m64
+          - name: x32
+            msystem: MINGW32
+            pkg: mingw-w64-i686-gcc
+            libdir: lib/x32
+            cflags: -m32
+    defaults:
+      run:
+        shell: msys2 {0}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: ${{ matrix.msystem }}
+          update: true
+          install: ${{ matrix.pkg }}
+
+      - name: Compile
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p build/${{ matrix.name }}
+          windres -I . -I src -i src/resource.rc -o build/${{ matrix.name }}/resource.o
+          g++ -Os -Wall -std=c++11 -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0600 ${{ matrix.cflags }} \
+            -I include -I src \
+            src/dbutils.cpp src/dialogs.cpp src/http.cpp src/i18n.cpp src/main.cpp \
+            src/prefs.cpp src/tools.cpp src/utils.cpp \
+            build/${{ matrix.name }}/resource.o \
+            -o build/${{ matrix.name }}/sqlite-gui.exe \
+            -L${{ matrix.libdir }} -static \
+            -lcomctl32 -lgdi32 -luser32 -lkernel32 -lgdiplus -lcomdlg32 \
+            -lshlwapi -lmsimg32 -lwininet -lws2_32 -lole32 -luuid -luxtheme \
+            -lsqlite3 -ltinf ${{ matrix.libdir }}/dmp.a
+          cp lang/zh_CN.json build/${{ matrix.name }}/
+          mkdir -p build/${{ matrix.name }}/lang
+          cp lang/zh_CN.json build/${{ matrix.name }}/lang/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlite-gui-${{ matrix.name }}
+          path: build/${{ matrix.name }}/*

@@ -1,11 +1,12 @@
 #include <ctime>
 #include "prefs.h"
 #include "resource.h"
+#include "i18n.h"
 
 namespace prefs {
 	sqlite3* db = NULL;
 
-	const int ICOUNT = 105;
+	const int ICOUNT = 106;
 	const char* iprops[ICOUNT] = {
 		"x", "y", "width", "height", "splitter-position-x", "splitter-position-y",
 		"maximized", "font-size", "max-query-count", "exit-by-escape", "beep-query-duration", "synchronous-off",
@@ -33,7 +34,8 @@ namespace prefs {
 		"transpose-is-first-column", "transpose-is-row-col-names",
 		"use-logger",
 		"ai-enable", "ai-has-db-access", "ai-request-attempt-count", "ai-fix-attempt-count", "ai-delay-between-requests", "ai-request-timeout",
-		"ai-explain-query-error", "ai-do-format", "ai-process-nosql", "ai-show-chat", "ai-chat-width", "ai-chat-sid", "ai-chat-word-wrap", "ai-chat-maximized"
+		"ai-explain-query-error", "ai-do-format", "ai-process-nosql", "ai-show-chat", "ai-chat-width", "ai-chat-sid", "ai-chat-word-wrap", "ai-chat-maximized",
+		"language"
 	};
 
 	int ivalues[ICOUNT] = {
@@ -64,7 +66,8 @@ namespace prefs {
 		0, 0,
 		0,
 		1, 1, 3, 3, 2000, 5000,
-		1, 1, 1, 0, 200, 0, 1, 0
+		1, 1, 1, 0, 200, 0, 1, 0,
+		0 // language: auto
 	};
 
 	int get(const char* name) {
@@ -168,7 +171,7 @@ namespace prefs {
 		// migration from 1.8.2 and earlier versions
 		if (SQLITE_OK == sqlite3_exec(db, "select 1 from help where 1 = 2", 0, 0, 0) &&
 			SQLITE_OK != sqlite3_exec(db, "select source from help where 1 = 2", 0, 0, 0)) {
-			MessageBox(0, TEXT("The help structure was changed. You need reinstall all extensions\nto update help. Open Database > Extension manager and uncheck and check again all checked entries.\n\n(Re-)Install odbc-extension to enable all ODBC features."), TEXT("Information"), MB_ICONINFORMATION);
+			MessageBox(0, T("The help structure was changed. You need reinstall all extensions\nto update help. Open Database > Extension manager and uncheck and check again all checked entries.\n\n(Re-)Install odbc-extension to enable all ODBC features."), T("Information"), MB_ICONINFORMATION);
 			sqlite3_exec(db, "drop table help", 0, 0, 0);
 		}
 		sqlite3_exec(db, "alter table functions add column help text", 0, 0, 0);
@@ -179,7 +182,7 @@ namespace prefs {
 		// migration from 1.7.1 and earlier versions
 		if (SQLITE_OK != sqlite3_exec(db, "select refname from refs where 1 = 2", 0, 0, 0)) {
 			sqlite3_exec(db, "alter table refs add column refname text", 0, 0, 0);
-			if(IDYES == MessageBox(0, TEXT("Reference format in table prefs.refs has been changed.\nClear the table to rebuild references automatically?\n\nVisit Wiki to get details."), TEXT("Confirmation"), MB_YESNO))
+			if(IDYES == MessageBox(0, T("Reference format in table prefs.refs has been changed.\nClear the table to rebuild references automatically?\n\nVisit Wiki to get details."), T("Confirmation"), MB_YESNO))
 				sqlite3_exec(db, "delete from refs", 0, 0, 0);
 		}
 
@@ -200,7 +203,7 @@ namespace prefs {
 			set("help-version", HELP_VERSION);
 
 		if (!isReadWrite && !get("ignore-readonly-prefs"))
-				MessageBox(0, TEXT("Can't open prefs.sqlite for writing.\nSettings will not be saved."), 0, 0);
+				MessageBox(0, T("Can't open prefs.sqlite for writing.\nSettings will not be saved."), 0, 0);
 
 		return true;
 	}

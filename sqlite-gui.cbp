@@ -85,6 +85,8 @@
 		<Unit filename="src/dialogs.cpp" />
 		<Unit filename="src/dialogs.h" />
 		<Unit filename="src/global.h" />
+		<Unit filename="src/i18n.cpp" />
+		<Unit filename="src/i18n.h" />
 		<Unit filename="src/http.cpp" />
 		<Unit filename="src/http.h" />
 		<Unit filename="src/main.cpp" />

@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include "sqlite3.h"
 #include "utils.h"
+#include "i18n.h"
 
 #define MAX_CLIENT_COUNT        30
 #define MAX_REQUEST_LENGTH   32000

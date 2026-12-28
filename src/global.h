@@ -75,6 +75,7 @@
 #include <uxtheme.h>
 
 #include "sqlite3.h"
+#include "i18n.h"
 
 extern sqlite3 *db;
 extern HWND  hMainWnd, hLoggerWnd;
@@ -197,4 +198,7 @@ int TabCtrl_GetItemText(HWND hWnd, int iItem, TCHAR* pszText, int cchTextMax);
 LRESULT onListViewMenu(HWND hListWnd, int rowNo, int colNo, int cmd, bool ignoreLastColumn = false);
 TCHAR* getDDL(const TCHAR* schema16, const TCHAR* name16, int type, int mode = 0);
 bool showDbError(HWND hWnd);
+
+// Automatically translate menus loaded through global.h
+#define LoadMenu i18n::loadMenu
 #endif

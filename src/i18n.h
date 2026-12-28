@@ -1,0 +1,43 @@
+#ifndef __I18N_H__
+#define __I18N_H__
+
+#include <windows.h>
+#include <tchar.h>
+
+namespace i18n {
+	enum ELanguage {
+		LANG_AUTO = 0,
+		LANG_ENGLISH = 1,
+		LANG_CHINESE = 2
+	};
+
+	// Call after prefs::load()
+	void init();
+
+	// Raw preference value (LANG_AUTO / LANG_ENGLISH / LANG_CHINESE)
+	int getLanguageSetting();
+	// Effective language (LANG_ENGLISH / LANG_CHINESE)
+	int getLanguage();
+
+	void setLanguage(int setting);
+
+	// Translate English source string; returns original when no translation exists
+	const TCHAR* tr(const TCHAR* text);
+	// Always look up Chinese translation regardless of active language (used for menu lookup)
+	const TCHAR* toChinese(const TCHAR* text);
+
+	// LoadString with translation applied
+	int loadString(HINSTANCE hInstance, UINT uID, LPTSTR lpBuffer, int cchBufferMax);
+
+	// LoadMenu with translation applied
+	HMENU loadMenu(HINSTANCE hInstance, LPCTSTR lpMenuName);
+	// Recursively translate all menu items
+	void translateMenu(HMENU hMenu);
+	// Translate window caption and all child controls
+	void translateWindow(HWND hWnd);
+}
+
+// Convenience macro for UI strings: T("Open")
+#define T(s) i18n::tr(TEXT(s))
+
+#endif

@@ -37,16 +37,16 @@ DEFINE_GUIDXXX(IID_ITextDocument, 0x8CC497C0, 0xA1DF, 0x11CE, 0x80, 0x98, 0x00, 
 #define SPLITTER_C  3
 
 const char *TYPES8[6] = {"current", "table", "view", "index", "trigger", "column"};
-const TCHAR *TYPES16[6] = {TEXT("current"), TEXT("table"), TEXT("view"), TEXT("index"), TEXT("trigger"), TEXT("column")};
-const TCHAR *TYPES16u[6] = {TEXT("CURRENT"), TEXT("TABLE"), TEXT("VIEW"), TEXT("INDEX"), TEXT("TRIGGER"), TEXT("COLUMN")};
-const TCHAR *TYPES16p[6] = {TEXT(""), TEXT("Tables"), TEXT("Views"), TEXT("Indexes"), TEXT("Triggers"), TEXT("Columns")};
-const TCHAR *transactionStates[] = {TEXT(""),TEXT(" TRN")};
-const TCHAR* ADDON_EXTS16[3] = {TEXT("dll"), TEXT("vvp"), TEXT("cmp")};
+const TCHAR *TYPES16[6] = {T("current"), T("table"), T("view"), T("index"), T("trigger"), T("column")};
+const TCHAR *TYPES16u[6] = {T("CURRENT"), T("TABLE"), T("VIEW"), T("INDEX"), T("TRIGGER"), T("COLUMN")};
+const TCHAR *TYPES16p[6] = {T(""), T("Tables"), T("Views"), T("Indexes"), T("Triggers"), T("Columns")};
+const TCHAR *transactionStates[] = {T(""),T(" TRN")};
+const TCHAR* ADDON_EXTS16[3] = {T("dll"), T("vvp"), T("cmp")};
 COLORREF GRIDCOLORS[8]{0}; // 0 = current cell
 
 // AutoComplete
-const TCHAR *SQL_KEYWORDS[] = {TEXT("abort"), TEXT("action"), TEXT("add"), TEXT("after"), TEXT("all"), TEXT("alter"), TEXT("always"), TEXT("analyze"), TEXT("and"), TEXT("as"), TEXT("asc"), TEXT("attach"), TEXT("autoincrement"), TEXT("before"), TEXT("begin"), TEXT("between"), TEXT("by"), TEXT("cascade"), TEXT("case"), TEXT("cast"), TEXT("check"), TEXT("collate"), TEXT("column"), TEXT("commit"), TEXT("conflict"), TEXT("constraint"), TEXT("create"), TEXT("cross"), TEXT("current"), TEXT("current_date"), TEXT("current_time"), TEXT("current_timestamp"), TEXT("database"), TEXT("default"), TEXT("deferrable"), TEXT("deferred"), TEXT("delete"), TEXT("desc"), TEXT("detach"), TEXT("distinct"), TEXT("do"), TEXT("drop"), TEXT("each"), TEXT("else"), TEXT("end"), TEXT("escape"), TEXT("except"), TEXT("exclude"), TEXT("exclusive"), TEXT("exists"), TEXT("explain"), TEXT("fail"), TEXT("filter"), TEXT("first"), TEXT("following"), TEXT("for"), TEXT("foreign"), TEXT("from"), TEXT("full"), TEXT("generated"), TEXT("glob"), TEXT("group"), TEXT("groups"), TEXT("having"), TEXT("if"), TEXT("ignore"), TEXT("immediate"), TEXT("in"), TEXT("index"), TEXT("indexed"), TEXT("initially"), TEXT("inner"), TEXT("insert"), TEXT("instead"), TEXT("intersect"), TEXT("into"), TEXT("is"), TEXT("isnull"), TEXT("join"), TEXT("key"), TEXT("last"), TEXT("left"), TEXT("like"), TEXT("limit"), TEXT("match"), TEXT("natural"), TEXT("no"), TEXT("not"), TEXT("nothing"), TEXT("notnull"), TEXT("null"), TEXT("nulls"), TEXT("of"), TEXT("offset"), TEXT("on"), TEXT("or"), TEXT("order"), TEXT("others"), TEXT("outer"), TEXT("over"), TEXT("partition"), TEXT("plan"), TEXT("pragma"), TEXT("preceding"), TEXT("primary"), TEXT("query"), TEXT("raise"), TEXT("range"), TEXT("recursive"), TEXT("references"), TEXT("regexp"), TEXT("reindex"), TEXT("release"), TEXT("rename"), TEXT("replace"), TEXT("restrict"), TEXT("right"), TEXT("rollback"), TEXT("row"), TEXT("rows"), TEXT("savepoint"), TEXT("select"), TEXT("set"), TEXT("table"), TEXT("temp"), TEXT("temporary"), TEXT("then"), TEXT("ties"), TEXT("to"), TEXT("transaction"), TEXT("trigger"), TEXT("unbounded"), TEXT("union"), TEXT("unique"), TEXT("update"), TEXT("using"), TEXT("vacuum"), TEXT("values"), TEXT("view"), TEXT("virtual"), TEXT("when"), TEXT("where"), TEXT("window"), TEXT("with"), TEXT("without"), TEXT("returning"), TEXT("materialized"), 0};
-const TCHAR *TEMPLATES[] = {TEXT("select * from"), TEXT("select count(*) from"), TEXT("insert into"), TEXT("delete from"), TEXT("inner join"), TEXT("primary key"), TEXT("foreign key"), TEXT("case when  then  else  end"), TEXT("create table"), TEXT("create temp table"), TEXT("if not exists"), TEXT("update or ignore"), TEXT("update or replace"), 0};
+const TCHAR *SQL_KEYWORDS[] = {T("abort"), T("action"), T("add"), T("after"), T("all"), T("alter"), T("always"), T("analyze"), T("and"), T("as"), T("asc"), T("attach"), T("autoincrement"), T("before"), T("begin"), T("between"), T("by"), T("cascade"), T("case"), T("cast"), T("check"), T("collate"), T("column"), T("commit"), T("conflict"), T("constraint"), T("create"), T("cross"), T("current"), T("current_date"), T("current_time"), T("current_timestamp"), T("database"), T("default"), T("deferrable"), T("deferred"), T("delete"), T("desc"), T("detach"), T("distinct"), T("do"), T("drop"), T("each"), T("else"), T("end"), T("escape"), T("except"), T("exclude"), T("exclusive"), T("exists"), T("explain"), T("fail"), T("filter"), T("first"), T("following"), T("for"), T("foreign"), T("from"), T("full"), T("generated"), T("glob"), T("group"), T("groups"), T("having"), T("if"), T("ignore"), T("immediate"), T("in"), T("index"), T("indexed"), T("initially"), T("inner"), T("insert"), T("instead"), T("intersect"), T("into"), T("is"), T("isnull"), T("join"), T("key"), T("last"), T("left"), T("like"), T("limit"), T("match"), T("natural"), T("no"), T("not"), T("nothing"), T("notnull"), T("null"), T("nulls"), T("of"), T("offset"), T("on"), T("or"), T("order"), T("others"), T("outer"), T("over"), T("partition"), T("plan"), T("pragma"), T("preceding"), T("primary"), T("query"), T("raise"), T("range"), T("recursive"), T("references"), T("regexp"), T("reindex"), T("release"), T("rename"), T("replace"), T("restrict"), T("right"), T("rollback"), T("row"), T("rows"), T("savepoint"), T("select"), T("set"), T("table"), T("temp"), T("temporary"), T("then"), T("ties"), T("to"), T("transaction"), T("trigger"), T("unbounded"), T("union"), T("unique"), T("update"), T("using"), T("vacuum"), T("values"), T("view"), T("virtual"), T("when"), T("where"), T("window"), T("with"), T("without"), T("returning"), T("materialized"), 0};
+const TCHAR *TEMPLATES[] = {T("select * from"), T("select count(*) from"), T("insert into"), T("delete from"), T("inner join"), T("primary key"), T("foreign key"), T("case when  then  else  end"), T("create table"), T("create temp table"), T("if not exists"), T("update or ignore"), T("update or replace"), 0};
 TCHAR* PRAGMAS[MAX_ENTITY_COUNT] = {0};
 TCHAR* FUNCTIONS[MAX_ENTITY_COUNT] = {0};
 TCHAR* MODULES[MAX_ENTITY_COUNT] = {0};
@@ -154,6 +154,15 @@ int disableDbObject(const char* name8, int type);
 void applyDbPrefs(sqlite3* _db = NULL);
 bool isObjectPinned(const TCHAR* name16);
 void saveQuery(const char* storage, const char* query);
+
+static void updateLanguageMenu(HMENU hMenu) {
+	if (!hMenu)
+		return;
+	int lang = i18n::getLanguageSetting();
+	CheckMenuItem(hMenu, IDM_LANGUAGE_AUTO, MF_BYCOMMAND | (lang == i18n::LANG_AUTO ? MF_CHECKED : MF_UNCHECKED));
+	CheckMenuItem(hMenu, IDM_LANGUAGE_EN, MF_BYCOMMAND | (lang == i18n::LANG_ENGLISH ? MF_CHECKED : MF_UNCHECKED));
+	CheckMenuItem(hMenu, IDM_LANGUAGE_ZH, MF_BYCOMMAND | (lang == i18n::LANG_CHINESE ? MF_CHECKED : MF_UNCHECKED));
+}
 unsigned int __stdcall checkUpdate (void* data);
 bool ListView_DrillDown(HWND hListWnd, int rowNo, int colNo);
 bool ListView_DrillUp(HWND hListWnd);
@@ -185,7 +194,7 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 LRESULT CALLBACK cbMainWindow (HWND, UINT, WPARAM, LPARAM);
 
-bool isCipherSupport = GetProcAddress(GetModuleHandle(TEXT("sqlite3.dll")), "sqlite3mc_config") != NULL;
+bool isCipherSupport = GetProcAddress(GetModuleHandle(T("sqlite3.dll")), "sqlite3mc_config") != NULL;
 bool isInjaSupport = false;
 
 int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) {
@@ -195,7 +204,7 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	PathRemoveFileSpec(APP_PATH);
 
 	GetTempPath(MAX_PATH, TMP_PATH);
-	_tcscat(TMP_PATH, TEXT("sqlite-gui"));
+	_tcscat(TMP_PATH, T("sqlite-gui"));
 	CreateDirectory(TMP_PATH, NULL);
 
 	SetProcessDPIAware();
@@ -212,16 +221,16 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	int importArgNo = 0;
 	int readOnlyArgNo = 0;
 	for (int argNo = 1; argNo < nArgs; argNo++) {
-		if (_tcscmp(args[argNo], TEXT("--profile")) == 0)
+		if (_tcscmp(args[argNo], T("--profile")) == 0)
 			profileArgNo = argNo;
 
-		if (_tcscmp(args[argNo], TEXT("--csv-import")) == 0)
+		if (_tcscmp(args[argNo], T("--csv-import")) == 0)
 			importArgNo = argNo;
 
-		if (_tcscmp(args[argNo], TEXT("--csv-export")) == 0)
+		if (_tcscmp(args[argNo], T("--csv-export")) == 0)
 			exportArgNo = argNo;
 
-		if (_tcscmp(args[argNo], TEXT("--readonly")) == 0)
+		if (_tcscmp(args[argNo], T("--readonly")) == 0)
 			readOnlyArgNo = argNo;
 	}
 
@@ -243,16 +252,21 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		_tcscpy(prefPath16, args[profileArgNo + 1]);
 	} else {
 		_tcscpy(prefPath16, APP_PATH);
-		_tcscat(prefPath16, TEXT("\\prefs.sqlite"));
+		_tcscat(prefPath16, T("\\prefs.sqlite"));
 	}
 	char* prefPath8 = utils::utf16to8(prefPath16);
 
 	bool isFirstRun = !utils::isFileExists(prefPath16);
 	if (!prefs::load(prefPath8)) {
-		MessageBox(0, TEXT("Settings loading failed"), TEXT("Error"), MB_OK);
+		MessageBox(0, T("Settings loading failed"), T("Error"), MB_OK);
 		return EXIT_FAILURE;
 	}
 	delete [] prefPath8;
+
+	i18n::init();
+	// Global pointer tables are initialized before i18n::init(), so refresh them now.
+	for (int i = 0; i < 6; i++)
+		TYPES16p[i] = i18n::tr(TYPES16p[i]);
 
 	GRIDCOLORS[0] = prefs::get("color-current-cell");
 	GRIDCOLORS[SQLITE_NULL] = prefs::get("color-null");
@@ -266,11 +280,11 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 	hResultMenu = LoadMenu(hInstance, MAKEINTRESOURCE(IDC_MENU_RESULT));
 	hResultMenu = GetSubMenu(hResultMenu, 0);
-	int menuPos = Menu_GetItemPositionByName(hResultMenu, TEXT("Column modifier"));
+	int menuPos = Menu_GetItemPositionByName(hResultMenu, T("Column modifier"));
 	if (menuPos != -1) {
 		hModifierMenu = GetSubMenu(hResultMenu, menuPos);
 	} else {
-		MessageBox(hMainWnd, TEXT("Result menu bug"), 0, MB_OK);
+		MessageBox(hMainWnd, T("Result menu bug"), 0, MB_OK);
 	}
 
 	hTabResultMenu = LoadMenu(hInstance, MAKEINTRESOURCE(IDC_MENU_TAB_RESULT));
@@ -298,7 +312,7 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	SystemParametersInfo(SPI_GETICONTITLELOGFONT, sizeof(LOGFONT), &lf, 0);
 	hMenuFont = CreateFontIndirect(&lf);
 
-	LoadLibrary(TEXT("msftedit.dll"));
+	LoadLibrary(T("msftedit.dll"));
 
 	if (dbArgNo && (tableArgNo || exportArgNo || importArgNo)) {
 		if (openDb(args[dbArgNo], readOnlyArgNo)) {
@@ -309,21 +323,21 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 				TCHAR err16[1024];
 				int rowCount = tools::importCSV(args[importArgNo + 1], args[importArgNo + 2], err16);
 				if (rowCount != -1)
-					_tprintf(TEXT("Done. Imported %i rows."), rowCount);
+					_tprintf(T("Done. Imported %i rows."), rowCount);
 				else
-					_tprintf(TEXT("%ls"), err16);
+					_tprintf(T("%ls"), err16);
 			}
 
 			if (exportArgNo && (exportArgNo + 2 < nArgs)) {
 				TCHAR err16[1024];
 				int rowCount = tools::exportCSV(args[exportArgNo + 1], args[exportArgNo + 2], err16);
 				if (rowCount != -1)
-					_tprintf(TEXT("Done. Exported %i rows."), rowCount);
+					_tprintf(T("Done. Exported %i rows."), rowCount);
 				else
-					_tprintf(TEXT("%ls"), err16);
+					_tprintf(T("%ls"), err16);
 			}
 		} else {
-			_tprintf(TEXT("Error to open database: %ls\n"), args[dbArgNo]);
+			_tprintf(T("Error to open database: %ls\n"), args[dbArgNo]);
 		}
 
 		closeDb();
@@ -336,7 +350,7 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	WNDCLASSEX wc;
 
 	wc.hInstance = hInstance;
-	wc.lpszClassName = TEXT("sqlite-gui-class");
+	wc.lpszClassName = T("sqlite-gui-class");
 	wc.lpfnWndProc = cbMainWindow;
 	wc.style = CS_DBLCLKS;
 	wc.cbSize = sizeof (WNDCLASSEX);
@@ -361,33 +375,34 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	Gdiplus::GdiplusStartup(&gdiplusToken, &gdiplusStartupInput, NULL);
 
 	if (prefs::get("backup-prefs")) {
-		_sntprintf(prefPath16, MAX_PATH, TEXT("%ls/prefs.backup"), APP_PATH);
+		_sntprintf(prefPath16, MAX_PATH, T("%ls/prefs.backup"), APP_PATH);
 		DeleteFile(prefPath16);
 		if (!prefs::backup())
-			MessageBox(0, TEXT("Settings back up failed"), TEXT("Error"), MB_OK);
+			MessageBox(0, T("Settings back up failed"), T("Error"), MB_OK);
 	}
 
 	int sw = GetSystemMetrics(SM_CXSCREEN);
 	int sh = GetSystemMetrics(SM_CYSCREEN);
-	hMainWnd = CreateWindowEx (0, TEXT("sqlite-gui-class"), TEXT("sqlite-gui"), WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
+	hMainWnd = CreateWindowEx (0, T("sqlite-gui-class"), T("sqlite-gui"), WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
 		CLAMP(prefs::get("x"), 0, sw - 10), CLAMP(prefs::get("y"), 0, sh - 10), CLAMP(prefs::get("width"), 400, sw), CLAMP(prefs::get("height"), 300, sh),
 		HWND_DESKTOP, 0, hInstance, NULL);
 
 	hMainMenu = LoadMenu(hInstance, MAKEINTRESOURCE(IDC_MENU_MAIN));
-	ModifyMenu(hMainMenu, 4, MF_BYPOSITION | MFT_RIGHTJUSTIFY, 0, TEXT("?"));
+	ModifyMenu(hMainMenu, 4, MF_BYPOSITION | MFT_RIGHTJUSTIFY, 0, T("?"));
 	SetMenu(hMainWnd, hMainMenu);
+	updateLanguageMenu(hMainMenu);
 
 	TBBUTTON tbButtons [ ] = {
-		{0, IDM_OPEN, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Open")},
-		{1, IDM_CLOSE, TBSTATE_INDETERMINATE, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Close")},
+		{0, IDM_OPEN, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Open")},
+		{1, IDM_CLOSE, TBSTATE_INDETERMINATE, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Close")},
 		{-1, IDM_SPAN, TBSTATE_ENABLED, TBSTYLE_SEP, {0}, 0L, 0},
-		{2, IDM_SAVE, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Save")},
-		{3, IDM_PLAN, TBSTATE_INDETERMINATE, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Plan")},
-		{6, IDM_AI_EXPLAIN, TBSTATE_INDETERMINATE, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Explain")},
-		{4, IDM_EXECUTE, TBSTATE_INDETERMINATE, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Execute")},
-		{5, IDM_INTERRUPT, TBSTATE_HIDDEN, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("Interrupt")},
+		{2, IDM_SAVE, TBSTATE_ENABLED, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Save")},
+		{3, IDM_PLAN, TBSTATE_INDETERMINATE, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Plan")},
+		{6, IDM_AI_EXPLAIN, TBSTATE_INDETERMINATE, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Explain")},
+		{4, IDM_EXECUTE, TBSTATE_INDETERMINATE, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Execute")},
+		{5, IDM_INTERRUPT, TBSTATE_HIDDEN, TBSTYLE_BUTTON | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("Interrupt")},
 		{-1, IDM_SPAN2, TBSTATE_ENABLED, TBSTYLE_BUTTON, {0}, 0L, 0},
-		{6, IDM_AI_CHAT, TBSTATE_ENABLED, TBSTYLE_CHECK | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)TEXT("AI Chat")}
+		{6, IDM_AI_CHAT, TBSTATE_ENABLED, TBSTYLE_CHECK | TBSTYLE_AUTOSIZE, {0}, 0L, (INT_PTR)T("AI Chat")}
 
 	};
 
@@ -403,17 +418,17 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	hStatusWnd = CreateStatusWindow(WS_CHILD | WS_VISIBLE | SBARS_SIZEGRIP | SBARS_TOOLTIPS, NULL, hMainWnd, IDC_STATUSBAR);
 	int sizes[9] = {(int)(z * 80), (int)(z * 150), (int)(z * 215), (int)(z * 251), (int)(z * 365), (int)(z * 412), (int)(z * 482), (int)(z * 527), -1};
 	SendMessage(hStatusWnd, SB_SETPARTS, 9, (LPARAM)&sizes);
-	SetProp(hStatusWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hStatusWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewStatusBar));
+	SetProp(hStatusWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hStatusWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewStatusBar));
 
-	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_SQLITE_VERSION, (LPARAM)TEXT("SQLite library version"));
-	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_GUI_VERSION, (LPARAM)TEXT("sqlite-gui version"));
-	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_CARET_POSITION, (LPARAM)TEXT("Caret position in editor"));
-	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_TRANSACTION, (LPARAM)TEXT("Current transaction status"));
-	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_ELAPSED_TIME, (LPARAM)TEXT("Time spent on query execution"));
-	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_SELECTED_ROW , (LPARAM)TEXT("Row number in resultset"));
-	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_RESULTSET, (LPARAM)TEXT("Filtered/Total row numbers of resultset"));
-	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_AI_SETTINGS, (LPARAM)TEXT("AI Settings"));
-	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_EXTENSIONS, (LPARAM)TEXT("Loaded SQLite extensions"));
+	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_SQLITE_VERSION, (LPARAM)T("SQLite library version"));
+	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_GUI_VERSION, (LPARAM)T("sqlite-gui version"));
+	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_CARET_POSITION, (LPARAM)T("Caret position in editor"));
+	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_TRANSACTION, (LPARAM)T("Current transaction status"));
+	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_ELAPSED_TIME, (LPARAM)T("Time spent on query execution"));
+	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_SELECTED_ROW , (LPARAM)T("Row number in resultset"));
+	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_RESULTSET, (LPARAM)T("Filtered/Total row numbers of resultset"));
+	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_AI_SETTINGS, (LPARAM)T("AI Settings"));
+	SendMessage(hStatusWnd, SB_SETTIPTEXT, SB_EXTENSIONS, (LPARAM)T("Loaded SQLite extensions"));
 
 	char version8[32];
 	sprintf(version8, " SQLite: %s", sqlite3_libversion());
@@ -421,19 +436,19 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	SendMessage(hStatusWnd, SB_SETTEXT, SB_SQLITE_VERSION, (LPARAM)version16);
 	delete [] version16;
 	TCHAR guiVersion[32]{0};
-	_sntprintf(guiVersion, 31, TEXT(" GUI: %ls"), TEXT(GUI_VERSION));
+	_sntprintf(guiVersion, 31, T(" GUI: %ls"), TEXT(GUI_VERSION));
 	SendMessage(hStatusWnd, SB_SETTEXT, SB_GUI_VERSION, (LPARAM)guiVersion);
 
-	hSchemaWnd = CreateWindowEx(0, WC_STATIC, TEXT("main"), WS_VISIBLE | WS_CHILD | SS_CENTER | SS_CENTERIMAGE | WS_BORDER | SS_NOTIFY, 0, 0, 100, 100, hMainWnd, (HMENU)IDC_SCHEMA, hInstance,  NULL);
-	SetProp(hSchemaWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hSchemaWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewSchema));
+	hSchemaWnd = CreateWindowEx(0, WC_STATIC, T("main"), WS_VISIBLE | WS_CHILD | SS_CENTER | SS_CENTERIMAGE | WS_BORDER | SS_NOTIFY, 0, 0, 100, 100, hMainWnd, (HMENU)IDC_SCHEMA, hInstance,  NULL);
+	SetProp(hSchemaWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hSchemaWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewSchema));
 	SendMessage(hSchemaWnd, WM_SETFONT, (LPARAM)hMenuFont, 0);
 
 	hTreeWnd = CreateWindowEx(0, WC_TREEVIEW, NULL, WS_VISIBLE | WS_CHILD | TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT | WS_DISABLED | TVS_EDITLABELS, 0, 0, 100, 100, hMainWnd, (HMENU)IDC_TREE, hInstance,  NULL);
-	SetProp(hTreeWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hTreeWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewTree));
+	SetProp(hTreeWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hTreeWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewTree));
 	DragAcceptFiles(hTreeWnd, TRUE);
-	hTreeSearchWnd = CreateWindowEx(WS_EX_CLIENTEDGE, TEXT("RICHEDIT50W"), NULL, WS_CHILD, 0, 0, 100, 100, hMainWnd, (HMENU)IDC_TREE_SEARCH, hInstance,  NULL);
+	hTreeSearchWnd = CreateWindowEx(WS_EX_CLIENTEDGE, T("RICHEDIT50W"), NULL, WS_CHILD, 0, 0, 100, 100, hMainWnd, (HMENU)IDC_TREE_SEARCH, hInstance,  NULL);
 	SendMessage(hTreeSearchWnd, WM_SETFONT, (LPARAM)hFont, 0);
-	SetProp(hTreeSearchWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hTreeSearchWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewTreeSearch));
+	SetProp(hTreeSearchWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hTreeSearchWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewTreeSearch));
 	SendMessage(hTreeSearchWnd, EM_SETEVENTMASK, 0, ENM_CHANGE);
 
 	hMainTabWnd = CreateWindowEx(0, WC_STATIC, NULL, WS_VISIBLE | WS_CHILD | SS_NOTIFY, 100, 0, 100, 100, hMainWnd, (HMENU)IDC_MAINTAB, hInstance,  NULL);
@@ -442,19 +457,19 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	int span = 4 * z;
 	int editH = 22 * z;
 	hEditorSearchWnd = CreateWindowEx(0, WC_STATIC, NULL, WS_CHILD | SS_NOTIFY, 0, 0, 100, editH + 2 * span + 2 /* Bottom border */, hMainWnd, (HMENU)IDC_EDITOR_SEARCH, hInstance,  NULL);
-	SetProp(hEditorSearchWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hEditorSearchWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEditorSearch));
+	SetProp(hEditorSearchWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hEditorSearchWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEditorSearch));
 	HWND hSearchEdit = CreateWindowEx(WS_EX_CLIENTEDGE, WC_EDIT, NULL, WS_VISIBLE | WS_CHILD, 0, span, 200 * z, editH, hEditorSearchWnd, (HMENU)IDC_EDITOR_SEARCH_STRING, hInstance,  NULL);
-	Edit_SetCueBannerText(hSearchEdit, TEXT("Search in editor"));
-	SetProp(hSearchEdit, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hSearchEdit, GWLP_WNDPROC, (LONG_PTR)&cbNewEditorSearchString));
+	Edit_SetCueBannerText(hSearchEdit, T("Search in editor"));
+	SetProp(hSearchEdit, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hSearchEdit, GWLP_WNDPROC, (LONG_PTR)&cbNewEditorSearchString));
 	SendMessage(hEditorSearchWnd, WM_SETFONT, (LPARAM)hMenuFont, 0);
-	CreateWindowEx(0, WC_BUTTON, TEXT("\U000025B2"), WS_VISIBLE | WS_CHILD, 200 * z + span, span, editH, editH, hEditorSearchWnd, (HMENU)IDC_EDITOR_SEARCH_PREV, hInstance,  NULL);
-	CreateWindowEx(0, WC_BUTTON, TEXT("\U000025BC"), WS_VISIBLE | WS_CHILD, 200 * z + span + editH + span, span, editH, editH, hEditorSearchWnd, (HMENU)IDC_EDITOR_SEARCH_NEXT, hInstance,  NULL);
-	CreateWindowEx(0, WC_BUTTON, TEXT("Case sensitive"), WS_VISIBLE | WS_CHILD | BS_AUTOCHECKBOX, 200 * z + span + editH + span + editH + 4 * span, span, 100 * z, editH, hEditorSearchWnd, (HMENU)IDC_DLG_CASE_SENSITIVE, hInstance,  NULL);
-	CreateWindowEx(0, WC_STATIC, TEXT("x"), WS_VISIBLE | WS_CHILD | SS_CENTER | SS_CENTERIMAGE | SS_NOTIFY, span, 0, editH, editH, hEditorSearchWnd, (HMENU)IDC_EDITOR_SEARCH_CLOSE, hInstance,  NULL);
+	CreateWindowEx(0, WC_BUTTON, T("\U000025B2"), WS_VISIBLE | WS_CHILD, 200 * z + span, span, editH, editH, hEditorSearchWnd, (HMENU)IDC_EDITOR_SEARCH_PREV, hInstance,  NULL);
+	CreateWindowEx(0, WC_BUTTON, T("\U000025BC"), WS_VISIBLE | WS_CHILD, 200 * z + span + editH + span, span, editH, editH, hEditorSearchWnd, (HMENU)IDC_EDITOR_SEARCH_NEXT, hInstance,  NULL);
+	CreateWindowEx(0, WC_BUTTON, T("Case sensitive"), WS_VISIBLE | WS_CHILD | BS_AUTOCHECKBOX, 200 * z + span + editH + span + editH + 4 * span, span, 100 * z, editH, hEditorSearchWnd, (HMENU)IDC_DLG_CASE_SENSITIVE, hInstance,  NULL);
+	CreateWindowEx(0, WC_STATIC, T("x"), WS_VISIBLE | WS_CHILD | SS_CENTER | SS_CENTERIMAGE | SS_NOTIFY, span, 0, editH, editH, hEditorSearchWnd, (HMENU)IDC_EDITOR_SEARCH_CLOSE, hInstance,  NULL);
 	EnumChildWindows(hEditorSearchWnd, (WNDENUMPROC)cbEnumChildren, (LPARAM)ACTION_SETMENUFONT);
 
 	SendMessage(hMainTabWnd, WM_SETFONT, (LPARAM)hMenuFont, 0);
-	SetProp(hMainTabWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hMainTabWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewMainTab));
+	SetProp(hMainTabWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hMainTabWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewMainTab));
 	for (int i = 0; i < (prefs::get("restore-editor") ? prefs::get("editor-tab-count") : 1); i++) {
 		SendMessage(hMainTabWnd, WMU_TAB_ADD, 0, 0);
 	}
@@ -462,14 +477,14 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 	CreateWindow(WC_STATIC, NULL, WS_CHILD, 0, 0, 0, 0, hMainWnd, (HMENU)IDC_FUNCTION_CODES, GetModuleHandle(0),  NULL);
 
-	cli.hEditorWnd = CreateWindowEx(0, TEXT("RICHEDIT50W"), NULL, WS_CHILD | ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP | ES_NOHIDESEL, 0, 0, 100, 100, hMainWnd, (HMENU)IDC_EDITOR, GetModuleHandle(0),  NULL);
-	SetProp(cli.hEditorWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(cli.hEditorWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEditor));
+	cli.hEditorWnd = CreateWindowEx(0, T("RICHEDIT50W"), NULL, WS_CHILD | ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP | ES_NOHIDESEL, 0, 0, 100, 100, hMainWnd, (HMENU)IDC_EDITOR, GetModuleHandle(0),  NULL);
+	SetProp(cli.hEditorWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(cli.hEditorWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEditor));
 	SendMessage(cli.hEditorWnd, EM_SETEVENTMASK, 0, ENM_CHANGE | ENM_SELCHANGE | ENM_KEYEVENTS | ENM_MOUSEEVENTS | ENM_DROPFILES);
 	SetWindowLongPtr(cli.hEditorWnd, GWLP_USERDATA, 0);
 	SendMessage(cli.hEditorWnd, EM_EXLIMITTEXT, 0, 32767 * 10);
 	if (prefs::get("word-wrap"))
 		toggleWordWrap(cli.hEditorWnd);
-	cli.hResultWnd = CreateWindowEx(WS_EX_STATICEDGE, TEXT("RICHEDIT50W"), NULL, WS_CHILD | ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP | ES_READONLY, 0, 0, 100, 100, hMainWnd, (HMENU)IDC_CLI_RESULT, GetModuleHandle(0),  NULL);
+	cli.hResultWnd = CreateWindowEx(WS_EX_STATICEDGE, T("RICHEDIT50W"), NULL, WS_CHILD | ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP | ES_READONLY, 0, 0, 100, 100, hMainWnd, (HMENU)IDC_CLI_RESULT, GetModuleHandle(0),  NULL);
 	SendMessage(cli.hResultWnd, EM_SETBKGNDCOLOR, 0, RGB(0, 0, 0));
 	SendMessage(cli.hResultWnd, EM_SETMARGINS, EC_LEFTMARGIN | EC_RIGHTMARGIN, MAKELPARAM(10, 10));
 	CreateWindow(WC_LISTBOX, NULL, WS_CHILD, 0, 0, 150, 200, cli.hResultWnd, (HMENU)IDC_CLI_RAWDATA, GetModuleHandle(0), NULL);
@@ -519,7 +534,7 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 			delete [] text16;
 
 			TCHAR def[64] = {0};
-			_sntprintf(def, 63, TEXT("Editor #%i"), tabNo + 1);
+			_sntprintf(def, 63, T("Editor #%i"), tabNo + 1);
 			sprintf(key, "editor-name-%i", tabNo);
 			text8 = prefs::get(key, "");
 			text16 = utils::utf8to16(text8);
@@ -553,7 +568,7 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 				tab->tabTooltips[resultNo] = utils::utf8to16((const char*)sqlite3_column_text(stmt, 3));
 
 				TCHAR* elapsedTime16 = utils::utf8to16((const char*)sqlite3_column_text(stmt, 4));
-				_sntprintf(tab->queryElapsedTimes[resultNo], 63, TEXT("%ls"), elapsedTime16);
+				_sntprintf(tab->queryElapsedTimes[resultNo], 63, T("%ls"), elapsedTime16);
 				delete [] elapsedTime16;
 
 				HWND hRowsWnd = GetDlgItem(tab->hTabWnd, IDC_TAB_ROWS + resultNo);
@@ -574,7 +589,7 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 					SetWindowLongPtr(hRowsWnd, GWLP_USERDATA, (LONG_PTR)-1);
 					SetWindowLongPtr(hPreviewWnd, GWLP_USERDATA, (LONG_PTR)-1);
 
-					SetWindowText(hMessageWnd, TEXT("Can't load the pinned resultset"));
+					SetWindowText(hMessageWnd, T("Can't load the pinned resultset"));
 				}
 				sqlite3_finalize(stmt2);
 			}
@@ -591,16 +606,16 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	}
 
 	hAiChatWnd = CreateWindowEx(0, WC_STATIC, NULL, WS_CHILD | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | SS_NOTIFY, 0, 0, 0, 0, hMainWnd, (HMENU)0, GetModuleHandle(0), NULL);
-	CreateWindowEx(0, TEXT("RICHEDIT50W"), NULL, WS_VISIBLE | WS_CHILD | ES_READONLY | ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_TABSTOP | WS_VSCROLL | WS_HSCROLL, 0, 0, 0, 0, hAiChatWnd, (HMENU)IDC_AI_CHAT_MESSAGES, GetModuleHandle(0), NULL);
-	CreateWindowEx(0, TEXT("RICHEDIT50W"), NULL, WS_VISIBLE | WS_CHILD | ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | ES_NOHIDESEL | WS_VSCROLL, 0, 0, 0, 0, hAiChatWnd, (HMENU)IDC_AI_CHAT_INPUT, GetModuleHandle(0), NULL);
-	SetProp(hAiChatWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hAiChatWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewAiChat));
+	CreateWindowEx(0, T("RICHEDIT50W"), NULL, WS_VISIBLE | WS_CHILD | ES_READONLY | ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_TABSTOP | WS_VSCROLL | WS_HSCROLL, 0, 0, 0, 0, hAiChatWnd, (HMENU)IDC_AI_CHAT_MESSAGES, GetModuleHandle(0), NULL);
+	CreateWindowEx(0, T("RICHEDIT50W"), NULL, WS_VISIBLE | WS_CHILD | ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | ES_NOHIDESEL | WS_VSCROLL, 0, 0, 0, 0, hAiChatWnd, (HMENU)IDC_AI_CHAT_INPUT, GetModuleHandle(0), NULL);
+	SetProp(hAiChatWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hAiChatWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewAiChat));
 	PostMessage(hAiChatWnd, WMU_INIT_AI_CHAT, 0, 0);
 
 	hAutoComplete = CreateWindowEx(WS_EX_TOPMOST, WC_LISTBOX, NULL, WS_POPUP | WS_BORDER | WS_VSCROLL, 0, 0, 170, 200, hMainWnd, (HMENU)0, GetModuleHandle(0), NULL);
-	SetProp(hAutoComplete, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hAutoComplete, GWLP_WNDPROC, (LONG_PTR)&cbNewAutoComplete));
+	SetProp(hAutoComplete, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hAutoComplete, GWLP_WNDPROC, (LONG_PTR)&cbNewAutoComplete));
 
 	hAutoCompleteHelp = CreateWindowEx(WS_EX_TOPMOST, WC_STATIC, NULL, WS_POPUP | WS_BORDER | SS_LEFT, 0, 0, 170, 200, hMainWnd, (HMENU)0, GetModuleHandle(0), NULL);
-	SetProp(hAutoCompleteHelp, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hAutoCompleteHelp, GWLP_WNDPROC, (LONG_PTR)&cbNewAutoCompleteHelp));
+	SetProp(hAutoCompleteHelp, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hAutoCompleteHelp, GWLP_WNDPROC, (LONG_PTR)&cbNewAutoCompleteHelp));
 
 	SendMessage(hMainWnd, WMU_SET_THEME, 0, 0);
 	setEditorFont(cli.hResultWnd);
@@ -733,7 +748,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 							if (id) {
 								TCHAR table16[255];
-								_sntprintf(table16, 255, TEXT("$pinned_result%i"), id);
+								_sntprintf(table16, 255, T("$pinned_result%i"), id);
 								saveResultToTable(prefs::db, table16, tabNo, resultNo, LVNI_ALL);
 							}
 						}
@@ -751,7 +766,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				prefs::setSyncMode(1);
 				sqlite3_close(prefs::db);
 			} else {
-				MessageBox(hWnd, TEXT("Settings saving failed"), TEXT("Error"), MB_OK);
+				MessageBox(hWnd, T("Settings saving failed"), T("Error"), MB_OK);
 			}
 
 			// Clear temporary files e.g. generated by "Export to Excel" or BLOB viewer
@@ -764,12 +779,12 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 			sqlite3_shutdown();
 
-			RemoveProp(hWnd, TEXT("LASTFOCUS"));
-			RemoveProp(hWnd, TEXT("ACTIVATETIME"));
-			RemoveProp(hWnd, TEXT("READONLYDB"));
+			RemoveProp(hWnd, T("LASTFOCUS"));
+			RemoveProp(hWnd, T("ACTIVATETIME"));
+			RemoveProp(hWnd, T("READONLYDB"));
 
 			if (prefs::get("use-logger")) {
-				hLoggerWnd = FindWindow(TEXT("logger-logger-class"), NULL);
+				hLoggerWnd = FindWindow(T("logger-logger-class"), NULL);
 				SendMessage(hLoggerWnd, WM_DESTROY, 0, 0);
 			}
 
@@ -779,10 +794,10 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 		case WM_ACTIVATE: {
 			if (LOWORD(wParam) != WA_INACTIVE) {
-				SetFocus((HWND)GetProp(hWnd, TEXT("LASTFOCUS")));
-				SetProp(hWnd, TEXT("ACTIVATETIME"), UIntToPtr(GetTickCount()));
+				SetFocus((HWND)GetProp(hWnd, T("LASTFOCUS")));
+				SetProp(hWnd, T("ACTIVATETIME"), UIntToPtr(GetTickCount()));
 			} else
-				SetProp(hWnd, TEXT("LASTFOCUS"), GetFocus());
+				SetProp(hWnd, T("LASTFOCUS"), GetFocus());
 		}
 		break;
 
@@ -800,7 +815,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 			int sx = prefs::get("splitter-position-x");
 			int sy = prefs::get("splitter-position-y");
-			int top = (int)(LONG_PTR)GetProp(hWnd, TEXT("NCTOP"));
+			int top = (int)(LONG_PTR)GetProp(hWnd, T("NCTOP"));
 			int cw = prefs::get("ai-chat-width");
 
 			RECT rc;
@@ -825,7 +840,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				splitter = (p.x > rc.right + 10) && (p.y <= rc.bottom) && (p.y >= rc.top) ? SPLITTER_Y : 0;
 			}
 
-			SetProp(hWnd, TEXT("SPLITTERMOVE"), IntToPtr(splitter));
+			SetProp(hWnd, T("SPLITTERMOVE"), IntToPtr(splitter));
 
 			if (splitter)
 				SetCapture(hMainWnd);
@@ -840,7 +855,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 		break;
 
 		case WM_LBUTTONUP: {
-			if (GetProp(hWnd, TEXT("SPLITTERMOVE"))) {
+			if (GetProp(hWnd, T("SPLITTERMOVE"))) {
 				SendMessage(hWnd, WMU_UPDATE_SIZES, 0, 0);
 				ReleaseCapture();
 			}
@@ -877,7 +892,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				hDragWnd = 0;
 			}
 
-			RemoveProp(hWnd, TEXT("SPLITTERMOVE"));
+			RemoveProp(hWnd, T("SPLITTERMOVE"));
 		}
 		break;
 
@@ -899,7 +914,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				return true;
 			}
 
-			int splitter = wParam == MK_LBUTTON ? PtrToInt(GetProp(hWnd, TEXT("SPLITTERMOVE"))) : 0;
+			int splitter = wParam == MK_LBUTTON ? PtrToInt(GetProp(hWnd, T("SPLITTERMOVE"))) : 0;
 
 			RECT rc;
 			GetClientRect(hWnd, &rc);
@@ -912,7 +927,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				SendMessage(hWnd, WMU_UPDATE_SIZES, 0, 0);
 			}
 
-			int top = splitter == SPLITTER_Y ? (int)(LONG_PTR)GetProp(hWnd, TEXT("NCTOP")) : 0;
+			int top = splitter == SPLITTER_Y ? (int)(LONG_PTR)GetProp(hWnd, T("NCTOP")) : 0;
 			if (splitter == SPLITTER_Y && prefs::get("splitter-position-y") != y - 3 - top) {
 				prefs::set("splitter-position-y", y - 3 - top);
 				SendMessage(hWnd, WMU_UPDATE_SIZES, 0, 0);
@@ -923,15 +938,15 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				SendMessage(hWnd, WMU_UPDATE_SIZES, 0, 0);
 			}
 
-			if (!GetProp(hWnd, TEXT("ISMOUSEHOVER"))) {
+			if (!GetProp(hWnd, T("ISMOUSEHOVER"))) {
 				int spX = prefs::get("splitter-position-x");
 				int spY = prefs::get("splitter-position-y");
-				int top = (int)(LONG_PTR)GetProp(hWnd, TEXT("NCTOP"));
+				int top = (int)(LONG_PTR)GetProp(hWnd, T("NCTOP"));
 
 				if (((spX <= x) && (x < spX + 8)) || ((w - cw - 8 <= x) && (x < w - cw)) || ((spY + top <= y) && (y < spY + 8 + top)))  {
 					TRACKMOUSEEVENT tme = {sizeof(TRACKMOUSEEVENT), TME_LEAVE, hWnd, 0};
 					TrackMouseEvent(&tme);
-					SetProp(hWnd, TEXT("ISMOUSEHOVER"), (HANDLE)1);
+					SetProp(hWnd, T("ISMOUSEHOVER"), (HANDLE)1);
 				}
 			}
 		}
@@ -949,7 +964,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 		break;
 
 		case WM_SETCURSOR: {
-			if (!GetProp(hWnd, TEXT("ISMOUSEHOVER")))
+			if (!GetProp(hWnd, T("ISMOUSEHOVER")))
 				return DefWindowProc(hWnd, msg, wParam, lParam);
 
 			POINT p = {0};
@@ -958,7 +973,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 			int spX = prefs::get("splitter-position-x");
 			int spY = prefs::get("splitter-position-y");
-			int top = (int)(LONG_PTR)GetProp(hWnd, TEXT("NCTOP"));
+			int top = (int)(LONG_PTR)GetProp(hWnd, T("NCTOP"));
 
 			RECT rc;
 			GetClientRect(hWnd, &rc);
@@ -976,7 +991,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 		break;
 
 		case WM_MOUSELEAVE: {
-			SetProp(hWnd, TEXT("ISMOUSEHOVER"), 0);
+			SetProp(hWnd, T("ISMOUSEHOVER"), 0);
 		}
 		break;
 
@@ -1015,7 +1030,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			GetClientRect(hWnd, &rc);
 			int w = rc.right;
 			int h = rc.bottom;
-			int top = PtrToInt(GetProp(hWnd, TEXT("NCTOP")));
+			int top = PtrToInt(GetProp(hWnd, T("NCTOP")));
 			int spX = prefs::get("splitter-position-x");
 			int spY = prefs::get("splitter-position-y") + top;
 
@@ -1082,7 +1097,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 		// lParam = isDatabase encrypted
 		case WMU_SET_ECRYPT_FLAG: {
 			SendMessage(hMainWnd, WM_SETICON, 0, (LPARAM)hIcons[lParam]);
-			SetProp(hMainWnd, TEXT("ISENCRYPT"), (HANDLE)lParam);
+			SetProp(hMainWnd, T("ISENCRYPT"), (HANDLE)lParam);
 		}
 		break;
 
@@ -1098,14 +1113,14 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			sqlite3_finalize(stmt);
 
 			if (SQLITE_OK == sqlite3_prepare_v2(db, "select 1 from temp.loaded_extensions where lower(name) == 'odbc'", -1, &stmt, 0)) {
-				HMENU hToolMenu = GetSubMenu(hMainMenu, Menu_GetItemPositionByName(hMainMenu, TEXT("Tools")));
-				HMENU hImportMenu = GetSubMenu(hToolMenu, Menu_GetItemPositionByName(hToolMenu, TEXT("Import")));
-				HMENU hExportMenu = GetSubMenu(hToolMenu, Menu_GetItemPositionByName(hToolMenu, TEXT("Export")));
+				HMENU hToolMenu = GetSubMenu(hMainMenu, Menu_GetItemPositionByName(hMainMenu, T("Tools")));
+				HMENU hImportMenu = GetSubMenu(hToolMenu, Menu_GetItemPositionByName(hToolMenu, T("Import")));
+				HMENU hExportMenu = GetSubMenu(hToolMenu, Menu_GetItemPositionByName(hToolMenu, T("Export")));
 				UINT state = SQLITE_ROW == sqlite3_step(stmt) ? MF_ENABLED : MF_DISABLED | MF_GRAYED;
 				if (!Menu_SetItemState(hImportMenu, IDM_IMPORT_ODBC, state) || !Menu_SetItemState(hExportMenu, IDM_EXPORT_ODBC, state))
-					MessageBox(hMainWnd, TEXT("Import-Export menu bug"), 0, MB_OK);
+					MessageBox(hMainWnd, T("Import-Export menu bug"), 0, MB_OK);
 
-				int pos = Menu_GetItemPositionByName(hDbMenu, TEXT("Attach database by ODBC"));
+				int pos = Menu_GetItemPositionByName(hDbMenu, T("Attach database by ODBC"));
 				Menu_SetItemStateByPosition(hDbMenu, pos, state);
 			}
 			sqlite3_finalize(stmt);
@@ -1115,7 +1130,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 		case WMU_UPDATE_AI_UI: {
 			bool isEnable = prefs::get("ai-enable");
 			Menu_SetItemState(hEditorMenu, IDM_EDITOR_FIX_ERROR, isEnable ? MF_ENABLED : MF_DISABLED | MF_GRAYED);
-			SendMessage(hStatusWnd, SB_SETTEXT, SB_AI_SETTINGS, (LPARAM)(isEnable ? TEXT("  <AI> ") : 0));
+			SendMessage(hStatusWnd, SB_SETTEXT, SB_AI_SETTINGS, (LPARAM)(isEnable ? T("  <AI> ") : 0));
 
 			bool isShowChat = isEnable && prefs::get("ai-show-chat");
 			ShowWindow(hAiChatWnd, isShowChat ? SW_SHOW : SW_HIDE);
@@ -1128,7 +1143,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			CHARRANGE cr{0};
 			SendMessage(hEditorWnd, EM_EXGETSEL, 0, (LPARAM)&cr);
 			int x = cr.cpMin - SendMessage(hEditorWnd, EM_LINEINDEX, (WPARAM)-1, 0);
-			_sntprintf(buf16, 255, TEXT(" Col: %i"), x + 1);
+			_sntprintf(buf16, 255, T(" Col: %i"), x + 1);
 			SendMessage(hStatusWnd, SB_SETTEXT, SB_CARET_POSITION, (LPARAM)buf16);
 		}
 		break;
@@ -1138,7 +1153,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			TCHAR buf16[256]{0};
 			int pos = hListWnd && IsWindow(hListWnd) ? ListView_GetNextItem(hListWnd, -1, LVNI_SELECTED) : -1;
 			if (pos != - 1)
-				_sntprintf(buf16, 255, TEXT(" %i"), pos + 1);
+				_sntprintf(buf16, 255, T(" %i"), pos + 1);
 			SendMessage(hStatusWnd, SB_SETTEXT, SB_SELECTED_ROW, (LPARAM)buf16);
 		}
 		break;
@@ -1197,10 +1212,10 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					TCHAR schema16[256];
 					GetWindowText(hSchemaWnd, schema16, 255);
 
-					bool isMain = _tcscmp(schema16, TEXT("main")) == 0;
+					bool isMain = _tcscmp(schema16, T("main")) == 0;
 					BOOL isCut = TreeView_GetItemState(hTreeWnd, ti.hItem, TVIS_CUT) & TVIS_CUT;
 
-					int idc = _tcscmp(schema16, TEXT("temp")) == 0 ? IDC_MENU_TEMP :
+					int idc = _tcscmp(schema16, T("temp")) == 0 ? IDC_MENU_TEMP :
 						type == TABLE ? IDC_MENU_TABLE :
 						type == VIEW ? IDC_MENU_VIEW :
 						type == INDEX && !isCut ? IDC_MENU_INDEX :
@@ -1219,7 +1234,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 						sqlite3_prepare_v2(db, "select 1 from sqlite_master where tbl_name = ?1 and type = 'trigger' and instr(lower(sql), 'instead of ') > 0", -1, &stmt, 0);
 						sqlite3_bind_text(stmt, 1, name8, strlen(name8), SQLITE_TRANSIENT);
 						bool hasEditTrigger = SQLITE_ROW == sqlite3_step(stmt);
-						ModifyMenu(hMenu, IDM_EDIT_DATA, MF_BYCOMMAND | MF_STRING, IDM_EDIT_DATA, hasEditTrigger ? TEXT("Edit data") : TEXT("View data"));
+						ModifyMenu(hMenu, IDM_EDIT_DATA, MF_BYCOMMAND | MF_STRING, IDM_EDIT_DATA, hasEditTrigger ? T("Edit data") : T("View data"));
 						sqlite3_finalize(stmt);
 						delete [] name8;
 					}
@@ -1230,9 +1245,9 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 						if (idc == IDC_MENU_TABLE || idc == IDC_MENU_VIEW) {
 							if (isMain) {
 								bool isPinned = isObjectPinned(name16);
-								ModifyMenu(hMenu, IDM_PIN_ON_TOP, MF_BYCOMMAND | MF_STRING | state, IDM_PIN_ON_TOP, isPinned ? TEXT("Unpin from top") : TEXT("Pin on top"));
+								ModifyMenu(hMenu, IDM_PIN_ON_TOP, MF_BYCOMMAND | MF_STRING | state, IDM_PIN_ON_TOP, isPinned ? T("Unpin from top") : T("Pin on top"));
 							} else {
-								ModifyMenu(hMenu, IDM_PIN_ON_TOP, MF_BYCOMMAND | MF_STRING | state, IDM_PIN_ON_TOP, TEXT("Pin on top"));
+								ModifyMenu(hMenu, IDM_PIN_ON_TOP, MF_BYCOMMAND | MF_STRING | state, IDM_PIN_ON_TOP, T("Pin on top"));
 							}
 						}
 
@@ -1243,7 +1258,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 							EnableMenuItem(hMenu, IDM_ENABLE_ALL, state);
 							EnableMenuItem(hMenu, IDM_DISABLE_ALL, state);
 						}
-						ModifyMenu(hMenu, IDM_EDIT, MF_BYCOMMAND | MF_STRING, IDM_EDIT, isMain ? TEXT("Edit") : TEXT("View"));
+						ModifyMenu(hMenu, IDM_EDIT, MF_BYCOMMAND | MF_STRING, IDM_EDIT, isMain ? T("Edit") : T("View"));
 						TrackPopupMenu(hMenu, TPM_RIGHTBUTTON | TPM_TOPALIGN | TPM_LEFTALIGN, p.x, p.y, 0, hMainWnd, NULL);
 					}
 				}
@@ -1261,7 +1276,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				TCHAR path16[MAX_PATH]{0};
 				bool rc = HIWORD(GetKeyState(VK_SHIFT)) ?
 					DLG_OK == DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_URI_DB_PATH), hMainWnd, (DLGPROC)dialogs::cbDlgUriDbPath, (LPARAM)&path16) :
-					utils::openFile(path16, TEXT("Databases (*.sqlite, *.sqlite3, *.db, *.db3)\0*.sqlite;*.sqlite3;*.db;*.db3\0All\0*.*\0"), hWnd);
+					utils::openFile(path16, T("Databases (*.sqlite, *.sqlite3, *.db, *.db3)\0*.sqlite;*.sqlite3;*.db;*.db3\0All\0*.*\0"), hWnd);
 
 				if (rc)
 					openDb(path16, HIWORD(GetKeyState(VK_CONTROL)));
@@ -1275,7 +1290,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				delete [] dbname8;
 				delete [] dbname16;
 
-				if (utils::saveFile(path16, TEXT("Databases (*.sqlite, *.sqlite3, *.db, *.db3)\0*.sqlite;*.sqlite3;*.db;*.db3\0All\0*.*\0"), TEXT("sqlite"), hWnd)) {
+				if (utils::saveFile(path16, T("Databases (*.sqlite, *.sqlite3, *.db, *.db3)\0*.sqlite;*.sqlite3;*.db;*.db3\0All\0*.*\0"), T("sqlite"), hWnd)) {
 					sqlite3_stmt *stmt;
 					bool rc = SQLITE_OK == sqlite3_prepare_v2(db, "vacuum into ?1", -1, &stmt, 0);
 					if (rc) {
@@ -1300,7 +1315,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 				if (DLG_OK == DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_ADDON_MANAGER), hMainWnd, (DLGPROC)dialogs::cbDlgAddonManager, ADDON_SQLITE_EXTENSION) && db) {
 					TCHAR* dbpath16 = utils::utf8to16(sqlite3_db_filename(db, 0));
-					bool isReadOnly = PtrToInt(GetProp(hMainWnd, TEXT("READONLYDB")));
+					bool isReadOnly = PtrToInt(GetProp(hMainWnd, T("READONLYDB")));
 
 					closeDb(true);
 					updatePlugins(ADDON_SQLITE_EXTENSION);
@@ -1381,7 +1396,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				TCHAR path16[MAX_PATH]{0};
 				bool rc = HIWORD(GetKeyState(VK_SHIFT)) ?
 					DLG_OK == DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_URI_DB_PATH), hMainWnd, (DLGPROC)dialogs::cbDlgUriDbPath, (LPARAM)&path16) :
-					utils::openFile(path16, TEXT("Databases (*.sqlite, *.sqlite3, *.db, *.db3)\0*.sqlite;*.sqlite3;*.db;*.db3\0All\0*.*\0"), hWnd);
+					utils::openFile(path16, T("Databases (*.sqlite, *.sqlite3, *.db, *.db3)\0*.sqlite;*.sqlite3;*.db;*.db3\0All\0*.*\0"), hWnd);
 
 				if (rc) {
 					char* path8 = utils::utf16to8(path16);
@@ -1397,7 +1412,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			}
 
 			if (cmd >= IDM_RECENT_ATTACHED && cmd <= IDM_RECENT_ATTACHED + prefs::get("recent-count")) {
-				HMENU hMenu = GetSubMenu(hDbMenu, Menu_GetItemPositionByName(hDbMenu, TEXT("Attach database")));
+				HMENU hMenu = GetSubMenu(hDbMenu, Menu_GetItemPositionByName(hDbMenu, T("Attach database")));
 
 				TCHAR path16[MAX_PATH];
 				GetMenuString(hMenu, cmd, path16, MAX_PATH, MF_BYCOMMAND);
@@ -1424,20 +1439,35 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			}
 
 			if (cmd >= IDM_RECENT_ATTACHED_ODBC && cmd <= IDM_RECENT_ATTACHED_ODBC + prefs::get("recent-count")) {
-				HMENU hMenu = GetSubMenu(hDbMenu, Menu_GetItemPositionByName(hDbMenu, TEXT("Attach database by ODBC")));
+				HMENU hMenu = GetSubMenu(hDbMenu, Menu_GetItemPositionByName(hDbMenu, T("Attach database by ODBC")));
 
 				TCHAR alias16[2048];
 				GetMenuString(hMenu, cmd, alias16, 2048, MF_BYCOMMAND);
 				if (attachOdbcDb(db, alias16)) {
 					switchSchemaTo(alias16);
 				} else {
-					if (IDOK == MessageBox(hWnd, TEXT("Can't connect with stored parameters.\nDo you want to edit them and try again?"), 0, MB_OKCANCEL | MB_ICONEXCLAMATION)) {
+					if (IDOK == MessageBox(hWnd, T("Can't connect with stored parameters.\nDo you want to edit them and try again?"), 0, MB_OKCANCEL | MB_ICONEXCLAMATION)) {
 						if (DLG_OK == DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_ATTACH_ODBC), hMainWnd, (DLGPROC)dialogs::cbDlgAttachODBC, (LPARAM)alias16)) {
 							if (attachOdbcDb(db, alias16))
 								switchSchemaTo(alias16);
 						}
 					}
 				}
+			}
+
+			if (cmd == IDM_LANGUAGE_AUTO || cmd == IDM_LANGUAGE_EN || cmd == IDM_LANGUAGE_ZH) {
+				i18n::setLanguage(cmd == IDM_LANGUAGE_ZH ? i18n::LANG_CHINESE :
+					(cmd == IDM_LANGUAGE_EN ? i18n::LANG_ENGLISH : i18n::LANG_AUTO));
+				i18n::translateMenu(hMainMenu);
+				i18n::translateMenu(hEditorMenu);
+				i18n::translateMenu(hResultMenu);
+				i18n::translateMenu(hTabResultMenu);
+				i18n::translateMenu(hCliMenu);
+				i18n::translateMenu(hPreviewMenu);
+				i18n::translateMenu(hAiMenu);
+				i18n::translateMenu(hAiChatMenu);
+				updateLanguageMenu(hMainMenu);
+				MessageBox(hMainWnd, T("Language changed. Restart the application to apply it to all windows."), T("Information"), MB_ICONINFORMATION);
 			}
 
 			if (cmd == IDM_SETTINGS && DLG_OK == DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_SETTINGS), hMainWnd, (DLGPROC)&dialogs::cbDlgSettings, lParam)) {
@@ -1563,7 +1593,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 			if (cmd == IDM_PROCESS_INDENT) {
 				// Fix https://github.com/little-brother/sqlite-gui/issues/124#issuecomment-1200335003
-				if (labs(PtrToUint(GetProp(hWnd, TEXT("ACTIVATETIME"))) - GetTickCount()) < 100)
+				if (labs(PtrToUint(GetProp(hWnd, T("ACTIVATETIME"))) - GetTickCount()) < 100)
 					return 0;
 
 				int start, end;
@@ -1610,7 +1640,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 									if (start == end && indent[0] != TEXT('\t')) {
 										int reducedIndentLen = (start - currLineIdx) % singleLineIndentLen;
 										for (int i = 0; i < 4 - reducedIndentLen; i++)
-											SendMessage(hEditorWnd, EM_REPLACESEL, true, (LPARAM)TEXT(" "));
+											SendMessage(hEditorWnd, EM_REPLACESEL, true, (LPARAM)T(" "));
 									} else {
 										SendMessage(hEditorWnd, EM_REPLACESEL, true, (LPARAM)indent);
 									}
@@ -1646,7 +1676,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 						singleLineIndentLen = _tcslen(singleLineIndent);
 						SendMessage(hEditorWnd, EM_REPLACESEL, true, (LPARAM)singleLineIndent);
 					} else {
-						SendMessage(hEditorWnd, EM_REPLACESEL, true, (LPARAM)(dir == 1 ? indent : TEXT("")));
+						SendMessage(hEditorWnd, EM_REPLACESEL, true, (LPARAM)(dir == 1 ? indent : T("")));
 					}
 				}
 
@@ -1689,7 +1719,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					return SendMessage(hFocusWnd, WM_KEYDOWN, VK_ESCAPE, 0);
 
 				int exitByEscape = prefs::get("exit-by-escape");
-				if((exitByEscape == 1 || (exitByEscape == 2 && MessageBox(hMainWnd, TEXT("Are you sure you want to close the app?"), TEXT("Exit confirmation"), MB_YESNO) == IDYES)) &&
+				if((exitByEscape == 1 || (exitByEscape == 2 && MessageBox(hMainWnd, T("Are you sure you want to close the app?"), T("Exit confirmation"), MB_YESNO) == IDYES)) &&
 					!IsWindowVisible(hAutoComplete) && !GetDlgItem(hMainTabWnd, IDC_TAB_EDIT) && !TreeView_GetEditControl(hTreeWnd)) {
 					SendMessage(hMainWnd, WM_CLOSE, 0, 0);
 				}
@@ -1703,7 +1733,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				TCHAR schema16[256];
 				GetWindowText(hSchemaWnd, schema16, 255);
 
-				if (cmd == IDM_EDIT_DATA && _tcscmp(schema16, TEXT("temp")) == 0) {
+				if (cmd == IDM_EDIT_DATA && _tcscmp(schema16, T("temp")) == 0) {
 					SendMessage(hMainWnd, WM_COMMAND, IDM_TEMP_EXPLAIN, 0);
 					return 0;
 				}
@@ -1723,11 +1753,11 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				_tcsupr(ufullname16);
 
 				int type = abs(tv.lParam);
-				bool isMain = _tcscmp(schema16, TEXT("main")) == 0;
+				bool isMain = _tcscmp(schema16, T("main")) == 0;
 
 				if (cmd == IDM_QUERY_DATA) {
 					if (SendMessage(hMainTabWnd, WMU_TAB_GET_COUNT, 0, 0) >= MAX_TAB_COUNT)
-						return MessageBox(hMainWnd, TEXT("Unable to show data. Too many open tabs."), NULL, MB_OK | MB_ICONWARNING);
+						return MessageBox(hMainWnd, T("Unable to show data. Too many open tabs."), NULL, MB_OK | MB_ICONWARNING);
 
 					int len = 256 + _tcslen(fullname16);
 					TCHAR query[len + 1]{0};
@@ -1736,7 +1766,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					SendMessage(hMainTabWnd, WMU_TAB_SET_CURRENT, tabNo, 0);
 					SendMessage(hMainTabWnd, WMU_TAB_SET_TEXT, tabNo, (WPARAM)name16);
 
-					_sntprintf(query, len, TEXT("select * from %ls;\n"), fullname16);
+					_sntprintf(query, len, T("select * from %ls;\n"), fullname16);
 					len = _tcslen(query);
 					SendMessage(hEditorWnd, EM_REPLACESEL, TRUE, (LPARAM)query);
 					SendMessage(hEditorWnd, EM_SETSEL, (WPARAM)len, (LPARAM)len);
@@ -1752,9 +1782,9 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				if (cmd == IDM_ERASE_DATA) {
 					int len = 256 + _tcslen(fullname16);
 					TCHAR query16[len + 1];
-					_sntprintf(query16, len, TEXT("Are you sure you want to delete all data from %ls?"), ufullname16);
-					if (MessageBox(hMainWnd, query16, TEXT("Delete confirmation"), MB_OKCANCEL) == IDOK) {
-						_sntprintf(query16, len, TEXT("delete from %ls;"), fullname16);
+					_sntprintf(query16, len, T("Are you sure you want to delete all data from %ls?"), ufullname16);
+					if (MessageBox(hMainWnd, query16, T("Delete confirmation"), MB_OKCANCEL) == IDOK) {
+						_sntprintf(query16, len, T("delete from %ls;"), fullname16);
 						char* query8 = utils::utf16to8(query16);
 						if (SQLITE_OK != sqlite3_exec(db, query8, NULL, 0 , 0))
 							showDbError(hMainWnd);
@@ -1786,7 +1816,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				if ((cmd == IDM_ADD && type != TABLE) || ((cmd == IDM_VIEW || cmd == IDM_EDIT) && type != COLUMN)) {
 					int len = _tcslen(fullname16) + 2;
 					TCHAR buf16[len + 1];
-					_sntprintf(buf16, len, TEXT(" %ls"), fullname16);
+					_sntprintf(buf16, len, T(" %ls"), fullname16);
 					int action = cmd == IDM_ADD ? 0 : cmd == IDM_VIEW || (cmd == IDM_EDIT && !isMain) ? 1 : 2;
 					buf16[0] = MAKEWORD(action, type);
 					openDialog(IDD_ADDVIEWEDIT, (DLGPROC)dialogs::cbDlgAddViewEdit, (LPARAM)buf16);
@@ -1802,10 +1832,10 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					for (int i = 0; i < 10; i++) {
 						TCHAR num[10] = {0};
 						if (i > 0)
-							_sntprintf(num, 9, TEXT("%i"), i + 1);
+							_sntprintf(num, 9, T("%i"), i + 1);
 
-						_sntprintf(query16, len, TEXT("create table \"%ls\".\"%ls_copy%ls\" as select * from %ls"), schema16, name16, num, fullname16);
-						_sntprintf(dupname16, len, TEXT("%ls_copy%ls"), name16, num);
+						_sntprintf(query16, len, T("create table \"%ls\".\"%ls_copy%ls\" as select * from %ls"), schema16, name16, num, fullname16);
+						_sntprintf(dupname16, len, T("%ls_copy%ls"), name16, num);
 						char* query8 = utils::utf16to8(query16);
 						rc = SQLITE_OK == sqlite3_exec(db, query8, NULL, 0 , 0);
 						delete [] query8;
@@ -1826,16 +1856,16 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 					TCHAR msg16[512];
 					if (type == COLUMN) {
-						_tcstok(name16, TEXT(":"));
+						_tcstok(name16, T(":"));
 						TCHAR* uname16 = _tcsdup(name16);
 						_tcsupr(uname16);
-						_sntprintf(msg16, 511, TEXT("Are you sure you want to delete the %ls %ls?"), TYPES16[type], uname16);
+						_sntprintf(msg16, 511, T("Are you sure you want to delete the %ls %ls?"), TYPES16[type], uname16);
 						free(uname16);
 					} else {
-						_sntprintf(msg16, 511, TEXT("Are you sure you want to delete the %ls %ls?"), TYPES16[type], ufullname16);
+						_sntprintf(msg16, 511, T("Are you sure you want to delete the %ls %ls?"), TYPES16[type], ufullname16);
 					}
 
-					if (IDOK == MessageBox(hMainWnd, msg16, TEXT("Delete confirmation"), MB_OKCANCEL)) {
+					if (IDOK == MessageBox(hMainWnd, msg16, T("Delete confirmation"), MB_OKCANCEL)) {
 						if (type == COLUMN) {
 							TCHAR tblname16[255];
 							HTREEITEM hParent = TreeView_GetParent(hTreeWnd, treeItems[0]);
@@ -1852,7 +1882,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 							fullname16 = utils::getFullTableName(schema16, tblname16, false);
 
 							TCHAR query16[1024];
-							_sntprintf(query16, 1023, TEXT("alter table %ls drop column \"%ls\""), fullname16, name16);
+							_sntprintf(query16, 1023, T("alter table %ls drop column \"%ls\""), fullname16, name16);
 							char* query8 = utils::utf16to8(query16);
 							int rc = sqlite3_exec(db, query8, NULL, 0 , 0);
 							delete [] query8;
@@ -2011,7 +2041,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				openDb(name16, HIWORD(GetKeyState(VK_CONTROL)));
 			}
 
-			if (cmd == IDM_SAVE && IDYES == MessageBox(0, TEXT("Save query?"), TEXT("Confirmation"), MB_YESNO)) {
+			if (cmd == IDM_SAVE && IDYES == MessageBox(0, T("Save query?"), T("Confirmation"), MB_YESNO)) {
 				CHARRANGE range;
 				SendMessage(hEditorWnd, EM_EXGETSEL, 0, (LPARAM)&range);
 
@@ -2064,7 +2094,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				prefs::set("show-filters", isShowFilters);
 
 				for (int colNo = 1; !isShowFilters && colNo < Header_GetItemCount(hHeader); colNo++)
-					SetDlgItemText(hHeader, IDC_HEADER_EDIT + colNo, TEXT(""));
+					SetDlgItemText(hHeader, IDC_HEADER_EDIT + colNo, T(""));
 
 				SendMessage(hListWnd, WMU_UPDATE_RESULTSET, 0, 0);
 			}
@@ -2078,8 +2108,8 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				EnumChildWindows(hTabWnd, (WNDENUMPROC)cbEnumChildren, ACTION_RESIZETAB);
 
 				HWND hListWnd = (HWND)SendMessage(hWnd, WMU_GET_CURRENT_RESULTSET, 0, 0);
-				int rowNo = (int)(LONG_PTR)GetProp(hListWnd, TEXT("CURRENTROW"));
-				int colNo = (int)(LONG_PTR)GetProp(hListWnd, TEXT("CURRENTCOLUMN"));
+				int rowNo = (int)(LONG_PTR)GetProp(hListWnd, T("CURRENTROW"));
+				int colNo = (int)(LONG_PTR)GetProp(hListWnd, T("CURRENTCOLUMN"));
 				if (isShowPreview) {
 					SendMessage(hTabWnd, WMU_SET_CURRENT_CELL, -1, -1); // force update preview
 					SendMessage(hTabWnd, WMU_SET_CURRENT_CELL, rowNo, colNo);
@@ -2095,14 +2125,14 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				HWND hListWnd = (HWND)SendMessage(hWnd, WMU_GET_CURRENT_RESULTSET, 0, 0);
 				HWND hParentWnd = GetParent(hListWnd);
 				int resultNo = GetWindowLongPtr(hListWnd, GWLP_USERDATA);
-				if (GetProp(hListWnd, TEXT("ISTRANSPOSED"))) {
+				if (GetProp(hListWnd, T("ISTRANSPOSED"))) {
 					HWND hOriginalListWnd = GetDlgItem(hListWnd, IDC_TAB_ROWS + resultNo);
 					SetParent(hOriginalListWnd, hParentWnd);
 					DestroyWindow(hListWnd);
 					ShowWindow(hOriginalListWnd, SW_SHOW);
 				} else {
 					HWND hTransposedWnd = createResultList(hParentWnd, resultNo);
-					SetProp(hTransposedWnd, TEXT("ISTRANSPOSED"), IntToPtr(1));
+					SetProp(hTransposedWnd, T("ISTRANSPOSED"), IntToPtr(1));
 					SetParent(hListWnd, hTransposedWnd);
 					ShowWindow(hListWnd, SW_HIDE);
 
@@ -2129,10 +2159,10 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 					sqlite3_exec(db, create8, 0, 0, 0);
 
-					TCHAR*** cache = (TCHAR***)GetProp(hListWnd, TEXT("CACHE"));
-					int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
-					byte* datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
-					unsigned char** blobs = (unsigned char**)GetProp(hListWnd, TEXT("BLOBS"));
+					TCHAR*** cache = (TCHAR***)GetProp(hListWnd, T("CACHE"));
+					int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
+					byte* datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
+					unsigned char** blobs = (unsigned char**)GetProp(hListWnd, T("BLOBS"));
 
 					sqlite3_stmt* stmt;
 					sqlite3_prepare_v2(db, insert8, -1, &stmt, 0);
@@ -2176,10 +2206,10 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				HWND hListWnd = (HWND)SendMessage(hWnd, WMU_GET_CURRENT_RESULTSET, 0, 0);
 				int colNo = currCell.iSubItem;
 
-				int* modifiers = (int*)GetProp(hListWnd, TEXT("MODIFIERS"));
-				int* modifierRows = (int*)GetProp(hListWnd, TEXT("MODIFIER_ROWS"));
+				int* modifiers = (int*)GetProp(hListWnd, T("MODIFIERS"));
+				int* modifierRows = (int*)GetProp(hListWnd, T("MODIFIER_ROWS"));
 				if (!modifiers || !modifierRows) {
-					MessageBox(hWnd, TEXT("Can't set modifier for the column: no modifiers"), TEXT("Internal error"), MB_OK);
+					MessageBox(hWnd, T("Can't set modifier for the column: no modifiers"), T("Internal error"), MB_OK);
 					return false;
 				}
 
@@ -2208,7 +2238,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			if (cmd == IDM_RESULT_AS_TABLE) {
 				HWND hListWnd = currCell.hListWnd;
 				TCHAR table16[255];
-				_tcscpy(table16, TEXT("result"));
+				_tcscpy(table16, T("result"));
 				if (DLG_CANCEL == DialogBoxParam (GetModuleHandle(0), MAKEINTRESOURCE(IDD_TABLENAME), hMainWnd, (DLGPROC)&dialogs::cbDlgTableName, (LPARAM)table16))
 					return false;
 
@@ -2232,15 +2262,15 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				TCHAR path16[MAX_PATH + 1];
 				SYSTEMTIME st;
 				GetLocalTime(&st);
-				_sntprintf(path16, MAX_PATH, TEXT("%ls\\Query-result-%.2u-%.2u.xlsx"), TMP_PATH, st.wHour, st.wMinute);
+				_sntprintf(path16, MAX_PATH, T("%ls\\Query-result-%.2u-%.2u.xlsx"), TMP_PATH, st.wHour, st.wMinute);
 
 				int searchNext = ListView_GetSelectedCount(hListWnd) < 2 ? LVNI_ALL : LVNI_SELECTED;
 				sqlite3_exec(db, "drop table temp.excel;", 0, 0, 0);
-				saveResultToTable(db, TEXT("temp.excel"), currTabNo, currResultNo, searchNext);
-				if (tools::exportExcel(path16, TEXT("select * from temp.excel")))
-					ShellExecute(0, TEXT("open"), path16, NULL, NULL, 0);
+				saveResultToTable(db, T("temp.excel"), currTabNo, currResultNo, searchNext);
+				if (tools::exportExcel(path16, T("select * from temp.excel")))
+					ShellExecute(0, T("open"), path16, NULL, NULL, 0);
 				else
-					MessageBox(hMainWnd, TEXT("Can't export data to Excel"), NULL, MB_OK);
+					MessageBox(hMainWnd, T("Can't export data to Excel"), NULL, MB_OK);
 
 				return true;
 			}
@@ -2260,19 +2290,19 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				TCHAR buf[256];
 				SendMessage(hMainTabWnd, WMU_TAB_GET_TEXT, currTabNo, (LPARAM)buf);
 				_tcscat(title, buf);
-				_tcscat(title, TEXT(" > "));
+				_tcscat(title, T(" > "));
 				TabCtrl_GetItemText(tabs[currTabNo].hTabWnd, currResultNo, buf, 255);
 				_tcscat(title, buf);
-				_tcscat(title, TEXT("   vs   "));
+				_tcscat(title, T("   vs   "));
 				SendMessage(hMainTabWnd, WMU_TAB_GET_TEXT, tabNo, (LPARAM)buf);
 				_tcscat(title, buf);
-				_tcscat(title, TEXT(" > "));
+				_tcscat(title, T(" > "));
 				TabCtrl_GetItemText(tabs[tabNo].hTabWnd, resultNo, buf, 255);
 				_tcscat(title, buf);
 
 				sqlite3_exec(db, "drop table temp.result1; drop table temp.result2;", 0, 0, 0);
-				saveResultToTable(db, TEXT("temp.result1"), currTabNo, currResultNo);
-				saveResultToTable(db, TEXT("temp.result2"), tabNo, resultNo);
+				saveResultToTable(db, T("temp.result1"), currTabNo, currResultNo);
+				saveResultToTable(db, T("temp.result2"), tabNo, resultNo);
 				openDialog(IDD_RESULTS_COMPARISON, (DLGPROC)&dialogs::cbDlgResultsComparison, (LPARAM)title);
 				return true;
 			}
@@ -2284,7 +2314,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			}
 
 			if (cmd == IDM_AI_HELP)
-				ShellExecute(0, 0, TEXT("https://github.com/little-brother/sqlite-gui/wiki#ai-assistance"), 0, 0, SW_SHOW);
+				ShellExecute(0, 0, T("https://github.com/little-brother/sqlite-gui/wiki#ai-assistance"), 0, 0, SW_SHOW);
 
 			if (cmd == IDM_AI_DB_ACCESS)
 				prefs::set("ai-has-db-access", !prefs::get("ai-has-db-access"));
@@ -2305,8 +2335,8 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				TDlgParam dp = {
 					0,
 					utils::getClipboardText(),
-					TEXT("Editor"),
-					TEXT("Clipboard"),
+					T("Editor"),
+					T("Clipboard"),
 				};
 
 				CHARRANGE range;
@@ -2334,12 +2364,12 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 				if (!err16) {
 					delete [] query16;
-					showPopup(TEXT("No errors"), hEditorWnd);
+					showPopup(T("No errors"), hEditorWnd);
 					return 0;
 				}
 
 				int sid = aiGetSid();
-				TCHAR* fixed16 = aiRequest(TEXT("fix-error-prompt"), query16, err16, sid);
+				TCHAR* fixed16 = aiRequest(T("fix-error-prompt"), query16, err16, sid);
 				delete [] err16;
 
 				for (int attemptNo = 0; attemptNo < prefs::get("ai-fix-attempt-count") && err16; attemptNo++) {
@@ -2347,7 +2377,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					if (err16 == 0)
 						break;
 
-					fixed16 = aiRequest(TEXT("fix-error-next-prompt"), fixed16, err16, sid);
+					fixed16 = aiRequest(T("fix-error-next-prompt"), fixed16, err16, sid);
 				}
 
 				if (fixed16) {
@@ -2439,7 +2469,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					TCHAR* cmp16 = utils::utf8to16(cmp8);
 					int len = _tcslen(cmp16) + 256;
 					TCHAR* msg16 = new TCHAR[len + 1] {0};
-					_sntprintf(msg16, len, TEXT("Changes\n\n%ls\n\nCtrl + Z to revert changes"), cmp16);
+					_sntprintf(msg16, len, T("Changes\n\n%ls\n\nCtrl + Z to revert changes"), cmp16);
 					showPopup(msg16, hEditorWnd);
 
 					delete [] msg16;
@@ -2487,7 +2517,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 			if (cmd == IDM_EDITOR_FORMAT) {
 				TCHAR* text16 = getEditorText(hEditorWnd);
-				TCHAR* formatted16 = prefs::get("ai-enable") && prefs::get("ai-do-format") ? aiRequest(TEXT("format-prompt"), text16) : formatQuery(text16);
+				TCHAR* formatted16 = prefs::get("ai-enable") && prefs::get("ai-do-format") ? aiRequest(T("format-prompt"), text16) : formatQuery(text16);
 				if (formatted16) {
 					setEditorText(hEditorWnd, formatted16);
 					processHighlight(hEditorWnd, true, true, true);
@@ -2522,7 +2552,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				vi.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
 
 				NTSTATUS (WINAPI *pRtlGetVersion)(PRTL_OSVERSIONINFOW lpVersionInformation) = NULL;
-				HINSTANCE hNTdllDll = LoadLibrary(TEXT("ntdll.dll"));
+				HINSTANCE hNTdllDll = LoadLibrary(T("ntdll.dll"));
 
 				if (hNTdllDll != NULL) {
 					pRtlGetVersion = (NTSTATUS (WINAPI *)(PRTL_OSVERSIONINFOW))
@@ -2545,27 +2575,27 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				#endif
 
 				TCHAR buf[1024];
-				_sntprintf(buf, 1023, TEXT("SQLite database editor\n\nGUI version: %ls\nArchitecture: %ls\nSQLite version: %hs\nEncryption support: %ls\nBuild date: %ls\nGCC: %i.%i.%i\n\nOS: %i.%i.%i %ls %ls"),
+				_sntprintf(buf, 1023, T("SQLite database editor\n\nGUI version: %ls\nArchitecture: %ls\nSQLite version: %hs\nEncryption support: %ls\nBuild date: %ls\nGCC: %i.%i.%i\n\nOS: %i.%i.%i %ls %ls"),
 					TEXT(GUI_VERSION),
-					GUI_PLATFORM == 32 ? TEXT("x86") : TEXT("x86-64"),
+					GUI_PLATFORM == 32 ? T("x86") : T("x86-64"),
 					sqlite3_libversion(),
-					isCipherSupport ? TEXT("Yes") : TEXT("No"),
+					isCipherSupport ? T("Yes") : T("No"),
 					TEXT(__DATE__),
 					__GNUC__, __GNUC_MINOR__, __GNUC_PATCHLEVEL__,
 					vi.dwMajorVersion, vi.dwMinorVersion, vi.dwBuildNumber, vi.szCSDVersion,
-					isWin64 ? TEXT("x64") : TEXT("x32")
+					isWin64 ? T("x64") : T("x32")
 				);
 
-				MessageBox(hMainWnd, buf, TEXT("About sqlite-gui"), MB_OK);
+				MessageBox(hMainWnd, buf, T("About sqlite-gui"), MB_OK);
 			}
 
 			if (cmd == IDM_TIPS || cmd == IDM_HOTKEYS) {
 				TCHAR info16[MAX_TEXT_LENGTH];
-				LoadString(GetModuleHandle(0), cmd == IDM_TIPS ? IDS_TIPS : IDS_HOTKEYS, info16, MAX_TEXT_LENGTH);
+				i18n::loadString(GetModuleHandle(0), cmd == IDM_TIPS ? IDS_TIPS : IDS_HOTKEYS, info16, MAX_TEXT_LENGTH);
 
 				TDlgParam dp = {
 						info16,
-						cmd == IDM_TIPS ? TEXT("Tips") : TEXT("Shortcuts")
+						cmd == IDM_TIPS ? T("Tips") : T("Shortcuts")
 				};
 
 				DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_INFO), hWnd, (DLGPROC)dialogs::cbDlgInfo, (LPARAM)&dp);
@@ -2574,36 +2604,36 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 			if (cmd == IDM_TEMP_EXPLAIN) {
 				TCHAR buf[MAX_TEXT_LENGTH];
-				LoadString(GetModuleHandle(NULL), IDS_TEMP_EXPLAIN, buf, MAX_TEXT_LENGTH);
-				MessageBox(hMainWnd, buf, TEXT("Temp schema explanation"), MB_OK | MB_ICONINFORMATION);
+				i18n::loadString(GetModuleHandle(NULL), IDS_TEMP_EXPLAIN, buf, MAX_TEXT_LENGTH);
+				MessageBox(hMainWnd, buf, T("Temp schema explanation"), MB_OK | MB_ICONINFORMATION);
 			}
 
 			if (cmd == IDM_HOMEPAGE)
-				ShellExecute(0, 0, TEXT("https://github.com/little-brother/sqlite-gui"), 0, 0, SW_SHOW);
+				ShellExecute(0, 0, T("https://github.com/little-brother/sqlite-gui"), 0, 0, SW_SHOW);
 
 			if (cmd == IDM_WIKI)
-				ShellExecute(0, 0, TEXT("https://github.com/little-brother/sqlite-gui/wiki"), 0, 0, SW_SHOW);
+				ShellExecute(0, 0, T("https://github.com/little-brother/sqlite-gui/wiki"), 0, 0, SW_SHOW);
 
 			if (cmd == IDM_DEMODB_BOOKSTORE || cmd == IDM_DEMODB_CHINOOK || cmd == IDM_DEMODB_NORTHWIND || cmd == IDM_DEMODB_WORLD) {
 				TCHAR name16[64];
-				_sntprintf(name16, 63, TEXT("%ls"),
-					cmd == IDM_DEMODB_BOOKSTORE ? TEXT("bookstore") :
-					cmd == IDM_DEMODB_CHINOOK ? TEXT("chinook") :
-					cmd == IDM_DEMODB_NORTHWIND ? TEXT("northwind") :
-					cmd == IDM_DEMODB_WORLD ? TEXT("world") :
-					TEXT(""));
+				_sntprintf(name16, 63, T("%ls"),
+					cmd == IDM_DEMODB_BOOKSTORE ? T("bookstore") :
+					cmd == IDM_DEMODB_CHINOOK ? T("chinook") :
+					cmd == IDM_DEMODB_NORTHWIND ? T("northwind") :
+					cmd == IDM_DEMODB_WORLD ? T("world") :
+					T(""));
 
 				TCHAR path16[MAX_PATH + 1];
-				_sntprintf(path16, MAX_PATH, TEXT("%ls\\examples\\%ls.sqlite"), APP_PATH, name16);
+				_sntprintf(path16, MAX_PATH, T("%ls\\examples\\%ls.sqlite"), APP_PATH, name16);
 				if (utils::isFileExists(path16))
 					return openDb(path16);
 
 				TCHAR url16[1024];
-				_sntprintf(url16, 1023, TEXT("https://github.com/little-brother/sqlite-example-databases/raw/main/%ls/%ls.sqlite"), name16, name16);
+				_sntprintf(url16, 1023, T("https://github.com/little-brother/sqlite-example-databases/raw/main/%ls/%ls.sqlite"), name16, name16);
 
 				TCHAR msg16[1024];
-				_sntprintf(msg16, 1023, TEXT("Download and open a demo database %ls.sqlite?\nThe database will be placed to %ls"), name16, path16);
-				if (MessageBox(hWnd, msg16, TEXT("Confirmation"), MB_OKCANCEL) != IDOK)
+				_sntprintf(msg16, 1023, T("Download and open a demo database %ls.sqlite?\nThe database will be placed to %ls"), name16, path16);
+				if (MessageBox(hWnd, msg16, T("Confirmation"), MB_OKCANCEL) != IDOK)
 					return false;
 
 				if (utils::downloadFile(url16, path16))
@@ -2611,13 +2641,13 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			}
 
 			if (cmd == IDM_SQLITE_HOMEPAGE)
-				ShellExecute(0, 0, TEXT("https://www.sqlite.org/index.html"), 0, 0, SW_SHOW);
+				ShellExecute(0, 0, T("https://www.sqlite.org/index.html"), 0, 0, SW_SHOW);
 
 			if (cmd == IDM_TUTORIAL1)
-				ShellExecute(0, 0, TEXT("https://www.sqlitetutorial.net/"), 0, 0, SW_SHOW);
+				ShellExecute(0, 0, T("https://www.sqlitetutorial.net/"), 0, 0, SW_SHOW);
 
 			if (cmd == IDM_TUTORIAL2)
-				ShellExecute(0, 0, TEXT("https://www.tutorialspoint.com/sqlite/"), 0, 0, SW_SHOW);
+				ShellExecute(0, 0, T("https://www.tutorialspoint.com/sqlite/"), 0, 0, SW_SHOW);
 
 			if (cmd == IDM_HISTORY || cmd == IDM_GISTS) {
 				DialogBoxParam (GetModuleHandle(0), MAKEINTRESOURCE(IDD_QUERYLIST), hMainWnd, (DLGPROC)dialogs::cbDlgQueryList, (LPARAM)cmd);
@@ -2635,20 +2665,20 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 			if (cmd == IDM_IMPORT_SQL) {
 				TCHAR path16[MAX_PATH];
-				if(utils::openFile(path16, TEXT("*.sql\0*.sql\0All\0*.*\0"), hWnd) && tools::importSqlFile(path16)) {
+				if(utils::openFile(path16, T("*.sql\0*.sql\0All\0*.*\0"), hWnd) && tools::importSqlFile(path16)) {
 					updateTree();
-					MessageBox(hMainWnd, TEXT("Done"), TEXT("Info"), MB_OK);
+					MessageBox(hMainWnd, T("Done"), T("Info"), MB_OK);
 				}
 			}
 
 			if (cmd == IDM_IMPORT_CSV) {
 				TCHAR path16[MAX_PATH];
-				if(utils::openFile(path16, TEXT("CSV files\0*.csv\0All\0*.*\0"), hWnd)) {
+				if(utils::openFile(path16, T("CSV files\0*.csv\0All\0*.*\0"), hWnd)) {
 					int rc = DialogBoxParam (GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_IMPORT_CSV), hMainWnd, (DLGPROC)&tools::cbDlgImportCSV, (LPARAM)path16);
 					if (rc != -1) {
 						TCHAR msg16[256];
-						_sntprintf(msg16, 255, TEXT("Done.\nImported %i rows."), rc);
-						MessageBox(hMainWnd, msg16, TEXT("Info"), MB_OK);
+						_sntprintf(msg16, 255, T("Done.\nImported %i rows."), rc);
+						MessageBox(hMainWnd, msg16, T("Info"), MB_OK);
 						updateTree(TABLE, path16);
 						SetFocus(hTreeWnd);
 					}
@@ -2657,9 +2687,9 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 			if (cmd == IDM_IMPORT_JSON) {
 				TCHAR path16[MAX_PATH];
-				if(utils::openFile(path16, TEXT("Json files\0*.json\0All\0*.*\0"), hWnd)) {
+				if(utils::openFile(path16, T("Json files\0*.json\0All\0*.*\0"), hWnd)) {
 					if (DLG_OK == DialogBoxParam (GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_IMPORT_JSON), hMainWnd, (DLGPROC)&tools::cbDlgImportJSON, (LPARAM)path16)) {
-						MessageBox(hMainWnd, TEXT("Done"), TEXT("Info"), MB_OK);
+						MessageBox(hMainWnd, T("Done"), T("Info"), MB_OK);
 						updateTree(TABLE, path16);
 						SetFocus(hTreeWnd);
 					}
@@ -2671,7 +2701,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				bool isKeyEmpty = strlen(googleApiKey) == 0;
 				delete [] googleApiKey;
 				if (isKeyEmpty) {
-					MessageBox(hMainWnd, TEXT("Google API key is not set in Settings.\nCheck Wiki to find out how to get the key."), TEXT(" Error"), MB_ICONERROR);
+					MessageBox(hMainWnd, T("Google API key is not set in Settings.\nCheck Wiki to find out how to get the key."), T(" Error"), MB_ICONERROR);
 					SendMessage(hMainWnd, WM_COMMAND, IDM_SETTINGS, 2);
 					return 0;
 				}
@@ -2679,7 +2709,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				TCHAR tablename16[1024]{0};
 				if (DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_IMPORT_SHEET), hMainWnd, (DLGPROC)tools::cbDlgImportSheet, (LPARAM)tablename16) == DLG_OK) {
 					updateTree(TABLE, tablename16);
-					MessageBox(hMainWnd, TEXT("Done"), TEXT("Info"), MB_OK);
+					MessageBox(hMainWnd, T("Done"), T("Info"), MB_OK);
 					SetFocus(hTreeWnd);
 				}
 			}
@@ -2692,16 +2722,16 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			}
 
 			if ((cmd == IDM_EXPORT_CSV) && (DialogBox(GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_EXPORT_CSV), hMainWnd, (DLGPROC)tools::cbDlgExportCSV) == DLG_OK))
-				MessageBox(hMainWnd, TEXT("Done"), TEXT("Info"), MB_OK);
+				MessageBox(hMainWnd, T("Done"), T("Info"), MB_OK);
 
 			if ((cmd == IDM_EXPORT_JSON) && (DialogBox(GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_EXPORT_JSON), hMainWnd, (DLGPROC)tools::cbDlgExportJSON) == DLG_OK))
-				MessageBox(hMainWnd, TEXT("Done"), TEXT("Info"), MB_OK);
+				MessageBox(hMainWnd, T("Done"), T("Info"), MB_OK);
 
 			if ((cmd == IDM_EXPORT_EXCEL) && (DialogBox(GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_EXPORT_JSON), hMainWnd, (DLGPROC)tools::cbDlgExportExcel) == DLG_OK))
-				MessageBox(hMainWnd, TEXT("Done"), TEXT("Info"), MB_OK);
+				MessageBox(hMainWnd, T("Done"), T("Info"), MB_OK);
 
 			if ((cmd == IDM_EXPORT_SQL) && (DialogBox(GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_EXPORT_SQL), hMainWnd, (DLGPROC)tools::cbDlgExportSQL) == DLG_OK))
-				MessageBox(hMainWnd, TEXT("Done"), TEXT("Info"), MB_OK);
+				MessageBox(hMainWnd, T("Done"), T("Info"), MB_OK);
 
 			if (cmd == IDM_GENERATE_DATA)
 				DialogBox(GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_GENERATE_DATA), hMainWnd, (DLGPROC)tools::cbDlgDataGenerator);
@@ -2715,16 +2745,16 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				const char* dbname8 = sqlite3_db_filename(db, 0);
 				TCHAR* dbname16 = utils::utf8to16(dbname8);
 				TCHAR path16[MAX_PATH + 20];
-				_sntprintf(path16, MAX_PATH + 20, TEXT("/select,%ls"), dbname16);
+				_sntprintf(path16, MAX_PATH + 20, T("/select,%ls"), dbname16);
 				delete [] dbname16;
-				ShellExecute(0, 0, TEXT("explorer"), path16, 0, SW_SHOWNORMAL);
+				ShellExecute(0, 0, T("explorer"), path16, 0, SW_SHOWNORMAL);
 			}
 
 			if (cmd == IDM_STATISTICS)
 				openDialog(IDD_TOOL_STATISTICS, (DLGPROC)tools::cbDlgStatistics, 0);
 
 			if (cmd == IDM_COMPARE_TEXTS) {
-				TDlgParam dp = {0, 0, TEXT("Text #1"), TEXT("Text #2")};
+				TDlgParam dp = {0, 0, T("Text #1"), T("Text #2")};
 				openDialog(IDD_TOOL_TEXT_COMPARISON, (DLGPROC)tools::cbDlgTextComparison, (LPARAM)&dp);
 			}
 
@@ -2732,29 +2762,29 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				DialogBox(GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_FOREIGN_KEY_CHECK), hWnd, (DLGPROC)tools::cbDlgForeignKeyCheck);
 
 			if (cmd == IDM_DESKTOP_SHORTCUT && DLG_OK == DialogBox(GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_DESKTOP_SHORTCUT), hMainWnd, (DLGPROC)tools::cbDlgDesktopShortcut))
-				MessageBox(hWnd, TEXT("Done!"), TEXT("Link creation"), MB_OK);
+				MessageBox(hWnd, T("Done!"), T("Link creation"), MB_OK);
 
 			if (cmd == IDM_CHECK_INTEGRITY) {
 				sqlite3_stmt* stmt;
 				int rc = SQLITE_OK == sqlite3_prepare_v2(db, "select integrity_check = 'ok' from pragma_integrity_check;", -1, &stmt, NULL) && SQLITE_ROW == sqlite3_step(stmt);
 				if (rc) {
-					MessageBox(hMainWnd, sqlite3_column_int(stmt, 0) == 1 ? TEXT("Ok") : TEXT("Fail"), TEXT("Check result"), MB_OK);
+					MessageBox(hMainWnd, sqlite3_column_int(stmt, 0) == 1 ? T("Ok") : T("Fail"), T("Check result"), MB_OK);
 				} else {
 					showDbError(hMainWnd);
 				}
 				sqlite3_finalize(stmt);
 			}
 
-			if (cmd == IDM_VACUUM && IDYES == MessageBox(0, TEXT("The operation may take some time. Continue?"), TEXT("Confirmation"), MB_YESNO)) {
+			if (cmd == IDM_VACUUM && IDYES == MessageBox(0, T("The operation may take some time. Continue?"), T("Confirmation"), MB_YESNO)) {
 				if (SQLITE_OK == sqlite3_exec(db, "vacuum;", 0, 0, 0))
-					MessageBox(hMainWnd, TEXT("Done"), TEXT("Vacuum database"), MB_OK);
+					MessageBox(hMainWnd, T("Done"), T("Vacuum database"), MB_OK);
 				else
 					showDbError(hMainWnd);
 			}
 
-			if (cmd == IDM_REINDEX && IDYES == MessageBox(0, TEXT("The operation may take some time. Continue?"), TEXT("Confirmation"), MB_YESNO)) {
+			if (cmd == IDM_REINDEX && IDYES == MessageBox(0, T("The operation may take some time. Continue?"), T("Confirmation"), MB_YESNO)) {
 				if (tools::reindexDatabase())
-					MessageBox(hMainWnd, TEXT("Done"), TEXT("Reindex database"), MB_OK);
+					MessageBox(hMainWnd, T("Done"), T("Reindex database"), MB_OK);
 				else
 					showDbError(hMainWnd);
 			}
@@ -2946,9 +2976,9 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				DragQueryFileW(drop, 0, path16, MAX_PATH);
 				DragFinish(drop);
 
-				FILE* f = _tfopen(path16, TEXT("r, ccs=UTF-8"));
+				FILE* f = _tfopen(path16, T("r, ccs=UTF-8"));
 				if (f == NULL) {
-					MessageBox(hWnd, TEXT("Error to open file"), NULL, MB_OK);
+					MessageBox(hWnd, T("Error to open file"), NULL, MB_OK);
 					return 0;
 				}
 
@@ -2964,7 +2994,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					SendMessage(pHdr->hwndFrom, EM_SETSEL, pos, pos);
 					SendMessage(pHdr->hwndFrom, EM_REPLACESEL, true, (LPARAM)data16);
 				} else {
-					MessageBox(0, TEXT("Only text files are supported"), 0, MB_OK);
+					MessageBox(0, T("Only text files are supported"), 0, MB_OK);
 				}
 
 				fclose(f);
@@ -3007,10 +3037,10 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 						return 0;
 
 					if (tv.lParam == COLUMN)
-						_tcstok(name16, TEXT(":"));
+						_tcstok(name16, T(":"));
 
 					if (isShift && tv.lParam == TABLE) {
-						TCHAR* ddl = getDDL(TEXT("main"), name16, tv.lParam);
+						TCHAR* ddl = getDDL(T("main"), name16, tv.lParam);
 						if (ddl != NULL) {
 							utils::setClipboardText(ddl);
 							delete [] ddl;
@@ -3048,10 +3078,10 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					return true;
 
 				HWND hEdit = TreeView_GetEditControl(hTreeWnd);
-				SetProp(hEdit, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)&cbNewTreeItemEdit));
+				SetProp(hEdit, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)&cbNewTreeItemEdit));
 
 				_tcscpy(treeEditName, pMi->item.pszText);
-				SetWindowText(hEdit, _tcstok(pMi->item.pszText, TEXT(":")));
+				SetWindowText(hEdit, _tcstok(pMi->item.pszText, T(":")));
 			}
 
 			if (pHdr->hwndFrom == hTreeWnd && pHdr->code == TVN_ENDLABELEDIT) {
@@ -3079,12 +3109,12 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 					TCHAR* fullname16 = utils::getFullTableName(schema16, tblname16, false);
 
-					TCHAR* colDesc16 = _tcstok(treeEditName, TEXT(":"));
-					colDesc16 = colDesc16 ? _tcstok (NULL, TEXT(":")) : 0;
+					TCHAR* colDesc16 = _tcstok(treeEditName, T(":"));
+					colDesc16 = colDesc16 ? _tcstok (NULL, T(":")) : 0;
 
 					TCHAR* qOldName16 = utils::double_quote(treeEditName);
 					TCHAR* qNewName16 = utils::double_quote(pMi->item.pszText);
-					_sntprintf(query16, MAX_TEXT_LENGTH, TEXT("alter table %ls rename column %ls to %ls"), fullname16, qOldName16, qNewName16);
+					_sntprintf(query16, MAX_TEXT_LENGTH, T("alter table %ls rename column %ls to %ls"), fullname16, qOldName16, qNewName16);
 					delete [] qOldName16;
 					delete [] qNewName16;
 					if (_tcscmp(treeEditName, pMi->item.pszText)) {
@@ -3100,7 +3130,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					delete [] fullname16;
 
 					TCHAR item16[1024] = {0};
-					_sntprintf(item16, 1023, TEXT("%ls:%ls"), pMi->item.pszText, colDesc16);
+					_sntprintf(item16, 1023, T("%ls:%ls"), pMi->item.pszText, colDesc16);
 					pMi->item.pszText = item16;
 					pMi->item.cchTextMax = _tcslen(item16) + 1;
 					return true;
@@ -3109,15 +3139,15 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				if (type == TABLE) {
 					TCHAR* qOldName16 = utils::double_quote(treeEditName);
 					TCHAR* qNewName16 = utils::double_quote(pMi->item.pszText);
-					_sntprintf(query16, MAX_TEXT_LENGTH, TEXT("alter table \"%ls\".%ls rename to %ls"), schema16, qOldName16, qNewName16);
+					_sntprintf(query16, MAX_TEXT_LENGTH, T("alter table \"%ls\".%ls rename to %ls"), schema16, qOldName16, qNewName16);
 					delete [] qOldName16;
 					delete [] qNewName16;
 				} else if (type > 1) {
 					TCHAR* fullname16 = utils::getFullTableName(schema16, treeEditName, false);
 					const TCHAR* ddl = getDDL(schema16, treeEditName, pMi->item.lParam);
 					if (ddl) {
-						TCHAR* newDdl = utils::replace(ddl, treeEditName, pMi->item.pszText, _tcslen(TEXT("create ")) + _tcslen(TYPES16u[type]));
-						_sntprintf(query16, MAX_TEXT_LENGTH,TEXT("drop %ls %ls; %ls;"), TYPES16[type], fullname16, newDdl);
+						TCHAR* newDdl = utils::replace(ddl, treeEditName, pMi->item.pszText, _tcslen(T("create ")) + _tcslen(TYPES16u[type]));
+						_sntprintf(query16, MAX_TEXT_LENGTH,T("drop %ls %ls; %ls;"), TYPES16[type], fullname16, newDdl);
 						delete [] ddl;
 						delete [] newDdl;
 					}
@@ -3147,7 +3177,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				TreeView_GetItem(hTreeWnd, &tv);
 
 				int len = _tcslen(buf);
-				_tcstok(buf, TEXT(":"));
+				_tcstok(buf, T(":"));
 
 				if (tv.lParam < 0)
 					return true;
@@ -3233,7 +3263,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				Menu_SetData(hTabResultMenu, MAKELPARAM(tabNo, resultNo));
 
 				//Menu_SetItemState(hTabResultMenu, IDM_TAB_RESULT_PIN, tabs[tabNo].isPinned[resultNo] ? MF_CHECKED: MF_UNCHECKED);
-				Menu_SetItemText(hTabResultMenu, IDM_TAB_RESULT_PIN, tabs[tabNo].isPinned[resultNo] ? TEXT("Unpin result") : TEXT("Pin result"));
+				Menu_SetItemText(hTabResultMenu, IDM_TAB_RESULT_PIN, tabs[tabNo].isPinned[resultNo] ? T("Unpin result") : T("Pin result"));
 
 				TrackPopupMenu(hTabResultMenu, TPM_RIGHTBUTTON | TPM_TOPALIGN | TPM_LEFTALIGN, p.x, p.y, 0, hMainWnd, NULL);
 			}
@@ -3276,7 +3306,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 						TabCtrl_GetItemText(tab.hTabWnd, resultNo, resname16, 80);
 
 						TCHAR menu16[256];
-						_sntprintf(menu16, 255, TEXT("%ls > %ls"), tabname16, resname16);
+						_sntprintf(menu16, 255, T("%ls > %ls"), tabname16, resname16);
 
 						AppendMenu(hCompareMenu, MF_STRING, IDM_RESULT_COMPARE + menuNo, menu16);
 
@@ -3290,18 +3320,18 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				}
 
 				if (GetMenuItemCount(hCompareMenu) == 0)
-					AppendMenu(hCompareMenu, MF_STRING | MF_DISABLED | MF_GRAYED, 0, TEXT("No similar results"));
+					AppendMenu(hCompareMenu, MF_STRING | MF_DISABLED | MF_GRAYED, 0, T("No similar results"));
 
 				HWND hListWnd = (HWND)SendMessage(hWnd, WMU_GET_CURRENT_RESULTSET, 0, 0);
 				HWND hHeader = ListView_GetHeader(hListWnd);
 				Menu_SetItemState(hResultMenu, IDM_RESULT_PREVIEW, prefs::get("show-preview") ? MF_CHECKED : MF_UNCHECKED);
 				bool isShowFilters = GetWindowLongPtr(hHeader, GWL_STYLE) & HDS_FILTERBAR;
 				Menu_SetItemState(hResultMenu, IDM_RESULT_FILTERS, isShowFilters ? MF_CHECKED : MF_UNCHECKED);
-				bool isTransposed = GetProp(hListWnd, TEXT("ISTRANSPOSED"));
-				UINT tState = (isTransposed ? MF_CHECKED : MF_UNCHECKED) | (!isTransposed && *(int*)GetProp(hListWnd, TEXT("TOTALROWCOUNT")) > MAX_TRANSPOSE_ROWS ? MF_DISABLED | MF_GRAYED : 0);
+				bool isTransposed = GetProp(hListWnd, T("ISTRANSPOSED"));
+				UINT tState = (isTransposed ? MF_CHECKED : MF_UNCHECKED) | (!isTransposed && *(int*)GetProp(hListWnd, T("TOTALROWCOUNT")) > MAX_TRANSPOSE_ROWS ? MF_DISABLED | MF_GRAYED : 0);
 				Menu_SetItemState(hResultMenu, IDM_RESULT_TRANSPOSE, tState);
 
-				int* modifiers = (int*)GetProp(hListWnd, TEXT("MODIFIERS"));
+				int* modifiers = (int*)GetProp(hListWnd, T("MODIFIERS"));
 				if (modifiers) {
 					int itemCount = GetMenuItemCount(hModifierMenu);
 					for (int itemNo = 0; itemNo < itemCount; itemNo++) {
@@ -3328,8 +3358,8 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				for (int i = 0; i < tabNo; i++)
 					id = id < tabs[i].id ? tabs[i].id : id;
 
-				hEditorWnd = CreateWindowEx(0, TEXT("RICHEDIT50W"), NULL, WS_VISIBLE | WS_CHILD | WS_CLIPSIBLINGS | ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP | ES_NOHIDESEL, 100, 0, 100, 100, hMainWnd, (HMENU)IDC_EDITOR, GetModuleHandle(0),  NULL);
-				SetProp(hEditorWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hEditorWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEditor));
+				hEditorWnd = CreateWindowEx(0, T("RICHEDIT50W"), NULL, WS_VISIBLE | WS_CHILD | WS_CLIPSIBLINGS | ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP | ES_NOHIDESEL, 100, 0, 100, 100, hMainWnd, (HMENU)IDC_EDITOR, GetModuleHandle(0),  NULL);
+				SetProp(hEditorWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hEditorWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewEditor));
 				SendMessage(hEditorWnd, EM_SETEVENTMASK, 0, ENM_CHANGE | ENM_SELCHANGE | ENM_KEYEVENTS | ENM_MOUSEEVENTS | ENM_DROPFILES);
 				SendMessage(hEditorWnd, EM_EXLIMITTEXT, 0, 32767 * 10);
 				if (prefs::get("word-wrap"))
@@ -3338,10 +3368,10 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				//HWND hAIWnd = CreateWindow(WC_TABCONTROL, NULL, WS_CHILD | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_VISIBLE | TCS_TOOLTIPS, 100, 100, 100, 100, hMainWnd, (HMENU)IDC_AI, GetModuleHandle(0), NULL);
 
 				hTabWnd = CreateWindow(WC_TABCONTROL, NULL, WS_CHILD | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_VISIBLE | TCS_TOOLTIPS, 100, 100, 100, 100, hMainWnd, (HMENU)IDC_TAB, GetModuleHandle(0), NULL);
-				SetProp(hTabWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hTabWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewResultTab));
+				SetProp(hTabWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hTabWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewResultTab));
 				TabCtrl_SetImageList(hTabWnd, hIconsImageList);
 				SendMessage(hTabWnd, WM_SETFONT, (LPARAM)hMenuFont, 0);
-				SetWindowTheme(hTabWnd, TEXT(" "), TEXT(" "));
+				SetWindowTheme(hTabWnd, T(" "), T(" "));
 				DragAcceptFiles(hEditorWnd, true);
 
 				tabs[tabNo].hEditorWnd = hEditorWnd;
@@ -3381,7 +3411,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 				TCHAR schema16[256];
 				GetWindowText(hSchemaWnd, schema16, 255);
-				if (_tcscmp(schema16, TEXT("temp")) == 0)
+				if (_tcscmp(schema16, T("temp")) == 0)
 					updateTree();
 			}
 
@@ -3404,7 +3434,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			if (pHdr->code == NM_TAB_REQUEST_DELETE && pHdr->hwndFrom == hMainTabWnd) {
 				bool isRunning = tabs[wParam].thread != 0;
 				if (isRunning)
-					MessageBox(hMainWnd, TEXT("The tab is busy"), TEXT("Info"), MB_OK);
+					MessageBox(hMainWnd, T("The tab is busy"), T("Info"), MB_OK);
 				return isRunning;
 			}
 
@@ -3473,7 +3503,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					while (isSearch && pos >= 0) {
 						TCHAR c = currLine[pos];
 
-						if (_tcschr(TEXT(",();"), c) != 0 && !RichEdit_GetTextColor(hEditorWnd, currLineIdx + pos)) {
+						if (_tcschr(T(",();"), c) != 0 && !RichEdit_GetTextColor(hEditorWnd, currLineIdx + pos)) {
 							if (c == TEXT(',') && pCounter == 1)
 								aCounter++;
 
@@ -3575,7 +3605,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			}
 
 			SendMessage(hEditorWnd, EM_REPLACESEL, TRUE, (LPARAM)buf);
-			SendMessage(hEditorWnd, EM_REPLACESEL, TRUE, (LPARAM)(buf[_tcslen(buf) - 1] != TEXT(';') ? TEXT(";\n") : TEXT("\n")));
+			SendMessage(hEditorWnd, EM_REPLACESEL, TRUE, (LPARAM)(buf[_tcslen(buf) - 1] != TEXT(';') ? T(";\n") : T("\n")));
 			delete [] buf;
 		}
 		break;
@@ -3597,7 +3627,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				return 0;
 
 			int top = rcToolbar.bottom + 3;
-			SetProp(hWnd, TEXT("NCTOP"), IntToPtr(top));
+			SetProp(hWnd, T("NCTOP"), IntToPtr(top));
 			int h = rc.bottom - rcStatus.bottom - rcToolbar.bottom - 3;
 
 			float z = utils::getWndScale(hTabWnd).x;
@@ -3691,7 +3721,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 		case WMU_SET_THEME: {
 			DeleteObject(hFont);
 			hFont = loadFont();
-			editorNumWidth = utils::getTextSize(hFont, TEXT("0000")).cx + 10;
+			editorNumWidth = utils::getTextSize(hFont, T("0000")).cx + 10;
 
 			setEditorFont(hEditorWnd);
 			SendMessage(hTreeWnd, WM_SETFONT, (LPARAM)hFont, FALSE);
@@ -3700,7 +3730,7 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			SendMessage(hAutoCompleteHelp, WM_SETFONT, (LPARAM)hFont, FALSE);
 			SendMessage(hTooltipWnd, WM_SETFONT, (LPARAM)hFont, FALSE);
 
-			int w = utils::getTextSize(hFont, TEXT("0123456789012345678901")).cx + 10;
+			int w = utils::getTextSize(hFont, T("0123456789012345678901")).cx + 10;
 			SetWindowPos(hAutoComplete, 0, 0, 0, w, 170, SWP_NOMOVE | SWP_NOZORDER);
 			ShowWindow(hAutoComplete, SW_HIDE);
 
@@ -3718,15 +3748,15 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 		case WMU_UPDATE_SB_RESULTSET: {
 			HWND hListWnd = (HWND)SendMessage(hWnd, WMU_GET_CURRENT_RESULTSET, 0, 0);
-			int* pTotalRowCount = (int*)GetProp(hListWnd, TEXT("TOTALROWCOUNT"));
-			int* pRowCount = (int*)GetProp(hListWnd, TEXT("ROWCOUNT"));
+			int* pTotalRowCount = (int*)GetProp(hListWnd, T("TOTALROWCOUNT"));
+			int* pRowCount = (int*)GetProp(hListWnd, T("ROWCOUNT"));
 
 			TCHAR buf[64] {0};
 			if (pTotalRowCount && pRowCount) {
 				if (*pRowCount != *pTotalRowCount)
-					_sntprintf(buf, 63, TEXT(" %i/%i"), *pRowCount, *pTotalRowCount);
+					_sntprintf(buf, 63, T(" %i/%i"), *pRowCount, *pTotalRowCount);
 				else
-					_sntprintf(buf, 63, TEXT(" %i"), *pTotalRowCount);
+					_sntprintf(buf, 63, T(" %i"), *pTotalRowCount);
 			}
 
 			SendMessage(hStatusWnd, SB_SETTEXT, SB_RESULTSET, (LPARAM)buf);
@@ -3781,28 +3811,28 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			SendMessage(hWnd, WMU_RESET_MODIFIER, -1, 0);
 			SendMessage(hWnd, WMU_RESET_CACHE, 0, 0);
 
-			int* pOrderBy = (int*)GetProp(hWnd, TEXT("ORDERBY"));
+			int* pOrderBy = (int*)GetProp(hWnd, T("ORDERBY"));
 			if (pOrderBy)
 				delete pOrderBy;
 
-			int* pRowCount = (int*)GetProp(hWnd, TEXT("ROWCOUNT"));
+			int* pRowCount = (int*)GetProp(hWnd, T("ROWCOUNT"));
 			if (pRowCount)
 				delete pRowCount;
 
-			int* pTotalRowCount = (int*)GetProp(hWnd, TEXT("TOTALROWCOUNT"));
+			int* pTotalRowCount = (int*)GetProp(hWnd, T("TOTALROWCOUNT"));
 			if (pTotalRowCount)
 				delete pTotalRowCount;
 
-			RemoveProp(hWnd, TEXT("DATATYPES"));
-			RemoveProp(hWnd, TEXT("BLOBS"));
-			RemoveProp(hWnd, TEXT("CACHE"));
-			RemoveProp(hWnd, TEXT("RESULTSET"));
-			RemoveProp(hWnd, TEXT("ROWCOUNT"));
-			RemoveProp(hWnd, TEXT("TOTALROWCOUNT"));
-			RemoveProp(hWnd, TEXT("VALUECOUNT"));
-			RemoveProp(hWnd, TEXT("CURRENTROW"));
-			RemoveProp(hWnd, TEXT("CURRENTCOLUMN"));
-			RemoveProp(hWnd, TEXT("ORDERBY"));
+			RemoveProp(hWnd, T("DATATYPES"));
+			RemoveProp(hWnd, T("BLOBS"));
+			RemoveProp(hWnd, T("CACHE"));
+			RemoveProp(hWnd, T("RESULTSET"));
+			RemoveProp(hWnd, T("ROWCOUNT"));
+			RemoveProp(hWnd, T("TOTALROWCOUNT"));
+			RemoveProp(hWnd, T("VALUECOUNT"));
+			RemoveProp(hWnd, T("CURRENTROW"));
+			RemoveProp(hWnd, T("CURRENTCOLUMN"));
+			RemoveProp(hWnd, T("ORDERBY"));
 		}
 		break;
 
@@ -3890,15 +3920,15 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			if (_tcslen(resultSearchString) == 0 || !isVirtual)
 				return 0;
 
-			TCHAR*** cache = (TCHAR***)GetProp(hWnd, TEXT("CACHE"));
-			int* resultset = (int*)GetProp(hWnd, TEXT("RESULTSET"));
+			TCHAR*** cache = (TCHAR***)GetProp(hWnd, T("CACHE"));
+			int* resultset = (int*)GetProp(hWnd, T("RESULTSET"));
 
 			bool isBackward = HIWORD(GetKeyState(VK_SHIFT));
 
-			int rowNo = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTROW"));
-			int colNo = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENTCOLUMN")) + 1;
+			int rowNo = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTROW"));
+			int colNo = (int)(LONG_PTR)GetProp(hWnd, T("CURRENTCOLUMN")) + 1;
 			int colCount = Header_GetItemCount(ListView_GetHeader(hWnd));
-			int rowCount = *(int*)(LONG_PTR)GetProp(hWnd, TEXT("ROWCOUNT"));
+			int rowCount = *(int*)(LONG_PTR)GetProp(hWnd, T("ROWCOUNT"));
 
 			bool isCaseSensitive = prefs::get("case-sensitive");
 			bool isFound = false;
@@ -3930,11 +3960,11 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			HWND hHeader = ListView_GetHeader(hListWnd);
 
 			ListView_SetItemCount(hListWnd, 0);
-			TCHAR*** cache = (TCHAR***)GetProp(hWnd, TEXT("CACHE"));
-			int* pTotalRowCount = (int*)GetProp(hWnd, TEXT("TOTALROWCOUNT"));
-			int* pRowCount = (int*)GetProp(hWnd, TEXT("ROWCOUNT"));
-			int* pOrderBy = (int*)GetProp(hWnd, TEXT("ORDERBY"));
-			int* resultset = (int*)GetProp(hWnd, TEXT("RESULTSET"));
+			TCHAR*** cache = (TCHAR***)GetProp(hWnd, T("CACHE"));
+			int* pTotalRowCount = (int*)GetProp(hWnd, T("TOTALROWCOUNT"));
+			int* pRowCount = (int*)GetProp(hWnd, T("ROWCOUNT"));
+			int* pOrderBy = (int*)GetProp(hWnd, T("ORDERBY"));
+			int* resultset = (int*)GetProp(hWnd, T("RESULTSET"));
 
 			if (!cache || *pTotalRowCount == 0) {
 				SendMessage(hWnd, WMU_SET_HEADER_FILTERS, 0, 0);
@@ -3996,7 +4026,7 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				if (rowCount > *pTotalRowCount)
 					MessageBeep(0);
 				resultset = (int*)realloc(resultset, rowCount * sizeof(int));
-				SetProp(hWnd, TEXT("RESULTSET"), (HANDLE)resultset);
+				SetProp(hWnd, T("RESULTSET"), (HANDLE)resultset);
 				int orderBy = *pOrderBy;
 
 				if (orderBy) {
@@ -4023,7 +4053,7 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					}
 				}
 			} else {
-				SetProp(hWnd, TEXT("RESULTSET"), (HANDLE)0);
+				SetProp(hWnd, T("RESULTSET"), (HANDLE)0);
 				free(resultset);
 			}
 
@@ -4107,8 +4137,8 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 					w2 = ListView_GetColumnWidth(hWnd, colNo);
 				} else {
 					int w = 0;
-					TCHAR*** cache = (TCHAR***)GetProp(hWnd, TEXT("CACHE"));
-					int* pTotalRowCount = (int*)GetProp(hWnd, TEXT("TOTALROWCOUNT"));
+					TCHAR*** cache = (TCHAR***)GetProp(hWnd, T("CACHE"));
+					int* pTotalRowCount = (int*)GetProp(hWnd, T("TOTALROWCOUNT"));
 					for (int rowNo = 0; rowNo < MIN(*pTotalRowCount, 200); rowNo++)
 						w = MAX(ListView_GetStringWidth(hWnd, cache[rowNo][colNo]), w);
 
@@ -4131,13 +4161,13 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 		// Add empty row
 		case WMU_ADD_EMPTY_ROW: {
-			TCHAR*** cache = (TCHAR***)GetProp(hWnd, TEXT("CACHE"));
-			int* pTotalRowCount = (int*)GetProp(hWnd, TEXT("TOTALROWCOUNT"));
-			int* pRowCount = (int*)GetProp(hWnd, TEXT("ROWCOUNT"));
-			int* resultset = (int*)GetProp(hWnd, TEXT("RESULTSET"));
-			byte* datatypes = (byte*)GetProp(hWnd, TEXT("DATATYPES"));
-			int vCount = (int)(LONG_PTR)GetProp(hWnd, TEXT("VALUECOUNT"));
-			unsigned char** blobs = (unsigned char**)GetProp(hWnd, TEXT("BLOBS"));
+			TCHAR*** cache = (TCHAR***)GetProp(hWnd, T("CACHE"));
+			int* pTotalRowCount = (int*)GetProp(hWnd, T("TOTALROWCOUNT"));
+			int* pRowCount = (int*)GetProp(hWnd, T("ROWCOUNT"));
+			int* resultset = (int*)GetProp(hWnd, T("RESULTSET"));
+			byte* datatypes = (byte*)GetProp(hWnd, T("DATATYPES"));
+			int vCount = (int)(LONG_PTR)GetProp(hWnd, T("VALUECOUNT"));
+			unsigned char** blobs = (unsigned char**)GetProp(hWnd, T("BLOBS"));
 
 			HWND hHeader = ListView_GetHeader(hWnd);
 			int colCount = Header_GetItemCount(hHeader) - 1;
@@ -4145,16 +4175,16 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			*pRowCount = *pRowCount + 1;
 			*pTotalRowCount = *pTotalRowCount + 1;
 			cache = (TCHAR***)realloc(cache, *pTotalRowCount * sizeof(TCHAR**));
-			SetProp(hWnd, TEXT("CACHE"), cache);
+			SetProp(hWnd, T("CACHE"), cache);
 
 			vCount = (colCount + 1) * (*pTotalRowCount);
-			SetProp(hWnd, TEXT("VALUECOUNT"), IntToPtr(vCount));
+			SetProp(hWnd, T("VALUECOUNT"), IntToPtr(vCount));
 			datatypes = (byte*)realloc(datatypes, vCount * sizeof(byte));
-			SetProp(hWnd, TEXT("DATATYPES"), datatypes);
+			SetProp(hWnd, T("DATATYPES"), datatypes);
 			blobs = (unsigned char**)realloc(blobs, vCount * sizeof(unsigned char*));
-			SetProp(hWnd, TEXT("BLOBS"), blobs);
+			SetProp(hWnd, T("BLOBS"), blobs);
 			resultset = (int*)realloc(resultset, *pTotalRowCount * sizeof(int));
-			SetProp(hWnd, TEXT("RESULTSET"), resultset);
+			SetProp(hWnd, T("RESULTSET"), resultset);
 
 			int rowNo = *pTotalRowCount - 1;
 			resultset[rowNo] = rowNo;
@@ -4171,8 +4201,8 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 		break;
 
 		case WMU_RESET_CACHE: {
-			TCHAR*** cache = (TCHAR***)GetProp(hWnd, TEXT("CACHE"));
-			int* pTotalRowCount = (int*)GetProp(hWnd, TEXT("TOTALROWCOUNT"));
+			TCHAR*** cache = (TCHAR***)GetProp(hWnd, T("CACHE"));
+			int* pTotalRowCount = (int*)GetProp(hWnd, T("TOTALROWCOUNT"));
 			int colCount = Header_GetItemCount(ListView_GetHeader(hWnd));
 			if (colCount > 0 && cache != 0) {
 				for (int rowNo = 0; rowNo < *pTotalRowCount; rowNo++) {
@@ -4188,40 +4218,40 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 				free(cache);
 			}
 
-			int* resultset = (int*)GetProp(hWnd, TEXT("RESULTSET"));
+			int* resultset = (int*)GetProp(hWnd, T("RESULTSET"));
 			if (resultset) {
-				SetProp(hWnd, TEXT("RESULTSET"), 0);
+				SetProp(hWnd, T("RESULTSET"), 0);
 				free(resultset);
 			}
 
-			byte* datatypes = (byte*)GetProp(hWnd, TEXT("DATATYPES"));
+			byte* datatypes = (byte*)GetProp(hWnd, T("DATATYPES"));
 			if (datatypes) {
-				SetProp(hWnd, TEXT("DATATYPES"), 0);
+				SetProp(hWnd, T("DATATYPES"), 0);
 				free(datatypes);
 			}
 
-			int* modifiers = (int*)GetProp(hWnd, TEXT("MODIFIERS"));
+			int* modifiers = (int*)GetProp(hWnd, T("MODIFIERS"));
 			if (modifiers) {
-				SetProp(hWnd, TEXT("MODIFIERS"), 0);
+				SetProp(hWnd, T("MODIFIERS"), 0);
 				free(modifiers);
 			}
 
-			int* modifierRows = (int*)GetProp(hWnd, TEXT("MODIFIER_ROWS"));
+			int* modifierRows = (int*)GetProp(hWnd, T("MODIFIER_ROWS"));
 			if (modifierRows) {
-				SetProp(hWnd, TEXT("MODIFIER_ROWS"), 0);
+				SetProp(hWnd, T("MODIFIER_ROWS"), 0);
 				free(modifierRows);
 			}
 
-			TCHAR* modifierBuffer = (TCHAR*)GetProp(hWnd, TEXT("MODIFIERBUFFER"));
+			TCHAR* modifierBuffer = (TCHAR*)GetProp(hWnd, T("MODIFIERBUFFER"));
 			if (modifierBuffer) {
-				SetProp(hWnd, TEXT("MODIFIERBUFFER"), 0);
+				SetProp(hWnd, T("MODIFIERBUFFER"), 0);
 				delete [] modifierBuffer;
 			}
 
-			int vCount = (int)(LONG_PTR)GetProp(hWnd, TEXT("VALUECOUNT"));
-			unsigned char** blobs = (unsigned char**)GetProp(hWnd, TEXT("BLOBS"));
+			int vCount = (int)(LONG_PTR)GetProp(hWnd, T("VALUECOUNT"));
+			unsigned char** blobs = (unsigned char**)GetProp(hWnd, T("BLOBS"));
 			if (blobs) {
-				SetProp(hWnd, TEXT("BLOBS"), 0);
+				SetProp(hWnd, T("BLOBS"), 0);
 
 				for (int i = 0; i < vCount; i++)
 					if (blobs[i])
@@ -4233,7 +4263,7 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 
 		// wParam = colNo, -1 = all
 		case WMU_RESET_MODIFIER: {
-			int* modifiers = (int*)GetProp(hWnd, TEXT("MODIFIERS"));
+			int* modifiers = (int*)GetProp(hWnd, T("MODIFIERS"));
 			if (modifiers) {
 				int _colNo = (int)wParam;
 				int colCount = ListView_GetColumnCount(hWnd);
@@ -4252,25 +4282,25 @@ LRESULT CALLBACK cbNewListView(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 		break;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewEdit(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 	if (processEditKeys(hWnd, msg, wParam, lParam))
 		return 0;
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewEditor(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 	switch(msg){
 		case WM_GETDLGCODE: {
-			return (DLGC_WANTTAB | CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam));
+			return (DLGC_WANTTAB | CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam));
 		}
 		break;
 
 		case WM_PAINT: {
-			if (GetProp(hWnd, TEXT("NOREDRAW")))
+			if (GetProp(hWnd, T("NOREDRAW")))
 				return false;
 
 			bool isTabEditor = false;
@@ -4288,7 +4318,7 @@ LRESULT CALLBACK cbNewEditor(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 				ValidateRect(hWnd, &rc);
 			}
 
-			LRESULT res = CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+			LRESULT res = CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 
 			if (isTabEditor)
 				SendMessage(hWnd, WM_PRINTCLIENT, 0, 0);
@@ -4331,7 +4361,7 @@ LRESULT CALLBACK cbNewEditor(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 
 				if (!isBreak) {
 					TCHAR num16[32];
-					_sntprintf(num16, 32, TEXT("%i"), lineNo + breakCount + 1);
+					_sntprintf(num16, 32, T("%i"), lineNo + breakCount + 1);
 					RECT rc2 = {0, p.y, editorNumWidth - 10, p.y + 100};
 					DrawText(hTmpDC, num16, -1, &rc2, DT_RIGHT | DT_TOP);
 				}
@@ -4378,7 +4408,7 @@ LRESULT CALLBACK cbNewEditor(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 
 			KillTimer(hWnd, IDT_HIGHLIGHT);
 
-			RemoveProp(hWnd, TEXT("LASTCLICKTIME"));
+			RemoveProp(hWnd, T("LASTCLICKTIME"));
 		}
 		break;
 
@@ -4432,7 +4462,7 @@ LRESULT CALLBACK cbNewEditor(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 		break;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewTree(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -4446,19 +4476,19 @@ LRESULT CALLBACK cbNewTree(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 
 		if (dbutils::isSQLiteDatabase(path16)) {
 			openDb(path16, HIWORD(GetKeyState(VK_CONTROL)));
-		} else if (_tcscmp(ext16, TEXT(".sql")) == 0) {
+		} else if (_tcscmp(ext16, T(".sql")) == 0) {
 			TCHAR msg16[1024];
-			_stprintf(msg16, 1023, TEXT("Are you sure you want to execute \"%ls\"?"), path16);
-			if (IDOK == MessageBox(hWnd, msg16, TEXT("Confirmation"), MB_OK) && tools::importSqlFile(path16)) {
+			_stprintf(msg16, 1023, T("Are you sure you want to execute \"%ls\"?"), path16);
+			if (IDOK == MessageBox(hWnd, msg16, T("Confirmation"), MB_OK) && tools::importSqlFile(path16)) {
 				updateTree();
-				MessageBox(hWnd, TEXT("Done"), TEXT("Info"), MB_OK);
+				MessageBox(hWnd, T("Done"), T("Info"), MB_OK);
 			}
-		} else if (_tcscmp(ext16, TEXT(".csv")) == 0) {
+		} else if (_tcscmp(ext16, T(".csv")) == 0) {
 			int rc = DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_IMPORT_CSV), hWnd, (DLGPROC)tools::cbDlgImportCSV, (LPARAM)path16);
 			if (rc != -1) {
 				TCHAR msg16[256];
-				_sntprintf(msg16, 255, TEXT("Done.\nImported %i rows."), rc);
-				MessageBox(hWnd, msg16, TEXT("Info"), MB_OK);
+				_sntprintf(msg16, 255, T("Done.\nImported %i rows."), rc);
+				MessageBox(hWnd, msg16, T("Info"), MB_OK);
 				updateTree(TABLE);
 			}
 		}
@@ -4467,12 +4497,12 @@ LRESULT CALLBACK cbNewTree(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		return 0;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewTreeItemEdit(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 	if (msg == WM_GETDLGCODE)
-		return (DLGC_WANTALLKEYS | CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam));
+		return (DLGC_WANTALLKEYS | CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam));
 
 	if ((msg == WM_KEYUP) && (wParam == VK_ESCAPE)) {
 		DestroyWindow(hWnd);
@@ -4482,7 +4512,7 @@ LRESULT CALLBACK cbNewTreeItemEdit(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 	if (processEditKeys(hWnd, msg, wParam, lParam))
 		return 0;
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewTreeSearch(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -4497,7 +4527,7 @@ LRESULT CALLBACK cbNewTreeSearch(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
 		return 0;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewResultTabFilterEdit(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -4569,13 +4599,13 @@ int CALLBACK cbListComparator(LPARAM lParam1, LPARAM lParam2, LPARAM lParamSort)
 
 void onCLIQueryEnd(const TCHAR* sql16, TCHAR* result16, bool isSave, int elapsed) {
 	if (_tcslen(result16) > 0) {
-		_tcscat(result16, TEXT("\n\n============================================================\n\n"));
+		_tcscat(result16, T("\n\n============================================================\n\n"));
 		SendMessage(cli.hResultWnd, EM_SETSEL, 0, 0);
 		SendMessage(cli.hResultWnd, EM_REPLACESEL, 0, (LPARAM)result16);
 
 		if (sql16 && _tcslen(sql16) > 0) {
 			SendMessage(cli.hResultWnd, EM_SETSEL, 0, 0);
-			SendMessage(cli.hResultWnd, EM_REPLACESEL, 0, (LPARAM)TEXT("\n\n"));
+			SendMessage(cli.hResultWnd, EM_REPLACESEL, 0, (LPARAM)T("\n\n"));
 			SendMessage(cli.hResultWnd, EM_SETSEL, 0, 0);
 			SendMessage(cli.hResultWnd, EM_REPLACESEL, 0, (LPARAM)sql16);
 		}
@@ -4613,8 +4643,8 @@ TCHAR* parseInja(TCHAR* buf) {
 	TCHAR* res = 0;
 
 	if (isInjaSupport && (
-		(_tcsstr(buf, TEXT("{{")) && _tcsstr(buf, TEXT("}}"))) ||
-		(_tcsstr(buf, TEXT("{%")) && _tcsstr(buf, TEXT("%}")))
+		(_tcsstr(buf, T("{{")) && _tcsstr(buf, T("}}"))) ||
+		(_tcsstr(buf, T("{%")) && _tcsstr(buf, T("%}")))
 		)) {
 		sqlite3_stmt *stmt;
 		bool rc = SQLITE_OK == sqlite3_prepare_v2(db, "select inja(?1)", -1, &stmt, 0);
@@ -4668,10 +4698,10 @@ unsigned int __stdcall processCliQuery (void* data) {
 
 	TCHAR result16[MAX_TEXT_LENGTH + 1]{0};
 	if (sqlite3_bind_parameter_count(stmt)) {
-		_tcscat(result16, TEXT("EXECUTE: "));
+		_tcscat(result16, T("EXECUTE: "));
 		TCHAR* esql16 = utils::utf8to16(sqlite3_expanded_sql(stmt));
 		_tcscat(result16, esql16);
-		_tcscat(result16, TEXT("\n"));
+		_tcscat(result16, T("\n"));
 		delete [] esql16;
 	}
 
@@ -4698,7 +4728,7 @@ unsigned int __stdcall processCliQuery (void* data) {
 				for (int i = 0; i < colCount; i++) {
 					if (sqlite3_column_type(stmt, i) != SQLITE_BLOB) {
 						TCHAR* value16 = utils::utf8to16((const char*)sqlite3_column_text(stmt, i));
-						TCHAR* tvalue16 = utils::replaceAll(value16, TEXT("\r\n"), TEXT(" "));
+						TCHAR* tvalue16 = utils::replaceAll(value16, T("\r\n"), T(" "));
 						TCHAR trimmed16[256]{0};
 						_tcsncpy(trimmed16, tvalue16, 255);
 						delete [] tvalue16;
@@ -4710,7 +4740,7 @@ unsigned int __stdcall processCliQuery (void* data) {
 					} else {
 						if (maxWidths[i] < 6)
 							maxWidths[i] = 6;
-						ListBox_AddString(hListWnd, TEXT("(BLOB)"));
+						ListBox_AddString(hListWnd, T("(BLOB)"));
 					}
 				}
 
@@ -4726,19 +4756,19 @@ unsigned int __stdcall processCliQuery (void* data) {
 			for (int i = 0; i < w; i++)
 				line16[i] = TEXT('-');
 			_tcscat(result16, line16);
-			_tcscat(result16, TEXT("\n"));
+			_tcscat(result16, T("\n"));
 
 			for (int i = 0; i < colCount; i++) {
 				TCHAR name16[255]{0};
 				ListBox_GetText(hListWnd, i, name16);
 				int len = maxWidths[i] + 10;
 				TCHAR buf16[len + 1]{0};
-				_sntprintf(buf16, len, TEXT("%-*s"), maxWidths[i], name16);
+				_sntprintf(buf16, len, T("%-*s"), maxWidths[i], name16);
 				_tcscat(result16, buf16);
-				_tcscat(result16, (i < colCount - 1) ? TEXT(" | ") : TEXT("\n"));
+				_tcscat(result16, (i < colCount - 1) ? T(" | ") : T("\n"));
 			}
 			_tcscat(result16, line16);
-			_tcscat(result16, TEXT("\n"));
+			_tcscat(result16, T("\n"));
 
 			for (int rowNo = 0; rowNo < rowCount; rowNo++) {
 				for (int i = 0; i < colCount; i++) {
@@ -4746,18 +4776,18 @@ unsigned int __stdcall processCliQuery (void* data) {
 					TCHAR value16[len + 1]{0};
 					ListBox_GetText(hListWnd, i + (rowNo + 1) * colCount, value16);
 					TCHAR buf16[len + 1]{0};
-					_sntprintf(buf16, len, TEXT("%-*s"), maxWidths[i], value16);
+					_sntprintf(buf16, len, T("%-*s"), maxWidths[i], value16);
 					_tcscat(result16, buf16);
-					_tcscat(result16, (i < colCount - 1) ? TEXT(" | ") : TEXT("\n"));
+					_tcscat(result16, (i < colCount - 1) ? T(" | ") : T("\n"));
 				}
 			}
 
 			if (rc == SQLITE_ROW) {
-				_tcscat(result16, TEXT("... more rows available\n"));
+				_tcscat(result16, T("... more rows available\n"));
 				rc = SQLITE_DONE;
 			}
 
-			_tcscat(result16, rowCount ? line16 : TEXT("No rows"));
+			_tcscat(result16, rowCount ? line16 : T("No rows"));
 
 			DestroyWindow(hListWnd);
 		}
@@ -4765,7 +4795,7 @@ unsigned int __stdcall processCliQuery (void* data) {
 		if (rc == SQLITE_DONE) {
 			TCHAR total16[256];
 			elapsed = (GetTickCount() - tStart) / 1000.0;
-			_sntprintf(total16, 255, TEXT("%lsDone. Elapsed time: %.2fs"), colCount > 0 ? TEXT("\n") : TEXT(""), elapsed);
+			_sntprintf(total16, 255, T("%lsDone. Elapsed time: %.2fs"), colCount > 0 ? T("\n") : T(""), elapsed);
 			_tcscat(result16, total16);
 		}
 
@@ -4776,7 +4806,7 @@ unsigned int __stdcall processCliQuery (void* data) {
 	if (rc != SQLITE_OK) {
 		const char* msg8 = sqlite3_errmsg(cli.db);
 		TCHAR* msg16 = utils::utf8to16(msg8);
-		_sntprintf(result16, MAX_TEXT_LENGTH, TEXT("Error: %ls"), msg16);
+		_sntprintf(result16, MAX_TEXT_LENGTH, T("Error: %ls"), msg16);
 		delete [] msg16;
 	}
 
@@ -4811,26 +4841,26 @@ int executeCLIQuery(bool isPlan) {
 		TCHAR** args = CommandLineToArgvW(sql16, &nArgs);
 		bool isSave = true;
 		TCHAR result16[MAX_TEXT_LENGTH + 1]{0};
-		if (_tcscmp(args[0], TEXT(".clear")) == 0) {
+		if (_tcscmp(args[0], T(".clear")) == 0) {
 			SetWindowText(cli.hResultWnd, NULL);
-		} else if (_tcscmp(args[0], TEXT(".last")) == 0) {
+		} else if (_tcscmp(args[0], T(".last")) == 0) {
 			int cnt = _ttoi(args[1]);
 			loadCLIResults(cnt);
 			isSave = false;
-		} else if (_tcscmp(args[0], TEXT(".set")) == 0 && nArgs >= 3) {
+		} else if (_tcscmp(args[0], T(".set")) == 0 && nArgs >= 3) {
 			TCHAR* name16 = args[1];
 			TCHAR* value16 = args[2];
 			char* name8 = utils::utf16to8(name16);
 			char* value8 = utils::utf16to8(value16);
 
-			_sntprintf(result16, MAX_TEXT_LENGTH, prefs::set(name8, _ttoi(value16)) || prefs::set(name8, value8, true) ? TEXT("Done: %ls = %ls") : TEXT("Error: invalid name %ls for value %ls"), name16, value16);
+			_sntprintf(result16, MAX_TEXT_LENGTH, prefs::set(name8, _ttoi(value16)) || prefs::set(name8, value8, true) ? T("Done: %ls = %ls") : T("Error: invalid name %ls for value %ls"), name16, value16);
 
 			delete [] name8;
 			delete [] value8;
-		} else if (_tcscmp(args[0], TEXT(".set")) == 0 && nArgs < 3) {
+		} else if (_tcscmp(args[0], T(".set")) == 0 && nArgs < 3) {
 			isSave = false;
-			_tcscat(result16, TEXT("Error: incorrect input\nUsage: .set <name> <value>"));
-		} else if (_tcscmp(args[0], TEXT(".get")) == 0) {
+			_tcscat(result16, T("Error: incorrect input\nUsage: .set <name> <value>"));
+		} else if (_tcscmp(args[0], T(".get")) == 0) {
 			sqlite3_stmt* stmt;
 			if (SQLITE_OK == sqlite3_prepare_v2(prefs::db, "select name, coalesce(value, '') from prefs where name = coalesce(trim(?1), name) and name not like 'editor-%' order by 1", -1, &stmt, 0)) {
 				if (nArgs > 1) {
@@ -4852,7 +4882,7 @@ int executeCLIQuery(bool isPlan) {
 
 					TCHAR* buf16 = utils::utf8to16(buf8);
 					if (paramNo > 0)
-						_tcscat(result16, TEXT("\n"));
+						_tcscat(result16, T("\n"));
 					_tcscat(result16, buf16);
 					delete [] buf16;
 
@@ -4861,33 +4891,33 @@ int executeCLIQuery(bool isPlan) {
 			}
 			sqlite3_finalize(stmt);
 			isSave = _tcslen(sql16) > 5;
-		} else if (_tcscmp(args[0], TEXT(".import-csv")) == 0 && nArgs == 3) {
+		} else if (_tcscmp(args[0], T(".import-csv")) == 0 && nArgs == 3) {
 			TCHAR err16[1024];
 			int rowCount = tools::importCSV(args[1], args[2], err16);
 			if (rowCount != -1)	{
-				_sntprintf(result16, MAX_TEXT_LENGTH, TEXT("Done. Imported %i rows."), rowCount);
+				_sntprintf(result16, MAX_TEXT_LENGTH, T("Done. Imported %i rows."), rowCount);
 			} else {
 				isSave = false;
 				_sntprintf(result16, MAX_TEXT_LENGTH, err16);
 			}
-		} else if (_tcscmp(args[0], TEXT(".import-csv")) == 0 && nArgs != 3) {
+		} else if (_tcscmp(args[0], T(".import-csv")) == 0 && nArgs != 3) {
 			isSave = false;
-			_tcscat(result16, TEXT("Error: incorrect input\nUsage: .import-csv <path> <table>\nUse quotes to mask spaces e.g.\n.import-csv \"D:\\my data\\my file.csv\" \"my table\""));
-		} else if (_tcscmp(args[0], TEXT(".export-csv")) == 0 && nArgs == 3) {
+			_tcscat(result16, T("Error: incorrect input\nUsage: .import-csv <path> <table>\nUse quotes to mask spaces e.g.\n.import-csv \"D:\\my data\\my file.csv\" \"my table\""));
+		} else if (_tcscmp(args[0], T(".export-csv")) == 0 && nArgs == 3) {
 			TCHAR err16[1024];
 			int rowCount = tools::exportCSV(args[1], args[2], err16);
 			if (rowCount != -1)	{
-				_sntprintf(result16, MAX_TEXT_LENGTH, TEXT("Done. Exported %i rows."), rowCount);
+				_sntprintf(result16, MAX_TEXT_LENGTH, T("Done. Exported %i rows."), rowCount);
 			} else {
 				isSave = false;
 				_sntprintf(result16, MAX_TEXT_LENGTH, err16);
 			}
-		} else if (_tcscmp(args[0], TEXT(".export-csv")) == 0 && nArgs != 3) {
+		} else if (_tcscmp(args[0], T(".export-csv")) == 0 && nArgs != 3) {
 			isSave = false;
-			_tcscat(result16, TEXT("Error: incorrect input\nUsage: .export-csv <path> <query>\nUse quotes to mask spaces e.g.\n.export-csv \"D:\\my data\\my file.csv\" \"select * from t\""));
+			_tcscat(result16, T("Error: incorrect input\nUsage: .export-csv <path> <query>\nUse quotes to mask spaces e.g.\n.export-csv \"D:\\my data\\my file.csv\" \"select * from t\""));
 		} else {
 			isSave = false;
-			LoadString(GetModuleHandle(NULL), IDS_CLI_HELP, result16, MAX_TEXT_LENGTH);
+			i18n::loadString(GetModuleHandle(NULL), IDS_CLI_HELP, result16, MAX_TEXT_LENGTH);
 		}
 
 		onCLIQueryEnd(sql16, result16, isSave, 0);
@@ -4907,10 +4937,10 @@ int executeCLIQuery(bool isPlan) {
 	} else {
 		int len = _tcslen(inja16) + 255;
 		TCHAR* res16 =  new TCHAR[len + 1];
-		_stprintf(res16, len, TEXT("Inja script result\n------------------------------------------------------------\n%ls"), inja16);
+		_stprintf(res16, len, T("Inja script result\n------------------------------------------------------------\n%ls"), inja16);
 
 		if (prefs::get("cli-preserve-inja")) {
-			onCLIQueryEnd(TEXT(""), res16, false, 0);
+			onCLIQueryEnd(T(""), res16, false, 0);
 		} else {
 			onCLIQueryEnd(sql16, res16, true, 0);
 			SetWindowText(cli.hEditorWnd, NULL);
@@ -5003,7 +5033,7 @@ unsigned int __stdcall processEditorQuery (void* data) {
 		TCITEM tci;
 		tci.mask = TCIF_TEXT | TCIF_IMAGE;
 		tci.iImage = -1;
-		tci.pszText = TEXT("Batch");
+		tci.pszText = T("Batch");
 		tci.cchTextMax = 6;
 		TabCtrl_InsertItem(_tab.hTabWnd, resultNo, &tci);
 
@@ -5039,7 +5069,7 @@ unsigned int __stdcall processEditorQuery (void* data) {
 			int len = _tcslen(err16) + 128;
 			TCHAR text16[len + 1];
 			int lineNo = SendMessage(_tab.hEditorWnd, EM_LINEFROMCHAR, strlen(query8) - strlen(qstart8), 0);
-			_sntprintf(text16, len, TEXT("Error\n%ls\nat line %i"), err16, lineNo + 1);
+			_sntprintf(text16, len, T("Error\n%ls\nat line %i"), err16, lineNo + 1);
 			SetWindowText(hResultWnd, text16);
 			delete [] err16;
 			sqlite3_free(err8);
@@ -5057,9 +5087,9 @@ unsigned int __stdcall processEditorQuery (void* data) {
 		tab = &tabs[tabNo];
 		if (tab->tabTooltips[resultNo] != NULL)
 			delete [] tab->tabTooltips[resultNo];
-		tab->tabTooltips[resultNo] = utils::replaceAll(TEXT("Batch"), TEXT(" "), TEXT(" "));
+		tab->tabTooltips[resultNo] = utils::replaceAll(T("Batch"), T(" "), T(" "));
 
-		_sntprintf(tab->queryElapsedTimes[resultNo], 63, TEXT(" Elapsed: %.2fs"), (GetTickCount() - tBatchStart) / 1000.0);
+		_sntprintf(tab->queryElapsedTimes[resultNo], 63, T(" Elapsed: %.2fs"), (GetTickCount() - tBatchStart) / 1000.0);
 
 		TabCtrl_SetCurSel(tab->hTabWnd, resultNo);
 		ShowWindow(hResultWnd, SW_SHOW);
@@ -5106,9 +5136,9 @@ unsigned int __stdcall processEditorQuery (void* data) {
 					int sid = aiGetSid();
 					tab->aiSid = sid;
 
-					aiResult16 = aiRequest(TEXT("execute-prompt"), query16, 0, sid);
+					aiResult16 = aiRequest(T("execute-prompt"), query16, 0, sid);
 					if (aiResult16) {
-						if (_tcsstr(aiResult16, TEXT("QUERY:"))) {
+						if (_tcsstr(aiResult16, T("QUERY:"))) {
 							char* query8 = utils::utf16to8(aiResult16 + 6);
 							rc = sqlite3_prepare_v2(_tab.db, query8, -1, &stmt, 0);
 							delete [] query8;
@@ -5139,11 +5169,11 @@ unsigned int __stdcall processEditorQuery (void* data) {
 			if (hResultWnd == 0) {
 				hResultWnd = hMessageWnd;
 				if (isExplain) {
-					TCHAR* res16 = aiRequest(isSql ? TEXT("explain-sql-prompt") : TEXT("explain-nosql-prompt"), query16);
+					TCHAR* res16 = aiRequest(isSql ? T("explain-sql-prompt") : T("explain-nosql-prompt"), query16);
 					if (res16) {
 						int len = _tcslen(res16) + 64;
 						TCHAR* result16 = new TCHAR[len] {0};
-						_sntprintf(result16, len, TEXT("Explanation\n%ls"), res16);
+						_sntprintf(result16, len, T("Explanation\n%ls"), res16);
 						SetWindowText(hResultWnd, result16);
 						delete [] res16;
 						delete [] result16;
@@ -5154,9 +5184,9 @@ unsigned int __stdcall processEditorQuery (void* data) {
 					if (rc == SQLITE_OK && SQLITE_DONE == sqlite3_step(stmt)) {
 						TCHAR text[64];
 						if (detectDataChanges(sql8))
-							_sntprintf(text, 63, TEXT("%i rows have been changed"), sqlite3_changes(_tab.db));
+							_sntprintf(text, 63, T("%i rows have been changed"), sqlite3_changes(_tab.db));
 						else
-							_sntprintf(text, 63, TEXT("Done"));
+							_sntprintf(text, 63, T("Done"));
 						SetWindowText(hResultWnd, text);
 						isMetaChanged = isMetaChanged || detectMetaChanges(sql8);
 					} else {
@@ -5165,16 +5195,16 @@ unsigned int __stdcall processEditorQuery (void* data) {
 
 							TCHAR* exp16 = 0;
 							if (prefs::get("ai-enable") && prefs::get("ai-explain-query-error"))
-								exp16 = aiRequest(TEXT("explain-sql-error-prompt"), query16, err16);
+								exp16 = aiRequest(T("explain-sql-error-prompt"), query16, err16);
 
 							int len = _tcslen(err16) + (exp16 ? _tcslen(exp16) : 0) + 128;
 							TCHAR* result16 = new TCHAR[len + 1];
 							int lineNo = ListBox_GetItemData(_tab.hQueryListWnd, resultNo);
 
 							if (exp16) {
-								_sntprintf(result16, len, TEXT("Error\n%ls\nat line %i\n\nExplanation\n%ls"), err16, lineNo + 1, exp16);
+								_sntprintf(result16, len, T("Error\n%ls\nat line %i\n\nExplanation\n%ls"), err16, lineNo + 1, exp16);
 							} else {
-								_sntprintf(result16, len, TEXT("Error\n%ls\nat line %i"), err16, lineNo + 1);
+								_sntprintf(result16, len, T("Error\n%ls\nat line %i"), err16, lineNo + 1);
 							}
 							SetWindowText(hResultWnd, result16);
 
@@ -5209,7 +5239,7 @@ unsigned int __stdcall processEditorQuery (void* data) {
 				delete [] tab->tabTooltips[resultNo];
 
 			TCHAR* exp_query16 = utils::utf8to16(stmt ? sqlite3_expanded_sql(stmt) : sql8);
-			tab->tabTooltips[resultNo] = utils::replaceAll(exp_query16, TEXT("\t"), TEXT("    "));
+			tab->tabTooltips[resultNo] = utils::replaceAll(exp_query16, T("\t"), T("    "));
 
 			delete [] exp_query16;
 			delete [] sql8;
@@ -5225,23 +5255,23 @@ unsigned int __stdcall processEditorQuery (void* data) {
 			tab = &tabs[tabNo];
 
 			tEnd = GetTickCount();
-			_sntprintf(tab->queryElapsedTimes[resultNo], 63, TEXT(" Elapsed: %.2fs"), (tEnd - tStart) / 1000.0);
+			_sntprintf(tab->queryElapsedTimes[resultNo], 63, T(" Elapsed: %.2fs"), (tEnd - tStart) / 1000.0);
 
 			TCHAR caption[128];
 			TCHAR resname[64]{0};
-			if (_tcsncmp(tab->tabTooltips[resultNo], TEXT("--"), 2) == 0)
-				_sntscanf(tab->tabTooltips[resultNo], _tcslen(tab->tabTooltips[resultNo]), TEXT("-- %63[^\n]"), resname);
-			if (_tcsncmp(tab->tabTooltips[resultNo], TEXT("explain query plan --"), 21) == 0)
-				_sntscanf(tab->tabTooltips[resultNo], _tcslen(tab->tabTooltips[resultNo]), TEXT("explain query plan -- %63[^\n]"), resname);
+			if (_tcsncmp(tab->tabTooltips[resultNo], T("--"), 2) == 0)
+				_sntscanf(tab->tabTooltips[resultNo], _tcslen(tab->tabTooltips[resultNo]), T("-- %63[^\n]"), resname);
+			if (_tcsncmp(tab->tabTooltips[resultNo], T("explain query plan --"), 21) == 0)
+				_sntscanf(tab->tabTooltips[resultNo], _tcslen(tab->tabTooltips[resultNo]), T("explain query plan -- %63[^\n]"), resname);
 			if (_tcslen(resname) == 0)
-				_sntprintf(resname, 63, TEXT("Result #%i"), resultNo + 1);
+				_sntprintf(resname, 63, T("Result #%i"), resultNo + 1);
 
 			if (rowCount < 0)
-				_sntprintf(caption, 127, TEXT("%ls (Cut to %i rows)"), resname, -rowCount);
+				_sntprintf(caption, 127, T("%ls (Cut to %i rows)"), resname, -rowCount);
 			if (rowCount == 0)
-				_sntprintf(caption, 127, TEXT("%ls"), resname);
+				_sntprintf(caption, 127, T("%ls"), resname);
 			if (rowCount > 0)
-				_sntprintf(caption, 127, rowCount > 0 ? TEXT("%ls (%i rows)") : TEXT("%ls"), resname, rowCount);
+				_sntprintf(caption, 127, rowCount > 0 ? T("%ls (%i rows)") : T("%ls"), resname, rowCount);
 
 			TCITEM tci;
 			tci.mask = TCIF_TEXT | TCIF_IMAGE;
@@ -5304,7 +5334,7 @@ int executeEditorQuery(char flags, int vkKey) {
 	tab->isBatch = flags & EQ_BATCH;
 
 	if (tab->thread) {
-		MessageBox(hMainWnd, TEXT("The tab is busy"), TEXT("Error"), MB_OK);
+		MessageBox(hMainWnd, T("The tab is busy"), T("Error"), MB_OK);
 		return false;
 	}
 
@@ -5398,7 +5428,7 @@ int executeEditorQuery(char flags, int vkKey) {
 		if (inComment > 0 && (i != size - 1))
 			continue;
 
-		isEmpty = isEmpty && (_tcschr(TEXT(" \r\n\t;"), buf[i]) || inComment);
+		isEmpty = isEmpty && (_tcschr(T(" \r\n\t;"), buf[i]) || inComment);
 
 		if (buf[i] == ';' || (i == size - 1)) {
 			TCHAR query16[i - start + 2]{0};
@@ -5434,7 +5464,7 @@ int executeEditorQuery(char flags, int vkKey) {
 	int pinCount = getPinnedResultCount(tabNo);
 	int queryCount = ListBox_GetCount(tab->hQueryListWnd);
 	if (!tab->isBatch && (pinCount + queryCount >= MAX_RESULT_COUNT)) {
-		if (IDYES != MessageBox(hMainWnd, TEXT("Max number of results (32) will be exceeded.\nDo you want to execute queries as batch?"), NULL, MB_YESNO | MB_ICONQUESTION)) {
+		if (IDYES != MessageBox(hMainWnd, T("Max number of results (32) will be exceeded.\nDo you want to execute queries as batch?"), NULL, MB_YESNO | MB_ICONQUESTION)) {
 			delete [] buf;
 			return false;
 		}
@@ -5497,7 +5527,7 @@ int executeEditorQuery(char flags, int vkKey) {
 
 	if (tab->isBatch) {
 		int resultNo = pinCount;
-		HWND hMessageWnd = CreateWindow(WC_STATIC, TEXT("Done"), WS_CHILD | SS_LEFT, 20, 20, 100, 100, tab->hTabWnd, (HMENU)IntToPtr(IDC_TAB_MESSAGE + resultNo), GetModuleHandle(0), NULL);
+		HWND hMessageWnd = CreateWindow(WC_STATIC, T("Done"), WS_CHILD | SS_LEFT, 20, 20, 100, 100, tab->hTabWnd, (HMENU)IntToPtr(IDC_TAB_MESSAGE + resultNo), GetModuleHandle(0), NULL);
 		SendMessage(hMessageWnd, WM_SETFONT, (LPARAM)hFont, false);
 		SetWindowLongPtr(hMessageWnd, GWLP_USERDATA, resultNo);
 	} else {
@@ -5535,7 +5565,7 @@ void updateRecentList() {
 	sqlite3_finalize(stmt);
 
 	if (cnt == 0)
-		Menu_InsertItem(hDbMenu, 4 + cnt, IDM_RECENT, MF_GRAYED | MF_DISABLED,  TEXT("No recents"));
+		Menu_InsertItem(hDbMenu, 4 + cnt, IDM_RECENT, MF_GRAYED | MF_DISABLED,  T("No recents"));
 };
 
 void updateTables(const TCHAR* schema16) {
@@ -5565,9 +5595,9 @@ void updateTables(const TCHAR* schema16) {
 }
 
 void updateAttachedRecentList(bool isODBC) {
-	HMENU hMenu = GetSubMenu(hDbMenu, Menu_GetItemPositionByName(hDbMenu, isODBC ? TEXT("Attach database by ODBC") : TEXT("Attach database")));
+	HMENU hMenu = GetSubMenu(hDbMenu, Menu_GetItemPositionByName(hDbMenu, isODBC ? T("Attach database by ODBC") : T("Attach database")));
 	if (!hMenu) {
-		MessageBox(hMainWnd, TEXT("Attach-database menu bug"), 0, MB_OK);
+		MessageBox(hMainWnd, T("Attach-database menu bug"), 0, MB_OK);
 		return;
 	}
 
@@ -5597,7 +5627,7 @@ void updateAttachedRecentList(bool isODBC) {
 	sqlite3_finalize(stmt);
 
 	if (cnt == 0)
-		Menu_InsertItem(hMenu, keepCount + cnt, idc, MF_GRAYED | MF_DISABLED,  TEXT("No recents"));
+		Menu_InsertItem(hMenu, keepCount + cnt, idc, MF_GRAYED | MF_DISABLED,  T("No recents"));
 };
 
 void suggestCLIQuery(int key) {
@@ -5932,7 +5962,7 @@ bool openConnection(sqlite3** _db, const char* path8, bool isReadOnly) {
 		}
 
 		if (!rc) {
-			MessageBox(hMainWnd, TEXT("Unable to open a new connection to the database"), TEXT("Error"), MB_OK | MB_ICONSTOP);
+			MessageBox(hMainWnd, T("Unable to open a new connection to the database"), T("Error"), MB_OK | MB_ICONSTOP);
 			sqlite3_close_v2(*_db);
 			*_db = 0;
 			return false;
@@ -5982,24 +6012,24 @@ bool openDb(const TCHAR* path, bool isReadOnly, bool isReloadExtensions) {
 	ULONG attrs = GetFileAttributes(path);
 	bool isOpenReadOnly = ((attrs != INVALID_FILE_ATTRIBUTES) && (attrs & FILE_ATTRIBUTE_READONLY)) || isReadOnly;
 
-	SetWindowText(hMainWnd, TEXT("Loading database..."));
+	SetWindowText(hMainWnd, T("Loading database..."));
 	char* path8 = utils::utf16to8(path);
 	if (!openConnection(&db, path8, isOpenReadOnly)) {
 		delete [] path8;
-		SetWindowText(hMainWnd, TEXT("No database selected"));
+		SetWindowText(hMainWnd, T("No database selected"));
 		return false;
 	}
 
 	updateReferences();
 
-	updateTables(TEXT("main"));
+	updateTables(T("main"));
 
 	if (!IsWindow(hMainWnd)) {
 		delete [] path8;
 		return true;
 	}
 	SetWindowText(hMainWnd, path);
-	SetWindowText(hSchemaWnd, TEXT("main"));
+	SetWindowText(hSchemaWnd, T("main"));
 
 	TCHAR prev[MAX_PATH];
 	GetMenuString(hDbMenu, 4, prev, MAX_PATH, MF_BYPOSITION); // Open, Save as, Close, Separator
@@ -6019,9 +6049,9 @@ bool openDb(const TCHAR* path, bool isReadOnly, bool isReloadExtensions) {
 
 	int len = _tcslen(path) + 30;
 	TCHAR title[len + 1]{0};
-	_sntprintf(title, len, TEXT("%ls%ls"), path, isOpenReadOnly ? TEXT(" (read only)") : TEXT(""));
+	_sntprintf(title, len, T("%ls%ls"), path, isOpenReadOnly ? T(" (read only)") : T(""));
 	SetWindowText(hMainWnd, title);
-	SetProp(hMainWnd, TEXT("READONLYDB"), IntToPtr(isOpenReadOnly));
+	SetProp(hMainWnd, T("READONLYDB"), IntToPtr(isOpenReadOnly));
 
 	updateTree();
 	EnableWindow(hTreeWnd, true);
@@ -6085,9 +6115,9 @@ bool closeDb(bool isReloadExtensions) {
 
 	if (!isReloadExtensions && nDlgOpen > 0) {
 		MessageBox(hMainWnd, nDlgOpen == 1 ?
-			TEXT("There is an open dialog. You should close it.") :
-			TEXT("There are open dialogs. You should close them."),
-			TEXT("Info"), MB_OK | MB_ICONWARNING);
+			T("There is an open dialog. You should close it.") :
+			T("There are open dialogs. You should close them."),
+			T("Info"), MB_OK | MB_ICONWARNING);
 
 		for (int i = 0; i < MAX_DIALOG_COUNT; i++) {
 			if (hDialogs[i] && IsWindow(hDialogs[i])) {
@@ -6118,8 +6148,8 @@ bool closeDb(bool isReloadExtensions) {
 	updateCustomFunction(true);
 	db = 0;
 
-	SetWindowText(hMainWnd, TEXT("No database selected"));
-	SetWindowText(hSchemaWnd, TEXT(""));
+	SetWindowText(hMainWnd, T("No database selected"));
+	SetWindowText(hSchemaWnd, T(""));
 	EnableWindow(hTreeWnd, false);
 	TreeView_DeleteAllItems(hTreeWnd);
 	SendMessage(hMainWnd, WMU_SET_ECRYPT_FLAG, 0, 0);
@@ -6144,7 +6174,7 @@ bool isDbBusy() {
 	isRunning = cli.thread != 0 || isRunning;
 
 	if (isRunning)
-		MessageBox(hMainWnd, TEXT("There are executing queries. You should stop them."), TEXT("Info"), MB_OK | MB_ICONWARNING);
+		MessageBox(hMainWnd, T("There are executing queries. You should stop them."), T("Info"), MB_OK | MB_ICONWARNING);
 
 	return isRunning;
 }
@@ -6296,8 +6326,8 @@ void disableMainMenu() {
 	hMenu = GetSubMenu(hMainMenu, 0);
 	EnableMenuItem(hMenu, IDM_CLOSE, MF_BYCOMMAND | MF_GRAYED);
 	EnableMenuItem(hMenu, IDM_SAVE_AS, MF_BYCOMMAND | MF_GRAYED);
-	EnableMenuItem(hMenu, Menu_GetItemPositionByName(hMenu, TEXT("Attach database")), MF_BYPOSITION | MF_GRAYED);
-	EnableMenuItem(hMenu, Menu_GetItemPositionByName(hMenu, TEXT("Attach database by ODBC")), MF_BYPOSITION | MF_GRAYED);
+	EnableMenuItem(hMenu, Menu_GetItemPositionByName(hMenu, T("Attach database")), MF_BYPOSITION | MF_GRAYED);
+	EnableMenuItem(hMenu, Menu_GetItemPositionByName(hMenu, T("Attach database by ODBC")), MF_BYPOSITION | MF_GRAYED);
 	EnableMenuItem(hMenu, IDM_ATTACH, MF_BYPOSITION | MF_GRAYED);
 	EnableMenuItem(hMenu, IDM_REFERENCES, MF_BYCOMMAND | MF_GRAYED);
 	EnableMenuItem(hMenu, IDM_ENCRYPTION, MF_BYCOMMAND | MF_GRAYED);
@@ -6323,8 +6353,8 @@ void enableMainMenu() {
 	hMenu = GetSubMenu(hMainMenu, 0);
 	EnableMenuItem(hMenu, IDM_CLOSE, MF_BYCOMMAND | MF_ENABLED);
 	EnableMenuItem(hMenu, IDM_SAVE_AS, MF_BYCOMMAND | MF_ENABLED);
-	EnableMenuItem(hMenu, Menu_GetItemPositionByName(hMenu, TEXT("Attach database")), MF_BYPOSITION | MF_ENABLED);
-	EnableMenuItem(hMenu, Menu_GetItemPositionByName(hMenu, TEXT("Attach database by ODBC")), MF_BYPOSITION | MF_ENABLED);
+	EnableMenuItem(hMenu, Menu_GetItemPositionByName(hMenu, T("Attach database")), MF_BYPOSITION | MF_ENABLED);
+	EnableMenuItem(hMenu, Menu_GetItemPositionByName(hMenu, T("Attach database by ODBC")), MF_BYPOSITION | MF_ENABLED);
 	EnableMenuItem(hMenu, IDM_REFERENCES, MF_BYCOMMAND | MF_ENABLED);
 	EnableMenuItem(hMenu, IDM_ENCRYPTION, MF_BYCOMMAND | MF_ENABLED);
 
@@ -6375,7 +6405,7 @@ void reloadPlugins(int type) {
 		const TCHAR* pluginExt16 = ADDON_EXTS16[pluginType];
 
 		TCHAR searchPath16[MAX_PATH];
-		_sntprintf(searchPath16, MAX_PATH, TEXT("%ls%ls\\*.*"), pluginsDir16, pluginExt16);
+		_sntprintf(searchPath16, MAX_PATH, T("%ls%ls\\*.*"), pluginsDir16, pluginExt16);
 
 		WIN32_FIND_DATA ffd;
 		HANDLE hFind = FindFirstFile(searchPath16, &ffd);
@@ -6390,7 +6420,7 @@ void reloadPlugins(int type) {
 
 		do {
 			TCHAR filepath16[MAX_PATH + 1]{0};
-			_sntprintf(filepath16, MAX_PATH, TEXT("%ls%ls\\%ls"), pluginsDir16, pluginExt16, ffd.cFileName);
+			_sntprintf(filepath16, MAX_PATH, T("%ls%ls\\%ls"), pluginsDir16, pluginExt16, ffd.cFileName);
 
 			TCHAR ext16[32]{0};
 			TCHAR name16[32]{0};
@@ -6455,7 +6485,7 @@ void reloadPlugins(int type) {
 		for (int itemNo = 0; itemNo < cnt; itemNo++)
 			DeleteMenu(hModifierMenu, 0, MF_BYPOSITION);
 
-		Menu_InsertItem(hModifierMenu, 0, IDM_RESULT_MODIFIER + 0, MF_STRING, TEXT("None"));
+		Menu_InsertItem(hModifierMenu, 0, IDM_RESULT_MODIFIER + 0, MF_STRING, T("None"));
 
 		int itemNo = 1;
 		bool isSeparator = false;
@@ -6497,14 +6527,14 @@ void reloadPlugins(int type) {
 		sqlite3_finalize(stmt);
 
 		if (itemNo == 1)
-			Menu_SetItemText(hModifierMenu, IDM_RESULT_MODIFIER + 0, TEXT("No plugin installed"));
+			Menu_SetItemText(hModifierMenu, IDM_RESULT_MODIFIER + 0, T("No plugin installed"));
 	}
 }
 
 void updatePlugins(int type) {
 	TCHAR tmpPath16[MAX_PATH + 1] = {0};
 	GetTempPath(MAX_PATH, tmpPath16);
-	_tcscat(tmpPath16, TEXT("sqlite-gui\\update\\*.*\0"));
+	_tcscat(tmpPath16, T("sqlite-gui\\update\\*.*\0"));
 
 	TCHAR path16[MAX_PATH + 1] = {0};
 	if (type == ADDON_SQLITE_EXTENSION)
@@ -6553,7 +6583,7 @@ bool CALLBACK cbEnumChildren (HWND hWnd, LPARAM action) {
 		TCHAR wndClass[256];
 		GetClassName(hWnd, wndClass, 256);
 
-		if (_tcscmp(TEXT("RICHEDIT50W"), wndClass) == 0)
+		if (_tcscmp(T("RICHEDIT50W"), wndClass) == 0)
 			setEditorFont(hWnd);
 		else
 			SendMessage(hWnd, WM_SETFONT, (LPARAM)hFont, true);
@@ -6699,7 +6729,7 @@ HTREEITEM TreeView_AddItem (const TCHAR* caption, HTREEITEM parent = TVI_ROOT, i
 
 	TVINSERTSTRUCT tvins{0};
 	tvins.item = tvi;
-	tvins.hInsertAfter = pinned ? (HTREEITEM)GetProp(hTreeWnd, TEXT("LASTPINNED")) : parent != TVI_ROOT || type == 0 ? TVI_LAST : abs(type) == 1 ? TVI_FIRST : treeItems[abs(type) - 1];
+	tvins.hInsertAfter = pinned ? (HTREEITEM)GetProp(hTreeWnd, T("LASTPINNED")) : parent != TVI_ROOT || type == 0 ? TVI_LAST : abs(type) == 1 ? TVI_FIRST : treeItems[abs(type) - 1];
 	//pinned && parent != TVI_ROOT ? TVI_FIRST : TVI_LAST;//parent != TVI_ROOT || type == 0 ? TVI_LAST : //abs(type) == 1 ? TVI_FIRST : treeItems[abs(type)];
 	tvins.hParent = parent;
 	return (HTREEITEM)SendMessage(hTreeWnd, TVM_INSERTITEM, 0, (LPARAM)(LPTVINSERTSTRUCT)&tvins);
@@ -6729,7 +6759,7 @@ void updateTree(int type, TCHAR* select) {
 	TCHAR selText[256] = {0};
 	int selType = 0;
 	if (type && select) {
-		_sntprintf(selText, 255, TEXT("%ls"), select);
+		_sntprintf(selText, 255, T("%ls"), select);
 		selType = type;
 	} else {
 		TV_ITEM tv{0};
@@ -6764,7 +6794,7 @@ void updateTree(int type, TCHAR* select) {
 	char sql[2048];
 	TCHAR schema16[256];
 	GetWindowText(hSchemaWnd, schema16, 255);
-	bool isMain = _tcscmp(schema16, TEXT("main")) == 0;
+	bool isMain = _tcscmp(schema16, T("main")) == 0;
 
 	TCHAR* pinned16 = 0;
 	if (isMain && (type == 0 || type == TABLE || type == VIEW)) {
@@ -6785,10 +6815,10 @@ void updateTree(int type, TCHAR* select) {
 
 		int len = _tcslen(name16) + 6 + 1;
 		TCHAR qname16[len];
-		_sntprintf(qname16, len, TEXT("~~~%ls~~~"), name16);
+		_sntprintf(qname16, len, T("~~~%ls~~~"), name16);
 		return _tcsstr(pinned16, qname16) != 0;
 	};
-	SetProp(hTreeWnd, TEXT("LASTPINNED"), TVI_FIRST);
+	SetProp(hTreeWnd, T("LASTPINNED"), TVI_FIRST);
 
 	char* schema8 = utils::utf16to8(schema16);
 	sprintf(sql,
@@ -6800,7 +6830,7 @@ void updateTree(int type, TCHAR* select) {
 		schema8, schema8);
 
 	sqlite3* conn = db;
-	if (_tcscmp(schema16, TEXT("temp")) == 0) {
+	if (_tcscmp(schema16, T("temp")) == 0) {
 		int tabNo = SendMessage(hMainTabWnd, WMU_TAB_GET_CURRENT, 0, 0);
 		conn = tabNo == -1 ? cli.db : tabs[tabNo].db;
 	}
@@ -6829,7 +6859,7 @@ void updateTree(int type, TCHAR* select) {
 				continue;
 
 			if (itemType != prevItemType)
-				SetProp(hTreeWnd, TEXT("LASTPINNED"), TVI_FIRST);
+				SetProp(hTreeWnd, T("LASTPINNED"), TVI_FIRST);
 
 			const char* name8 = (const char*) sqlite3_column_text(stmt, 0);
 			const char* type8 = (const char*) sqlite3_column_text(stmt, 1);
@@ -6842,7 +6872,7 @@ void updateTree(int type, TCHAR* select) {
 
 			if (itemType == TABLE || itemType == VIEW) {
 				if (hasColumns) {
-					TCHAR* column16 = _tcstok (columns16, TEXT(","));
+					TCHAR* column16 = _tcstok (columns16, T(","));
 					while (column16 != NULL) {
 						HTREEITEM hColumnItem = TreeView_AddItem(column16, hItem, COLUMN);
 						TCHAR* colName16 = _tcsdup(column16);
@@ -6855,7 +6885,7 @@ void updateTree(int type, TCHAR* select) {
 							}
 						}
 						free(colName16);
-						column16 = _tcstok (NULL, TEXT(","));
+						column16 = _tcstok (NULL, T(","));
 					}
 				} else {
 					sqlite3_stmt *substmt;
@@ -6883,7 +6913,7 @@ void updateTree(int type, TCHAR* select) {
 					if (SQLITE_DONE != sqlite3_errcode(db)) {
 						TCHAR* err16 = utils::utf8to16(sqlite3_errmsg(db));
 						TCHAR msg16[256];
-						_sntprintf(msg16, 255, TEXT("Error: %ls"), err16);
+						_sntprintf(msg16, 255, T("Error: %ls"), err16);
 						delete [] err16;
 						TreeView_AddItem(msg16, hItem, 0);
 						TreeView_Expand(hTreeWnd, hItem, TVE_EXPAND);
@@ -6900,7 +6930,7 @@ void updateTree(int type, TCHAR* select) {
 					TreeView_Expand(hTreeWnd, hItem, TVE_EXPAND);
 			} else {
 				if (pinned) {
-					SetProp(hTreeWnd, TEXT("LASTPINNED"), hItem);
+					SetProp(hTreeWnd, T("LASTPINNED"), hItem);
 					prevItemType = itemType;
 				}
 			}
@@ -6909,7 +6939,7 @@ void updateTree(int type, TCHAR* select) {
 			delete [] columns16;
 		}
 		sqlite3_finalize(stmt);
-		RemoveProp(hTreeWnd, TEXT("LASTPINNED"));
+		RemoveProp(hTreeWnd, T("LASTPINNED"));
 
 		return SQLITE_OK != sqlite3_errcode(conn);
 	};
@@ -6936,10 +6966,10 @@ void updateTree(int type, TCHAR* select) {
 			TCHAR* type16 = utils::utf8to16((char *) sqlite3_column_text(stmt, 1));
 			BOOL disabled = sqlite3_column_int(stmt, 2);
 
-			if (!_tcscmp(type16, TEXT("trigger")))
+			if (!_tcscmp(type16, T("trigger")))
 				TreeView_AddItem(name16, treeItems[TRIGGER], TRIGGER, disabled);
 
-			if (!_tcscmp(type16, TEXT("index")))
+			if (!_tcscmp(type16, T("index")))
 				TreeView_AddItem(name16, treeItems[INDEX], INDEX, disabled);
 
 			delete [] type16;
@@ -7070,8 +7100,8 @@ bool loadExtensions(sqlite3* db, sqlite3* conn) {
 						sqlite3_step(stmt);
 					} else {
 						TCHAR msg16[MAX_PATH + 512];
-						_sntprintf(msg16, MAX_PATH + 511, TEXT("Can't load %ls\nDo you want to delete this dll?"), path16);
-						if (IDOK == MessageBox(hMainWnd, msg16, TEXT("Confirmation"), MB_OKCANCEL))
+						_sntprintf(msg16, MAX_PATH + 511, T("Can't load %ls\nDo you want to delete this dll?"), path16);
+						if (IDOK == MessageBox(hMainWnd, msg16, T("Confirmation"), MB_OKCANCEL))
 							DeleteFile(path16);
 					}
 				}
@@ -7142,7 +7172,7 @@ TCHAR* getDDL(const TCHAR* schema16, const TCHAR* name16, int type, int mode) {
 	}
 	sqlite3_finalize(stmt);
 
-	if (!res && _tcscmp(schema16, TEXT("main")) == 0) {
+	if (!res && _tcscmp(schema16, T("main")) == 0) {
 		sqlite3_stmt *stmt;
 		sqlite3_prepare_v2(prefs::db, "select sql, rowid from disabled where name = ?1 and type = ?2 and dbpath = ?3", -1, &stmt, 0);
 		char* name8 = utils::utf16to8(name16);
@@ -7177,13 +7207,13 @@ int ListView_SetData(HWND hListWnd, sqlite3_stmt *stmt, bool isRef) {
 	// I don't want to tangle with memory managment. This listbox will be automatically destroyed when its parent is gone.
 	if (isRef) {
 		HWND hColumnsWnd = GetDlgItem(hListWnd, IDC_REFLIST);
-		ListBox_AddString(hColumnsWnd, TEXT(""));
+		ListBox_AddString(hColumnsWnd, T(""));
 		char* dbname8 = utils::getFileName(sqlite3_db_filename(db, 0));
 		sqlite3_stmt *stmt2;
 		if (SQLITE_OK == sqlite3_prepare_v2(prefs::db, "select refname || ':' || query from refs where dbname = ?1 and \"schema\" = ?2 and tblname = ?3 and colname = ?4", -1, &stmt2, 0)) {
 			for (int i = 0; i < colCount; i++) {
 				if (!sqlite3_column_origin_name(stmt, i)) {
-					ListBox_AddString(hColumnsWnd, TEXT(""));
+					ListBox_AddString(hColumnsWnd, T(""));
 					continue;
 				}
 
@@ -7196,7 +7226,7 @@ int ListView_SetData(HWND hListWnd, sqlite3_stmt *stmt, bool isRef) {
 					ListBox_AddString(hColumnsWnd, line16);
 					delete [] line16;
 				} else {
-					ListBox_AddString(hColumnsWnd, TEXT(""));
+					ListBox_AddString(hColumnsWnd, T(""));
 				}
 				sqlite3_reset(stmt2);
 			}
@@ -7277,7 +7307,7 @@ int ListView_SetData(HWND hListWnd, sqlite3_stmt *stmt, bool isRef) {
 		}
 
 		TCHAR rowLength16[64];
-		_sntprintf(rowLength16, 63, TEXT("%i"), rowLength);
+		_sntprintf(rowLength16, 63, T("%i"), rowLength);
 		if (!isVirtual) {
 			LVITEM lvi = {0};
 			lvi.mask = LVIF_TEXT | LVIF_PARAM;
@@ -7323,8 +7353,8 @@ int ListView_SetData(HWND hListWnd, sqlite3_stmt *stmt, bool isRef) {
 
 	ListView_SetExtendedListViewStyle(hListWnd, LVS_EX_DOUBLEBUFFER | LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES | LVS_EX_LABELTIP);
 	if ((WNDPROC)GetWindowLongPtr(hListWnd, GWLP_WNDPROC) != cbNewListView)
-		SetProp(hListWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hListWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewListView));
-	SetWindowTheme(hHeader, TEXT(" "), TEXT(" "));
+		SetProp(hListWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hListWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewListView));
+	SetWindowTheme(hHeader, T(" "), T(" "));
 
 	if (SQLITE_DONE != sqlite3_errcode(stmtDb) && !isStopByLimit) {
 		char *err8 = (char*)sqlite3_errmsg(stmtDb);
@@ -7332,12 +7362,12 @@ int ListView_SetData(HWND hListWnd, sqlite3_stmt *stmt, bool isRef) {
 		int len = _tcslen(err16) + 256;
 		TCHAR* msg16 = new TCHAR[len + 1]{0};
 
-		_sntprintf(msg16, len, TEXT("*** Terminate with error: %ls"), err16);
+		_sntprintf(msg16, len, T("*** Terminate with error: %ls"), err16);
 		delete [] err16;
 
 		if (!isVirtual) {
 			TCHAR rowLength16[64];
-			_sntprintf(rowLength16, 63, TEXT("%i"), _tcslen(msg16));
+			_sntprintf(rowLength16, 63, T("%i"), _tcslen(msg16));
 			LVITEM lvi = {0};
 			lvi.mask = LVIF_TEXT;
 			lvi.iItem = rowNo;
@@ -7362,23 +7392,23 @@ int ListView_SetData(HWND hListWnd, sqlite3_stmt *stmt, bool isRef) {
 	}
 
 	int vCount = (colCount + 1) * rowCount;
-	SetProp(hListWnd, TEXT("VALUECOUNT"), IntToPtr(vCount));
+	SetProp(hListWnd, T("VALUECOUNT"), IntToPtr(vCount));
 	datatypes = (byte*)realloc(datatypes, vCount * sizeof(byte));
-	SetProp(hListWnd, TEXT("DATATYPES"), (HANDLE)datatypes);
+	SetProp(hListWnd, T("DATATYPES"), (HANDLE)datatypes);
 
-	SetProp(hListWnd, TEXT("ORDERBY"), new int(0));
+	SetProp(hListWnd, T("ORDERBY"), new int(0));
 
 	if (isVirtual) {
 		cache = (TCHAR***)realloc(cache, vCount * sizeof(TCHAR**));
 		blobs = (unsigned char**)realloc(blobs, vCount * sizeof(unsigned char*));
-		SetProp(hListWnd, TEXT("CACHE"), cache);
-		SetProp(hListWnd, TEXT("BLOBS"), (HANDLE)blobs);
-		SetProp(hListWnd, TEXT("ROWCOUNT"), new int(rowCount));
-		SetProp(hListWnd, TEXT("TOTALROWCOUNT"), new int(rowCount));
+		SetProp(hListWnd, T("CACHE"), cache);
+		SetProp(hListWnd, T("BLOBS"), (HANDLE)blobs);
+		SetProp(hListWnd, T("ROWCOUNT"), new int(rowCount));
+		SetProp(hListWnd, T("TOTALROWCOUNT"), new int(rowCount));
 
-		SetProp(hListWnd, TEXT("MODIFIERS"), (int*)calloc(colCount + 1, sizeof(int)));
-		SetProp(hListWnd, TEXT("MODIFIER_ROWS"), (int*)calloc(colCount + 1, sizeof(int)));
-		SetProp(hListWnd, TEXT("MODIFIERBUFFER"), new TCHAR[MAX_MODIFIER_OUTPUT_LEN + 1]);
+		SetProp(hListWnd, T("MODIFIERS"), (int*)calloc(colCount + 1, sizeof(int)));
+		SetProp(hListWnd, T("MODIFIER_ROWS"), (int*)calloc(colCount + 1, sizeof(int)));
+		SetProp(hListWnd, T("MODIFIERBUFFER"), new TCHAR[MAX_MODIFIER_OUTPUT_LEN + 1]);
 
 		ListView_SetItemCount(hListWnd, 0);
 		SendMessage(hListWnd, WMU_UPDATE_RESULTSET, 0, 0);
@@ -7404,8 +7434,8 @@ int ListView_ShowRef(HWND hListWnd, int rowNo, int colNo) {
 	if (!_tcslen(line16))
 		return 0;
 
-	TCHAR* refname16 = _tcstok(line16, TEXT(":"));
-	TCHAR* query16 = _tcstok(0, TEXT(":"));
+	TCHAR* refname16 = _tcstok(line16, T(":"));
+	TCHAR* query16 = _tcstok(0, T(":"));
 
 	TCHAR value16[256];
 	ListView_GetItemText(hListWnd, rowNo, colNo, value16, 255);
@@ -7465,8 +7495,8 @@ bool ListView_DrillDown(HWND hListWnd, int rowNo, int colNo) {
 	if (!_tcslen(line16))
 		return 0;
 
-	_tcstok(line16, TEXT(":"));
-	TCHAR* query16 = _tcstok(0, TEXT(":"));
+	_tcstok(line16, T(":"));
+	TCHAR* query16 = _tcstok(0, T(":"));
 
 	HWND hParentWnd = GetParent(hListWnd);
 	int resultNo = GetWindowLongPtr(hListWnd, GWLP_USERDATA);
@@ -7509,10 +7539,10 @@ bool ListView_DrillUp(HWND hListWnd) {
 }
 
 BOOL ListView_GetItemValue(HWND hListWnd, int rowNo, int colNo, TValue* cell, bool ignoreResultset) {
-	TCHAR*** cache = (TCHAR***)GetProp(hListWnd, TEXT("CACHE"));
-	int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
-	byte* datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
-	unsigned char** blobs = (unsigned char**)GetProp(hListWnd, TEXT("BLOBS"));
+	TCHAR*** cache = (TCHAR***)GetProp(hListWnd, T("CACHE"));
+	int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
+	byte* datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
+	unsigned char** blobs = (unsigned char**)GetProp(hListWnd, T("BLOBS"));
 	int colCount = ListView_GetColumnCount(hListWnd);
 
 	if (!hListWnd || !cache || !datatypes || !blobs || colNo > colCount)
@@ -7534,11 +7564,11 @@ BOOL ListView_GetItemValue(HWND hListWnd, int rowNo, int colNo, TValue* cell, bo
 
 TCHAR* ListView_GetItemValueText(HWND hListWnd, int rowNo, int colNo, bool ignoreResultset) {
 	TCHAR* res16 = 0;
-	TCHAR*** cache = (TCHAR***)GetProp(hListWnd, TEXT("CACHE"));
-	int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
+	TCHAR*** cache = (TCHAR***)GetProp(hListWnd, T("CACHE"));
+	int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
 
 	if (!cache) {
-		MessageBox(hMainWnd, TEXT("ListView_GetValueText allowed only for a virtual listview"), NULL, MB_OK);
+		MessageBox(hMainWnd, T("ListView_GetValueText allowed only for a virtual listview"), NULL, MB_OK);
 		return res16;
 	}
 
@@ -7547,11 +7577,11 @@ TCHAR* ListView_GetItemValueText(HWND hListWnd, int rowNo, int colNo, bool ignor
 
 	res16 = cache[rowNo][colNo]; // default behaviour
 
-	int* modifiers = (int*)GetProp(hListWnd, TEXT("MODIFIERS"));
+	int* modifiers = (int*)GetProp(hListWnd, T("MODIFIERS"));
 	int modifierNo = modifiers ? modifiers[colNo] : 0;
 	TValue value = {0};
 	if (modifierNo && ListView_GetItemValue(hListWnd, rowNo, colNo, &value, ignoreResultset)) {
-		TCHAR* buf16 = (TCHAR*)GetProp(hListWnd, TEXT("MODIFIERBUFFER"));
+		TCHAR* buf16 = (TCHAR*)GetProp(hListWnd, T("MODIFIERBUFFER"));
 		ZeroMemory(buf16, (MAX_MODIFIER_OUTPUT_LEN + 1) * sizeof(TCHAR));
 
 		if (modifierNo > 0 && plugins[modifierNo].hModule && plugins[modifierNo].type == ADDON_COLUMN_MODIFIER && plugins[modifierNo].setText) {
@@ -7622,7 +7652,7 @@ LRESULT onListViewMenu(HWND hListWnd, int rowNo, int colNo, int cmd, bool ignore
 		TCHAR* value16 = ListView_GetItemValueText(hListWnd, rowNo, colNo);
 		int len = _tcslen(value16) + 2;
 		TCHAR buf16[len];
-		_sntprintf(buf16, len, TEXT("=%ls"), value16);
+		_sntprintf(buf16, len, T("=%ls"), value16);
 		SetDlgItemText(hHeader, IDC_HEADER_EDIT + colNo, buf16);
 		SendMessage(hListWnd, WMU_UPDATE_RESULTSET, 0, 0); // Resultset
 		SendMessage(GetAncestor(hListWnd, GA_ROOT), WMU_UPDATE_DATA, 0, 0); // Edit data dialog
@@ -7642,8 +7672,8 @@ LRESULT onListViewMenu(HWND hListWnd, int rowNo, int colNo, int cmd, bool ignore
 
 	TCHAR path16[MAX_PATH + 1] {0};
 	if (cmd == IDM_RESULT_EXPORT) {
-		_sntprintf(path16, MAX_PATH, TEXT("result.csv"));
-		if (!utils::saveFile(path16, TEXT("CSV files\0*.csv\0All\0*.*\0"), TEXT("csv"), GetParent(hListWnd)))
+		_sntprintf(path16, MAX_PATH, T("result.csv"));
+		if (!utils::saveFile(path16, T("CSV files\0*.csv\0All\0*.*\0"), T("csv"), GetParent(hListWnd)))
 			return false;
 
 		if (rowCount == prefs::get("row-limit")) {
@@ -7652,19 +7682,19 @@ LRESULT onListViewMenu(HWND hListWnd, int rowNo, int colNo, int cmd, bool ignore
 			if (tools::exportCSV(path16, *tabs[tabNo].tabTooltips, err16) == -1)
 				MessageBox(hMainWnd, err16, NULL, MB_OK);
 			else
-				MessageBox(hMainWnd, TEXT("Done"), TEXT("Info"), MB_OK);
+				MessageBox(hMainWnd, T("Done"), T("Info"), MB_OK);
 			return true;
 		}
 	}
 
 	bool withHeader = cmd == IDM_RESULT_EXPORT || HIWORD(GetKeyState(VK_SHIFT));
 	const TCHAR* delimiter16 = tools::DELIMITERS[prefs::get(cmd == IDM_RESULT_COPY_ROW ? "copy-to-clipboard-delimiter" : "csv-export-delimiter")];
-	const TCHAR* newLine16 = cmd == IDM_RESULT_COPY_ROW || !prefs::get("csv-export-is-unix-line") ? TEXT("\r\n") : TEXT("\n");
+	const TCHAR* newLine16 = cmd == IDM_RESULT_COPY_ROW || !prefs::get("csv-export-is-unix-line") ? T("\r\n") : T("\n");
 
 	if (!colCount || !rowCount)
 		return false;
 
-	int* modifiers = (int*)GetProp(hListWnd, TEXT("MODIFIERS"));
+	int* modifiers = (int*)GetProp(hListWnd, T("MODIFIERS"));
 	int bufSize = withHeader ? 255 * colCount : 0;
 	int currRowNo = -1;
 	while((currRowNo = ListView_GetNextItem(hListWnd, currRowNo, searchNext)) != -1) {
@@ -7678,11 +7708,11 @@ LRESULT onListViewMenu(HWND hListWnd, int rowNo, int colNo, int cmd, bool ignore
 	TCHAR* res16 = new TCHAR[bufSize] {0};
 
 	auto addValue = [](TCHAR* res16, TCHAR* buf16) {
-		TCHAR* qvalue16 = utils::replaceAll(buf16, TEXT("\""), TEXT("\"\""));
+		TCHAR* qvalue16 = utils::replaceAll(buf16, T("\""), T("\"\""));
 		if (_tcschr(qvalue16, TEXT(',')) || _tcschr(qvalue16, TEXT('"')) || _tcschr(qvalue16, TEXT('\n'))) {
 			int len = _tcslen(qvalue16) + 3;
 			TCHAR val16[len + 1]{0};
-			_sntprintf(val16, len, TEXT("\"%ls\""), qvalue16);
+			_sntprintf(val16, len, T("\"%ls\""), qvalue16);
 			_tcscat(res16, val16);
 		} else {
 			_tcscat(res16, buf16);
@@ -7712,13 +7742,13 @@ LRESULT onListViewMenu(HWND hListWnd, int rowNo, int colNo, int cmd, bool ignore
 		utils::setClipboardText(res16);
 
 	if (cmd == IDM_RESULT_EXPORT) {
-		FILE* f = _tfopen(path16, TEXT("wb"));
+		FILE* f = _tfopen(path16, T("wb"));
 		if (f != NULL) {
 			char* res8 = utils::utf16to8(res16);
 			fprintf(f, res8);
 			delete [] res8;
 		} else {
-			MessageBox(0, TEXT("Error to open file"), NULL, MB_OK);
+			MessageBox(0, T("Error to open file"), NULL, MB_OK);
 		}
 
 		fclose(f);
@@ -7805,7 +7835,7 @@ bool updateHighlighting(HWND hWnd) {
 						mode = !_tcscmp(FUNCTIONS[i], tbuf) ? 2 : 0;
 
 					for (int i = 0; !mode && PRAGMAS[i]; i++)
-						mode = !_tcscmp(PRAGMAS[i], tbuf) || (_tcsncmp(tbuf, TEXT("pragma_"), 7) == 0 && _tcscmp(tbuf + 7, PRAGMAS[i]) == 0) ? 3 : 0;
+						mode = !_tcscmp(PRAGMAS[i], tbuf) || (_tcsncmp(tbuf, T("pragma_"), 7) == 0 && _tcscmp(tbuf + 7, PRAGMAS[i]) == 0) ? 3 : 0;
 
 					for (int i = 0; !mode && MODULES[i]; i++)
 						mode = !_tcscmp(MODULES[i], tbuf) ? 3 : 0;
@@ -8009,14 +8039,14 @@ void processHighlight(HWND hWnd, bool isRequireHighlight, bool isRequireParenthe
 	if (!isRequireHighlight && !isRequireParenthesisHighlight && !isRequireOccurrenceHighlight)
 		return;
 
-	SetProp(hWnd, TEXT("NOREDRAW"), IntToPtr(1)); // Use instead WM_SETREDRAW to prevent flickering
+	SetProp(hWnd, T("NOREDRAW"), IntToPtr(1)); // Use instead WM_SETREDRAW to prevent flickering
 
 	IUnknown *tr_code = NULL;
 	ITextDocument *td_code;
 
 	SendMessage(hWnd, EM_GETOLEINTERFACE, 0, (LPARAM)&tr_code);
 	if(tr_code == (IRichEditOle*)NULL) {
-		MessageBox(0, TEXT("Error when trying to get RichEdit OLE Object"), NULL, 0);
+		MessageBox(0, T("Error when trying to get RichEdit OLE Object"), NULL, 0);
 		return;
 	}
 	tr_code->QueryInterface(IID_ITextDocument,(void**)&td_code);
@@ -8062,7 +8092,7 @@ void processHighlight(HWND hWnd, bool isRequireHighlight, bool isRequireParenthe
 		SendMessage(hWnd, EM_SETSEL, max, min);
 	}
 
-	RemoveProp(hWnd, TEXT("NOREDRAW"));
+	RemoveProp(hWnd, T("NOREDRAW"));
 
 	if (rc)
 		InvalidateRect(hWnd, 0, TRUE);
@@ -8072,7 +8102,7 @@ void processHighlight(HWND hWnd, bool isRequireHighlight, bool isRequireParenthe
 
 int ListView_Sort(HWND hListWnd, int colNo) {
 	hSortingResultWnd = hListWnd;
-	int* pOrderBy = (int*)GetProp(hListWnd, TEXT("ORDERBY"));
+	int* pOrderBy = (int*)GetProp(hListWnd, T("ORDERBY"));
 	*pOrderBy = colNo == *pOrderBy || colNo == -*pOrderBy ? -*pOrderBy : colNo;
 
 	bool isVirtual = GetWindowLong(hListWnd, GWL_STYLE) & LVS_OWNERDATA;
@@ -8084,8 +8114,8 @@ int ListView_Sort(HWND hListWnd, int colNo) {
 	ListView_SortItems (hListWnd, cbListComparator, pOrderBy);
 	int rowCount = ListView_GetItemCount(hListWnd);
 
-	int vCount = (int)(LONG_PTR)GetProp(hListWnd, TEXT("VALUECOUNT"));
-	byte* datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
+	int vCount = (int)(LONG_PTR)GetProp(hListWnd, T("VALUECOUNT"));
+	byte* datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
 	if (datatypes != NULL){
 		int colCount = Header_GetItemCount(ListView_GetHeader(hListWnd)) - 1;
 
@@ -8102,7 +8132,7 @@ int ListView_Sort(HWND hListWnd, int colNo) {
 		}
 
 		free(datatypes);
-		SetProp(hListWnd, TEXT("DATATYPES"), (HANDLE)datatypes2);
+		SetProp(hListWnd, T("DATATYPES"), (HANDLE)datatypes2);
 	}
 
 	for (int i = 0; i < rowCount; i++) {
@@ -8163,9 +8193,14 @@ int Header_SetItemText(HWND hWnd, int i, TCHAR* pszText) {
 
 int Menu_GetItemPositionByName(HMENU hMenu, const TCHAR* itemName) {
 	TCHAR buf16[MAX_PATH + 1];
+	const TCHAR* translated = i18n::tr(itemName);
 	for (int itemNo = 0; itemNo < GetMenuItemCount(hMenu); itemNo++) {
 		GetMenuString(hMenu, itemNo, buf16, MAX_PATH + 1, MF_BYPOSITION);
-		if (_tcscmp(buf16, itemName) == 0)
+		if (_tcscmp(buf16, itemName) == 0 || (translated != itemName && _tcscmp(buf16, translated) == 0))
+			return itemNo;
+		const TCHAR* zhItem = i18n::toChinese(itemName);
+		const TCHAR* zhMenu = i18n::toChinese(buf16);
+		if (zhItem != itemName && zhMenu != buf16 && _tcscmp(zhMenu, zhItem) == 0)
 			return itemNo;
 	}
 
@@ -8383,7 +8418,7 @@ bool processEditorEvents(MSGFILTER* pF) {
 			return true;
 		}
 
-		if (pF->msg == WM_CHAR && _tcschr(TEXT("(){}\"'"), key)) {
+		if (pF->msg == WM_CHAR && _tcschr(T("(){}\"'"), key)) {
 			if (wrapSelectedText(hWnd, key)) {
 				pF->wParam = 0;
 				return true;
@@ -8439,7 +8474,7 @@ bool processEditorEvents(MSGFILTER* pF) {
 	}
 
 	if (pF->msg == WM_LBUTTONDOWN && !isControl) {
-		if (GetMessageTime() - PtrToLong(GetProp(hWnd, TEXT("LASTCLICKTIME"))) < (LONG)GetDoubleClickTime()) {
+		if (GetMessageTime() - PtrToLong(GetProp(hWnd, T("LASTCLICKTIME"))) < (LONG)GetDoubleClickTime()) {
 			int crPos;
 			SendMessage(hWnd, EM_GETSEL, (WPARAM)&crPos, 0);
 			int lineNo = SendMessage(hWnd, EM_LINEFROMCHAR, crPos, 0);
@@ -8453,7 +8488,7 @@ bool processEditorEvents(MSGFILTER* pF) {
 	}
 
 	if (pF->msg == WM_LBUTTONDBLCLK) {
-		SetProp(hWnd, TEXT("LASTCLICKTIME"), LongToPtr(GetMessageTime()));	// triple click support
+		SetProp(hWnd, T("LASTCLICKTIME"), LongToPtr(GetMessageTime()));	// triple click support
 
 		POINT p{GET_X_LPARAM(pF->lParam), GET_Y_LPARAM(pF->lParam)};
 		int crPos = SendMessage(hWnd, EM_CHARFROMPOS, 0, (WPARAM)&p);
@@ -8469,7 +8504,7 @@ bool processEditorEvents(MSGFILTER* pF) {
 
 		int start, end;
 		if (isQuoteString) {
-			for (start = crPos - lineIdx; start > 0 && _tcschr(TEXT("'\"`["), line[start - 1]) == 0; start--);
+			for (start = crPos - lineIdx; start > 0 && _tcschr(T("'\"`["), line[start - 1]) == 0; start--);
 			TCHAR q = start > 0 ? line[start - 1] : 0;
 			if (q == TEXT('['))
 				q = TEXT(']');
@@ -8579,18 +8614,18 @@ bool processAutoComplete(HWND hEditorWnd, int key, bool isKeyDown) {
 					TCHAR* tablename16 = utils::getTableName(buf, false);
 					TCHAR* schema16 = utils::getTableName(buf, true);
 					TCHAR* table16 = utils::getFullTableName(schema16, tablename16);
-					_sntprintf(ins, 1030, TEXT("%ls"), table16);
+					_sntprintf(ins, 1030, T("%ls"), table16);
 					delete [] table16;
 					delete [] schema16;
 					delete [] tablename16;
 				} else if (isNeedQuotes)
-					_sntprintf(ins, 1030, TEXT("\"%ls\""), buf);
+					_sntprintf(ins, 1030, T("\"%ls\""), buf);
 				else if (isFunc)
-					_sntprintf(ins, 1030, TEXT("%ls()"), buf);
+					_sntprintf(ins, 1030, T("%ls()"), buf);
 				else if (isKeyword)
-					_sntprintf(ins, 1030, TEXT("%ls "), buf);
+					_sntprintf(ins, 1030, T("%ls "), buf);
 				else
-					_sntprintf(ins, 1030, TEXT("%ls"), buf);
+					_sntprintf(ins, 1030, T("%ls"), buf);
 
 				SendMessage(hEditorWnd, EM_REPLACESEL, TRUE, (LPARAM)ins);
 				int crPos = currLineIdx + start + _tcslen(ins);
@@ -8749,8 +8784,8 @@ bool processAutoComplete(HWND hEditorWnd, int key, bool isKeyDown) {
 				size_t tbl_aLen = _tcslen(TABLES[i]) + prefixLen;
 				TCHAR tbl_a[tbl_aLen + 1 + 1 + 2 + 4  /* as */] {0}; // +1 - space, +1 - \0, +2 for quotes
 				TCHAR tbl_t[][20] = {
-					TEXT("%ls %ls"), TEXT("\"%ls\" %ls"), TEXT("'%ls' %ls"), TEXT("[%ls] %ls"), TEXT("`%ls` %ls"),
-					TEXT("%ls as %ls"), TEXT("\"%ls\" as %ls"), TEXT("'%ls' as %ls"), TEXT("[%ls] as %ls"), TEXT("`%ls` as %ls")
+					T("%ls %ls"), T("\"%ls\" %ls"), T("'%ls' %ls"), T("[%ls] %ls"), T("`%ls` %ls"),
+					T("%ls as %ls"), T("\"%ls\" as %ls"), T("'%ls' as %ls"), T("[%ls] as %ls"), T("`%ls` as %ls")
 				};
 				for (int j = 0; j < 10 && !isSuitable; j++) {
 					_sntprintf(tbl_a, tbl_aLen + 4 + 4 /* as */, tbl_t[j], TABLES[i], prefix); // tablename alias
@@ -8764,7 +8799,7 @@ bool processAutoComplete(HWND hEditorWnd, int key, bool isKeyDown) {
 
 				if (isSuitable) {
 					TCHAR query16[512] = {0};
-					_sntprintf(query16, 511, TEXT("select name from pragma_table_info('%ls') where name like '%ls%%' and name <> '%ls' order by cid"), TABLES[i], dotPos + 1, dotPos + 1);
+					_sntprintf(query16, 511, T("select name from pragma_table_info('%ls') where name like '%ls%%' and name <> '%ls' order by cid"), TABLES[i], dotPos + 1, dotPos + 1);
 					char* query8 = utils::utf16to8(query16);
 
 					sqlite3_stmt *stmt;
@@ -8785,7 +8820,7 @@ bool processAutoComplete(HWND hEditorWnd, int key, bool isKeyDown) {
 
 		sqlite3_stmt *stmt;
 		TCHAR query16[512] = {0};
-		_sntprintf(query16, 511, TEXT("select name from (select name from \"%ls\".sqlite_master where type in ('table', 'view') union select 'sqlite_master') where name like '%ls%%'"), prefix, dotPos + 1);
+		_sntprintf(query16, 511, T("select name from (select name from \"%ls\".sqlite_master where type in ('table', 'view') union select 'sqlite_master') where name like '%ls%%'"), prefix, dotPos + 1);
 		char* query8 = utils::utf16to8(query16);
 		int rc = sqlite3_prepare_v2(db, query8, -1, &stmt, 0);
 		while ((rc == SQLITE_OK) && (SQLITE_ROW == sqlite3_step(stmt))) {
@@ -8818,29 +8853,29 @@ bool processAutoComplete(HWND hEditorWnd, int key, bool isKeyDown) {
 		//                              tPos     cPos
 
 		int tPos = cPos;
-		while (tPos > 0 && _tcschr(TEXT("\"'`,\r\n\t()[]; "), text[tPos - 1]) == 0)
+		while (tPos > 0 && _tcschr(T("\"'`,\r\n\t()[]; "), text[tPos - 1]) == 0)
 			tPos--;
 
 		while (tPos > 0 && _istgraph(text[tPos - 1]) == 0)
 			tPos--;
 
 		TCHAR breakers[] = TEXT("\"'`,\r\n\t)] ");
-		if (wLen || (cPos > 6 && _tcschr(TEXT(" \r\n;"), text[cPos]) != NULL && ((_tcschr(breakers, text[tPos]) != 0 && tPos != cPos) || text[tPos - 1] == TEXT('(')) && (
-			utils::isStartBy(text, tPos - 1, TEXT(",")) ||
-			utils::isStartBy(text, tPos - 1, TEXT("(")) ||
-			utils::isStartBy(text, tPos - 1, TEXT(">")) ||
-			utils::isStartBy(text, tPos - 1, TEXT("<")) ||
-			utils::isStartBy(text, tPos - 1, TEXT("=")) ||
-			(utils::isStartBy(text, tPos - 4, TEXT("when")) && _tcschr(breakers, text[tPos - 5]) != 0) ||
-			(utils::isStartBy(text, tPos - 4, TEXT("else")) && _tcschr(breakers, text[tPos - 5]) != 0) ||
-			(utils::isStartBy(text, tPos - 3, TEXT("and")) && _tcschr(breakers, text[tPos - 4]) != 0) ||
-			(utils::isStartBy(text, tPos - 2, TEXT("or")) && _tcschr(breakers, text[tPos - 3]) != 0) ||
-			(utils::isStartBy(text, tPos - 2, TEXT("on")) && _tcschr(breakers, text[tPos - 3]) != 0) ||
-			(utils::isStartBy(text, tPos - 6, TEXT("select")) && (tPos < 7 || _tcschr(breakers, text[tPos - 7]) != 0)) ||
-			(utils::isStartBy(text, tPos - 5, TEXT("where")) && _tcschr(breakers, text[tPos - 6]) != 0) ||
-			(utils::isStartBy(text, tPos - 8, TEXT("order by"))&& _tcschr(breakers, text[tPos - 9]) != 0) ||
-			(utils::isStartBy(text, tPos - 8, TEXT("group by"))&& _tcschr(breakers, text[tPos - 9]) != 0) ||
-			(utils::isStartBy(text, tPos - 6, TEXT("having"))&& _tcschr(breakers, text[tPos - 7]) != 0)
+		if (wLen || (cPos > 6 && _tcschr(T(" \r\n;"), text[cPos]) != NULL && ((_tcschr(breakers, text[tPos]) != 0 && tPos != cPos) || text[tPos - 1] == TEXT('(')) && (
+			utils::isStartBy(text, tPos - 1, T(",")) ||
+			utils::isStartBy(text, tPos - 1, T("(")) ||
+			utils::isStartBy(text, tPos - 1, T(">")) ||
+			utils::isStartBy(text, tPos - 1, T("<")) ||
+			utils::isStartBy(text, tPos - 1, T("=")) ||
+			(utils::isStartBy(text, tPos - 4, T("when")) && _tcschr(breakers, text[tPos - 5]) != 0) ||
+			(utils::isStartBy(text, tPos - 4, T("else")) && _tcschr(breakers, text[tPos - 5]) != 0) ||
+			(utils::isStartBy(text, tPos - 3, T("and")) && _tcschr(breakers, text[tPos - 4]) != 0) ||
+			(utils::isStartBy(text, tPos - 2, T("or")) && _tcschr(breakers, text[tPos - 3]) != 0) ||
+			(utils::isStartBy(text, tPos - 2, T("on")) && _tcschr(breakers, text[tPos - 3]) != 0) ||
+			(utils::isStartBy(text, tPos - 6, T("select")) && (tPos < 7 || _tcschr(breakers, text[tPos - 7]) != 0)) ||
+			(utils::isStartBy(text, tPos - 5, T("where")) && _tcschr(breakers, text[tPos - 6]) != 0) ||
+			(utils::isStartBy(text, tPos - 8, T("order by"))&& _tcschr(breakers, text[tPos - 9]) != 0) ||
+			(utils::isStartBy(text, tPos - 8, T("group by"))&& _tcschr(breakers, text[tPos - 9]) != 0) ||
+			(utils::isStartBy(text, tPos - 6, T("having"))&& _tcschr(breakers, text[tPos - 7]) != 0)
 		))) {
 			int nParentheses = 0;
 			int qStart = cPos;
@@ -8850,7 +8885,7 @@ bool processAutoComplete(HWND hEditorWnd, int key, bool isKeyDown) {
 				if (text[qStart] == TEXT('(') && nParentheses > 0)
 					nParentheses--;
 
-				if (nParentheses >= 0 && (utils::isStartBy(text, qStart, TEXT("select")) || text[qStart - 1] == TEXT(';')))
+				if (nParentheses >= 0 && (utils::isStartBy(text, qStart, T("select")) || text[qStart - 1] == TEXT(';')))
 					break;
 
 				qStart--;
@@ -8864,7 +8899,7 @@ bool processAutoComplete(HWND hEditorWnd, int key, bool isKeyDown) {
 				if (text[qEnd] == TEXT(')') && nParentheses > 0)
 					nParentheses--;
 
-				if (nParentheses >= 0 && (utils::isStartBy(text, qEnd, TEXT("select")) || text[qEnd] == TEXT(';')))
+				if (nParentheses >= 0 && (utils::isStartBy(text, qEnd, T("select")) || text[qEnd] == TEXT(';')))
 					break;
 
 				qEnd++;
@@ -8924,18 +8959,18 @@ bool processAutoComplete(HWND hEditorWnd, int key, bool isKeyDown) {
 		}
 	}
 
-	if (start > 6 && utils::isStartBy(currLine, start - 7, TEXT("pragma"))) {
+	if (start > 6 && utils::isStartBy(currLine, start - 7, T("pragma"))) {
 		for (int i = 0; PRAGMAS[i]; i++)
 			isExact += addString(PRAGMAS[i]);
 	} else if (
-		((wLen == 0 && _tcschr(TEXT("\r\n\t ("), currLine[start]) != 0) || wLen > 0) &&
-		((start > 2 && utils::isStartBy(currLine, start - 3, TEXT("on"))) ||
+		((wLen == 0 && _tcschr(T("\r\n\t ("), currLine[start]) != 0) || wLen > 0) &&
+		((start > 2 && utils::isStartBy(currLine, start - 3, T("on"))) ||
 		(start > 4 && currLine[start] != TEXT('(') && (
-			utils::isStartBy(currLine, start - 5, TEXT("from")) ||
-			utils::isStartBy(currLine, start - 5, TEXT("join")) ||
-			utils::isStartBy(currLine, start - 5, TEXT("into"))
+			utils::isStartBy(currLine, start - 5, T("from")) ||
+			utils::isStartBy(currLine, start - 5, T("join")) ||
+			utils::isStartBy(currLine, start - 5, T("into"))
 		)) ||
-		(start > 6 && utils::isStartBy(currLine, start - 7, TEXT("update"))))) {
+		(start > 6 && utils::isStartBy(currLine, start - 7, T("update"))))) {
 		bool isNoCheck = wLen == 1 && word[0] == TEXT(' ');
 		for (int i = 0; TABLES[i]; i++)
 			isExact += addString(TABLES[i], isNoCheck);
@@ -8951,7 +8986,7 @@ bool processAutoComplete(HWND hEditorWnd, int key, bool isKeyDown) {
 
 		TCHAR buf[256];
 		for (int i = 0; PRAGMAS[i]; i++) {
-			_sntprintf(buf, 255, TEXT("pragma_%ls"), PRAGMAS[i]);
+			_sntprintf(buf, 255, T("pragma_%ls"), PRAGMAS[i]);
 			isExact += addString(buf, isNoCheck);
 		}
 	} else if (wLen > 1) {
@@ -8981,7 +9016,7 @@ bool processAutoComplete(HWND hEditorWnd, int key, bool isKeyDown) {
 
 		RECT rc = {0};
 		GetWindowRect(hAutoComplete, &rc);
-		SetWindowPos(hAutoComplete, 0, p.x, p.y + utils::getTextSize(hFont, TEXT("Wg")).cy, rc.right - rc.left, MIN(h * iCount + 5, 150), SWP_NOZORDER | SWP_NOACTIVATE);
+		SetWindowPos(hAutoComplete, 0, p.x, p.y + utils::getTextSize(hFont, T("Wg")).cy, rc.right - rc.left, MIN(h * iCount + 5, 150), SWP_NOZORDER | SWP_NOACTIVATE);
 		SetWindowLongPtr(hAutoComplete, GWLP_USERDATA, (LONG_PTR)hEditorWnd);
 		SetWindowLongPtr(hEditorWnd, GWLP_USERDATA, MAKELONG(currLineIdx + (dotPos && _tcslen(dotPos) != wLen ? end - _tcslen(dotPos) + 1 : start), currLineIdx + end));
 	}
@@ -9003,7 +9038,7 @@ LRESULT CALLBACK cbNewAutoComplete(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 
 		case LB_SETCURSEL:
 		case LB_SETSEL: {
-			LRESULT rc = CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+			LRESULT rc = CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 
 			if (prefs::get("disable-autocomplete-help"))
 				return rc;
@@ -9020,7 +9055,7 @@ LRESULT CALLBACK cbNewAutoComplete(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 				TCHAR altword16[1024] = {0};
 				int len = _tcslen(prefix16);
 				if (len > 0 && prefix16[len - 1] == TEXT('.'))
-					_sntprintf(altword16, 1023, TEXT("%ls%ls"), prefix16, word16);
+					_sntprintf(altword16, 1023, T("%ls%ls"), prefix16, word16);
 				delete [] prefix16;
 
 				help16 = getHelp(word16, altword16);
@@ -9058,7 +9093,7 @@ LRESULT CALLBACK cbNewAutoComplete(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 		break;
 
 		case WM_LBUTTONDOWN: {
-			LRESULT res = CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+			LRESULT res = CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 			SendMessage(hWnd, LB_SETCURSEL, ListBox_GetCurSel(hWnd), 0);
 			HWND hEditorWnd = (HWND)GetWindowLongPtr(hWnd, GWLP_USERDATA);
 			SetFocus(hEditorWnd);
@@ -9074,7 +9109,7 @@ LRESULT CALLBACK cbNewAutoComplete(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 		return rc;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewAutoCompleteHelp(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -9128,14 +9163,14 @@ LRESULT CALLBACK cbNewAutoCompleteHelp(HWND hWnd, UINT msg, WPARAM wParam, LPARA
 		break;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewAiChatMessages (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 	switch (msg) {
 		case WM_PAINT: {
 			if (GetWindowTextLength(hWnd))
-				return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+				return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 
 			PAINTSTRUCT ps {0};
 			ps.fErase = FALSE;
@@ -9199,7 +9234,7 @@ LRESULT CALLBACK cbNewAiChatMessages (HWND hWnd, UINT msg, WPARAM wParam, LPARAM
 		break;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewAiChatInput (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -9225,7 +9260,7 @@ LRESULT CALLBACK cbNewAiChatInput (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 		break;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -9243,7 +9278,7 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 				return true;
 			}
 
-			int tabH = PtrToInt(GetProp(hWnd, TEXT("TAB_HEIGHT")));
+			int tabH = PtrToInt(GetProp(hWnd, T("TAB_HEIGHT")));
 			bool isMaximized = prefs::get("ai-chat-maximized");
 
 			RECT rc {0};
@@ -9264,7 +9299,7 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 			HPEN hBorderPen = CreatePen(PS_SOLID, 1, GetSysColor(COLOR_GRAYTEXT));
 
 			SetTextColor(hDC, RGB(0, 0, 0));
-			const TCHAR* CAPTIONS16[4] = { isMaximized ? TEXT("-->") : TEXT("<--"), TEXT("<"), TEXT(">"), TEXT("+")};
+			const TCHAR* CAPTIONS16[4] = { isMaximized ? T("-->") : T("<--"), T("<"), T(">"), T("+")};
 
 			SelectObject(hDC, hBorderPen);
 			MoveToEx(hDC, 0, tabH - 1, NULL);
@@ -9294,7 +9329,7 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 			RECT rc;
 			GetClientRect(hWnd, &rc);
 			int ih = 100;
-			int tabH = PtrToInt(GetProp(hWnd, TEXT("TAB_HEIGHT")));
+			int tabH = PtrToInt(GetProp(hWnd, T("TAB_HEIGHT")));
 
 			SetWindowPos(hMessagesWnd, 0, 0, tabH, rc.right, rc.bottom - ih - 5 - tabH, SWP_NOACTIVATE | SWP_NOZORDER);
 			SetWindowPos(hInputWnd, 0, 0, rc.bottom - ih, rc.right, ih, SWP_NOACTIVATE | SWP_NOZORDER);
@@ -9309,7 +9344,7 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 		case WM_LBUTTONDOWN: {
 			int x = GET_X_LPARAM(lParam);
 			int y = GET_Y_LPARAM(lParam);
-			int tabH = PtrToInt(GetProp(hWnd, TEXT("TAB_HEIGHT")));
+			int tabH = PtrToInt(GetProp(hWnd, T("TAB_HEIGHT")));
 
 			if (x > 0 && x < 4 * BTN_WIDTH && y > 0 && y < tabH)
 				SendMessage(hWnd, WM_COMMAND, IDM_AI_COMMAND + x / BTN_WIDTH, 0);
@@ -9319,8 +9354,8 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 		case WM_MOUSEMOVE: {
 			int x = GET_X_LPARAM(lParam);
 			int y = GET_Y_LPARAM(lParam);
-			int tabH = PtrToInt(GetProp(hWnd, TEXT("TAB_HEIGHT")));
-			int prevTabNo = PtrToInt(GetProp(hWnd, TEXT("TABNO")));
+			int tabH = PtrToInt(GetProp(hWnd, T("TAB_HEIGHT")));
+			int prevTabNo = PtrToInt(GetProp(hWnd, T("TABNO")));
 			int tabNo = x > 0 && x < 4 * BTN_WIDTH && y > 0 && y < tabH ? x / BTN_WIDTH + 1 : 0;
 
 			if ((prevTabNo == 0 && tabNo == 0) || prevTabNo == tabNo)
@@ -9330,17 +9365,17 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 				return SendMessage(hWnd, WM_MOUSELEAVE, 0, 0);
 
 			if (prevTabNo != tabNo) {
-				HWND hTooltipWnd = (HWND)GetProp(hWnd, TEXT("TOOLTIP"));
+				HWND hTooltipWnd = (HWND)GetProp(hWnd, T("TOOLTIP"));
 				TOOLINFO ti{0};
 				ti.cbSize = TTTOOLINFOW_V1_SIZE;
 				SendMessage(hTooltipWnd, TTM_ENUMTOOLS, 0, (LPARAM)&ti);
 
 				TCHAR title16[5][128] = {
-					TEXT("ERROR"),
-					TEXT("Increase/Reduce the AI Chat area"),
-					TEXT("Load a previous chat"),
-					TEXT("Load a next chat"),
-					TEXT("Start a new chat")
+					T("ERROR"),
+					T("Increase/Reduce the AI Chat area"),
+					T("Load a previous chat"),
+					T("Load a next chat"),
+					T("Start a new chat")
 				};
 
 				POINT p {(int)((tabNo - 0.25) * BTN_WIDTH * 1.), tabH + 5};
@@ -9353,15 +9388,15 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 
 				TRACKMOUSEEVENT tme = {sizeof(TRACKMOUSEEVENT), TME_LEAVE, hWnd, 0};
 				TrackMouseEvent(&tme);
-				SetProp(hWnd, TEXT("TABNO"), IntToPtr(tabNo));
+				SetProp(hWnd, T("TABNO"), IntToPtr(tabNo));
 			}
 		}
 		break;
 
 		case WM_MOUSELEAVE: {
-			HWND hTooltipWnd = (HWND)GetProp(hWnd, TEXT("TOOLTIP"));
+			HWND hTooltipWnd = (HWND)GetProp(hWnd, T("TOOLTIP"));
 			SendMessage(hTooltipWnd, TTM_TRACKACTIVATE, FALSE, 0);
-			SetProp(hWnd, TEXT("TABNO"), 0);
+			SetProp(hWnd, T("TABNO"), 0);
 		}
 		break;
 
@@ -9424,7 +9459,7 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 					prefs::set("ai-chat-sid", sid);
 				}
 
-				TCHAR* res16 = aiRequest(TEXT("chat-prompt"), query16, 0, sid);
+				TCHAR* res16 = aiRequest(T("chat-prompt"), query16, 0, sid);
 				if (res16) {
 					SendMessage(hWnd, WMU_ADD_AI_CHAT_MESSAGE, (WPARAM)res16, 0);
 					delete [] res16;
@@ -9488,12 +9523,12 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 						sqlite3_step(stmt);
 
 						TCHAR viewname16[128];
-						_sntprintf(viewname16, 127, TEXT("temp.ai_view%i"), viewId);
+						_sntprintf(viewname16, 127, T("temp.ai_view%i"), viewId);
 						openDialog(IDD_EDITDATA, (DLGPROC)&dialogs::cbDlgEditData, (LPARAM)viewname16);
 					} else {
 						int rc = sqlite3_exec(db, query8, 0, 0, 0);
 						if (rc == SQLITE_OK || rc == SQLITE_DONE || rc == SQLITE_ROW) {
-							MessageBox(hWnd, TEXT("Done"), TEXT("Info"), MB_OK);
+							MessageBox(hWnd, T("Done"), T("Info"), MB_OK);
 						} else {
 							showDbError(hWnd);
 						}
@@ -9517,13 +9552,13 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 		break;
 
 		case WMU_INIT_AI_CHAT: {
-			SetProp(hInputWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hInputWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewAiChatInput));
-			SetProp(hMessagesWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hMessagesWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewAiChatMessages));
+			SetProp(hInputWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hInputWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewAiChatInput));
+			SetProp(hMessagesWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hMessagesWnd, GWLP_WNDPROC, (LONG_PTR)&cbNewAiChatMessages));
 			SendMessage(hWnd, WMU_SET_THEME, 0, 0);
 			SendMessage(hWnd, WMU_SET_THEME, 0, 0);
 
 			float z = utils::getWndScale(hTabWnd).x;
-			SetProp(hWnd, TEXT("TAB_HEIGHT"), IntToPtr(19 * z));
+			SetProp(hWnd, T("TAB_HEIGHT"), IntToPtr(19 * z));
 
 			SendMessage(hMessagesWnd, EM_SETTARGETDEVICE, 0, !prefs::get("ai-chat-word-wrap"));
 
@@ -9537,7 +9572,7 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 			SendMessage(hTooltipWnd, TTM_ADDTOOL, 0, (LPARAM)&ti);
 			SendMessage(hTooltipWnd, TTM_SETMAXTIPWIDTH, 0, 400);
 			SendMessage(hTooltipWnd, WM_SETFONT, (LPARAM)hMenuFont, 0);
-			SetProp(hWnd, TEXT("TOOLTIP"), hTooltipWnd);
+			SetProp(hWnd, T("TOOLTIP"), hTooltipWnd);
 
 			PostMessage(hWnd, WM_SIZE, 0, 0);
 			PostMessage(hWnd, WMU_LOAD_AI_CHAT, 0, 0);
@@ -9576,7 +9611,7 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 
 			int mlen = _tcslen(msg16);
 			TCHAR* buf16 = new TCHAR[mlen + 32]{0};
-			_sntprintf(buf16, mlen + 32, TEXT("%ls%ls%ls"), isUser ? TEXT("Me: ") : TEXT("AI: "), msg16 + (_tcsncmp(msg16, TEXT("QUERY:"), 6) == 0 ? 6 : 0), isUser ? TEXT("\n") : TEXT("\n\n"));
+			_sntprintf(buf16, mlen + 32, T("%ls%ls%ls"), isUser ? T("Me: ") : T("AI: "), msg16 + (_tcsncmp(msg16, T("QUERY:"), 6) == 0 ? 6 : 0), isUser ? T("\n") : T("\n\n"));
 			SendMessage(hMessagesWnd, EM_REPLACESEL, TRUE, (LPARAM)buf16);
 			int blen = _tcslen(buf16);
 			delete [] buf16;
@@ -9602,7 +9637,7 @@ LRESULT CALLBACK cbNewAiChat(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 		break;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewResultHeader(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -9614,14 +9649,14 @@ LRESULT CALLBACK cbNewResultHeader(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 				TCHAR buf[3] = {0};
 				GetDlgItemText(hWnd, LOWORD(wParam), buf, 3);
 
-				if (_tcslen(buf) != 1 || _tcschr(TEXT("<>=!"), buf[0]) == 0)
+				if (_tcslen(buf) != 1 || _tcschr(T("<>=!"), buf[0]) == 0)
 					SendMessage(GetParent(hWnd), WMU_UPDATE_RESULTSET, 0, 0);
 			}
 		}
 		break;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewResultTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -9634,22 +9669,22 @@ LRESULT CALLBACK cbNewResultTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
 			GetClientRect(hWnd, &rc);
 
 			if (rc.right - w - 10 <= x && x <= rc.right - w - 5 && y > 20) {
-				SetProp(hWnd, TEXT("ISPSPLITTERMOVE"), (HANDLE)1);
+				SetProp(hWnd, T("ISPSPLITTERMOVE"), (HANDLE)1);
 				SetCapture(hWnd);
 			}
 		}
 		break;
 
 		case WM_LBUTTONUP: {
-			if (GetProp(hWnd, TEXT("ISPSPLITTERMOVE"))) {
+			if (GetProp(hWnd, T("ISPSPLITTERMOVE"))) {
 				ReleaseCapture();
-				RemoveProp(hWnd, TEXT("ISPSPLITTERMOVE"));
+				RemoveProp(hWnd, T("ISPSPLITTERMOVE"));
 			}
 		}
 		break;
 
 		case WM_MOUSEMOVE: {
-			if(wParam == MK_LBUTTON && GetProp(hWnd, TEXT("ISPSPLITTERMOVE"))) {
+			if(wParam == MK_LBUTTON && GetProp(hWnd, T("ISPSPLITTERMOVE"))) {
 				LONG x = GET_X_LPARAM(lParam);
 				RECT rc;
 				GetClientRect(hWnd, &rc);
@@ -9676,9 +9711,9 @@ LRESULT CALLBACK cbNewResultTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
 				if (pHdr->code == (UINT)NM_CUSTOMDRAW) {
 					int result = CDRF_DODEFAULT;
 					HWND hListWnd = pHdr->hwndFrom;
-					int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
-					byte* datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
-					int* modifiers = (int*)GetProp(hListWnd, TEXT("MODIFIERS"));
+					int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
+					byte* datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
+					int* modifiers = (int*)GetProp(hListWnd, T("MODIFIERS"));
 
 					if (!datatypes)
 						return CDRF_DODEFAULT;
@@ -9709,8 +9744,8 @@ LRESULT CALLBACK cbNewResultTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
 
 						bool isFocus = GetFocus() == hListWnd;
 						bool isSelectedRow = pCustomDraw->nmcd.lItemlParam == 1;
-						bool isCurrCell = rowNo == (int)(LONG_PTR)GetProp(hListWnd, TEXT("CURRENTROW")) &&
-							colNo == (int)(LONG_PTR)GetProp(hListWnd, TEXT("CURRENTCOLUMN")) &&
+						bool isCurrCell = rowNo == (int)(LONG_PTR)GetProp(hListWnd, T("CURRENTROW")) &&
+							colNo == (int)(LONG_PTR)GetProp(hListWnd, T("CURRENTCOLUMN")) &&
 							isFocus && prefs::get("show-preview");
 
 						pCustomDraw->clrText = isSelectedRow && (!isCurrCell || (isCurrCell && utils::isColorDark(GRIDCOLORS[0]))) ? RGB(255, 255, 255) : RGB(0, 0, 0);
@@ -9740,8 +9775,8 @@ LRESULT CALLBACK cbNewResultTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
 					HWND hListWnd = pHdr->hwndFrom;
 					NMLVKEYDOWN* kd = (NMLVKEYDOWN*) lParam;
 					if (kd->wVKey == VK_LEFT || kd->wVKey == VK_RIGHT) {
-						int rowNo = (int)(LONG_PTR)GetProp(hListWnd, TEXT("CURRENTROW"));
-						int colNo = (int)(LONG_PTR)GetProp(hListWnd, TEXT("CURRENTCOLUMN"));
+						int rowNo = (int)(LONG_PTR)GetProp(hListWnd, T("CURRENTROW"));
+						int colNo = (int)(LONG_PTR)GetProp(hListWnd, T("CURRENTCOLUMN"));
 						int colCount = Header_GetItemCount(ListView_GetHeader(hListWnd));
 
 						colNo = colNo + (kd->wVKey == VK_LEFT ? -1 : 1);
@@ -9754,7 +9789,7 @@ LRESULT CALLBACK cbNewResultTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
 					HWND hListWnd = pHdr->hwndFrom;
 					NMLISTVIEW* lv = (NMLISTVIEW*)lParam;
 					if (lv->uNewState & LVNI_SELECTED && !(lv->uOldState & LVNI_SELECTED)) {
-						int colNo = (int)(LONG_PTR)GetProp(hListWnd, TEXT("CURRENTCOLUMN"));
+						int colNo = (int)(LONG_PTR)GetProp(hListWnd, T("CURRENTCOLUMN"));
 						SendMessage(hWnd, WMU_SET_CURRENT_CELL, lv->iItem, colNo);
 					}
 				}
@@ -9775,8 +9810,8 @@ LRESULT CALLBACK cbNewResultTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
 			HWND hListWnd = (HWND)SendMessage(hMainWnd, WMU_GET_CURRENT_RESULTSET, 0, 0);
 			HWND hPreviewWnd = GetDlgItem(hTabWnd, IDC_TAB_PREVIEW + GetWindowLongPtr(hListWnd, GWLP_USERDATA));
 
-			int prevRowNo = (int)(LONG_PTR)GetProp(hListWnd, TEXT("CURRENTROW"));
-			int prevColNo = (int)(LONG_PTR)GetProp(hListWnd, TEXT("CURRENTCOLUMN"));
+			int prevRowNo = (int)(LONG_PTR)GetProp(hListWnd, T("CURRENTROW"));
+			int prevColNo = (int)(LONG_PTR)GetProp(hListWnd, T("CURRENTCOLUMN"));
 
 			int rowNo = wParam;
 			int colNo = lParam;
@@ -9805,14 +9840,14 @@ LRESULT CALLBACK cbNewResultTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
 			ListView_GetSubItemRect(hListWnd, rowNo, colNo, LVIR_BOUNDS, &rc);
 			InvalidateRect(hListWnd, &rc, TRUE);
 
-			SetProp(hListWnd, TEXT("CURRENTROW"), IntToPtr(rowNo));
-			SetProp(hListWnd, TEXT("CURRENTCOLUMN"), IntToPtr(colNo));
+			SetProp(hListWnd, T("CURRENTROW"), IntToPtr(rowNo));
+			SetProp(hListWnd, T("CURRENTCOLUMN"), IntToPtr(colNo));
 
 			TValue value = {0};
 			if (prefs::get("show-preview") && rowNo != -1 && colNo != -1 && ListView_GetItemValue(hListWnd, rowNo, colNo, &value)) {
-				SetProp(hPreviewWnd, TEXT("DATA"), (HANDLE)value.data);
-				SetProp(hPreviewWnd, TEXT("DATATYPE"), IntToPtr(value.dataType));
-				SetProp(hPreviewWnd, TEXT("DATALEN"), IntToPtr(value.dataLen));
+				SetProp(hPreviewWnd, T("DATA"), (HANDLE)value.data);
+				SetProp(hPreviewWnd, T("DATATYPE"), IntToPtr(value.dataType));
+				SetProp(hPreviewWnd, T("DATALEN"), IntToPtr(value.dataLen));
 
 				SendMessage(hPreviewWnd, WMU_UPDATE_PREVIEW, 0, 0);
 			}
@@ -9820,7 +9855,7 @@ LRESULT CALLBACK cbNewResultTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
 		break;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewMainTabRename(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -9846,20 +9881,20 @@ LRESULT CALLBACK cbNewMainTabRename(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
 		return 0;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewStatusBar(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 	// Extend text to overflow it and therefore to enable tooltip
 	if (msg == SB_SETTEXT) {
 		TCHAR buf16[256] = {0};
-		_sntprintf(buf16, 255, TEXT("%ls%*.*ls"), lParam ? (TCHAR*)lParam : TEXT(""), 255, 255, TEXT(""));
+		_sntprintf(buf16, 255, T("%ls%*.*ls"), lParam ? (TCHAR*)lParam : T(""), 255, 255, T(""));
 
-		CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, (LPARAM)buf16);
+		CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, (LPARAM)buf16);
 		return 1;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 LRESULT CALLBACK cbNewMainTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
@@ -9873,28 +9908,28 @@ LRESULT CALLBACK cbNewMainTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 		CLI_WIDTH = 27 * z;
 	}
 
-	TCHAR* headers = (TCHAR*)GetProp(hWnd, TEXT("HEADERS"));
-	LONG* styles = (LONG*)GetProp(hWnd, TEXT("STYLES"));
-	int currTab = (int)(LONG_PTR)GetProp(hWnd, TEXT("CURRENT"));
-	int tabCount = (int)(LONG_PTR)GetProp(hWnd, TEXT("COUNT"));
-	int clistyle = (int)(LONG_PTR)GetProp(hWnd, TEXT("CLISTYLE"));
+	TCHAR* headers = (TCHAR*)GetProp(hWnd, T("HEADERS"));
+	LONG* styles = (LONG*)GetProp(hWnd, T("STYLES"));
+	int currTab = (int)(LONG_PTR)GetProp(hWnd, T("CURRENT"));
+	int tabCount = (int)(LONG_PTR)GetProp(hWnd, T("COUNT"));
+	int clistyle = (int)(LONG_PTR)GetProp(hWnd, T("CLISTYLE"));
 
 	switch (msg) {
 		case WM_NCDESTROY: {
-			RemoveProp(hWnd, TEXT("CURRENT"));
-			RemoveProp(hWnd, TEXT("NEXTTABNO"));
-			RemoveProp(hWnd, TEXT("COUNT"));
-			RemoveProp(hWnd, TEXT("CLISTYLE"));
+			RemoveProp(hWnd, T("CURRENT"));
+			RemoveProp(hWnd, T("NEXTTABNO"));
+			RemoveProp(hWnd, T("COUNT"));
+			RemoveProp(hWnd, T("CLISTYLE"));
 
-			TCHAR* headers = (TCHAR*)GetProp(hWnd, TEXT("HEADERS"));
+			TCHAR* headers = (TCHAR*)GetProp(hWnd, T("HEADERS"));
 			if (headers)
 				delete [] headers;
-			RemoveProp(hWnd, TEXT("HEADERS"));
+			RemoveProp(hWnd, T("HEADERS"));
 
-			int* styles = (int*)GetProp(hWnd, TEXT("STYLES"));
+			int* styles = (int*)GetProp(hWnd, T("STYLES"));
 			if (styles)
 				delete [] styles;
-			RemoveProp(hWnd, TEXT("STYLES"));
+			RemoveProp(hWnd, T("STYLES"));
 		}
 		break;
 
@@ -9905,19 +9940,19 @@ LRESULT CALLBACK cbNewMainTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
 			if (!headers) {
 				headers = new TCHAR[MAX_TAB_COUNT * TAB_LENGTH]{0};
-				SetProp(hWnd, TEXT("HEADERS"), (HANDLE)headers);
+				SetProp(hWnd, T("HEADERS"), (HANDLE)headers);
 			}
 
 			if (!styles) {
 				styles = new LONG[MAX_TAB_COUNT]{0};
-				SetProp(hWnd, TEXT("STYLES"), (HANDLE)styles);
+				SetProp(hWnd, T("STYLES"), (HANDLE)styles);
 			}
 
 			tabCount++;
-			int no = (int)(LONG_PTR)GetProp(hWnd, TEXT("NEXTTABNO")) + 1;
-			_sntprintf(headers + (tabCount - 1) * TAB_LENGTH, TAB_LENGTH, TEXT("Editor #%i"), no);
-			SetProp(hWnd, TEXT("NEXTTABNO"), IntToPtr(no));
-			SetProp(hWnd, TEXT("COUNT"), IntToPtr(tabCount));
+			int no = (int)(LONG_PTR)GetProp(hWnd, T("NEXTTABNO")) + 1;
+			_sntprintf(headers + (tabCount - 1) * TAB_LENGTH, TAB_LENGTH, T("Editor #%i"), no);
+			SetProp(hWnd, T("NEXTTABNO"), IntToPtr(no));
+			SetProp(hWnd, T("COUNT"), IntToPtr(tabCount));
 
 			NMHDR Hdr = {hWnd, (UINT)GetWindowLongPtr(hWnd, GWL_ID), NM_TAB_ADD};
 			SendMessage(GetParent(hWnd), WM_NOTIFY, tabCount - 1, (LPARAM)&Hdr);
@@ -9944,8 +9979,8 @@ LRESULT CALLBACK cbNewMainTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 				styles[i] = styles[i + 1];
 
 			if (tabNo < currTab)
-				SetProp(hWnd, TEXT("CURRENT"), IntToPtr(currTab - 1));
-			SetProp(hWnd, TEXT("COUNT"), IntToPtr(tabCount - 1));
+				SetProp(hWnd, T("CURRENT"), IntToPtr(currTab - 1));
+			SetProp(hWnd, T("COUNT"), IntToPtr(tabCount - 1));
 
 			Hdr = {hWnd, (UINT)GetWindowLongPtr(hWnd, GWL_ID), NM_TAB_DELETE};
 			SendMessage(GetParent(hWnd), WM_NOTIFY, tabNo, (LPARAM)&Hdr);
@@ -9977,7 +10012,7 @@ LRESULT CALLBACK cbNewMainTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 				return 1;
 
 			if (tabNo == -1)
-				SetProp(hWnd, TEXT("CLISTYLE"), (HANDLE)lParam);
+				SetProp(hWnd, T("CLISTYLE"), (HANDLE)lParam);
 			else
 				styles[tabNo] = lParam;
 
@@ -10008,7 +10043,7 @@ LRESULT CALLBACK cbNewMainTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 			if ((currTab == (int)wParam) && (lParam != 0))
 				return 0;
 
-			SetProp(hMainTabWnd, TEXT("CURRENT"), (HANDLE)wParam);
+			SetProp(hMainTabWnd, T("CURRENT"), (HANDLE)wParam);
 			InvalidateRect(hWnd, NULL, FALSE);
 
 			NMHDR Hdr = {hWnd, (UINT)GetWindowLongPtr(hWnd, GWL_ID), NM_TAB_CHANGE};
@@ -10056,7 +10091,7 @@ LRESULT CALLBACK cbNewMainTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 			}
 			SetBkColor(hDC, currTab == -1 ? RGB(255, 255, 255) : GetSysColor(COLOR_BTNFACE));
 			SetTextColor(hDC, clistyle ? RGB(255, 0, 0) : RGB(0, 0, 0));
-			TextOut(hDC, 10, 3, TEXT(">_"), 2);
+			TextOut(hDC, 10, 3, T(">_"), 2);
 
 			// borders
 			SelectObject(hDC, hBorderPen);
@@ -10177,7 +10212,7 @@ LRESULT CALLBACK cbNewMainTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 					SendMessage(hWnd, WMU_TAB_SET_CURRENT, tabNo, 1);
 				}
 
-				SetProp(hWnd, TEXT("ISMOUSEDOWN"), (HWND)1);
+				SetProp(hWnd, T("ISMOUSEDOWN"), (HWND)1);
 				SetCapture(hWnd);
 			} else if (p.x < CLI_WIDTH + tabNo * TAB_WIDTH + w) {
 				SendMessage(hWnd, WMU_TAB_ADD, 0, 0);
@@ -10189,12 +10224,12 @@ LRESULT CALLBACK cbNewMainTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
 		case WM_LBUTTONUP: {
 			ReleaseCapture();
-			RemoveProp(hWnd, TEXT("ISMOUSEDOWN"));
+			RemoveProp(hWnd, T("ISMOUSEDOWN"));
 		}
 		break;
 
 		case WM_MOUSEMOVE: {
-			if (wParam != MK_LBUTTON || !GetProp(hWnd, TEXT("ISMOUSEDOWN")))
+			if (wParam != MK_LBUTTON || !GetProp(hWnd, T("ISMOUSEDOWN")))
 				return 0;
 
 			int x = GET_X_LPARAM(lParam);
@@ -10253,20 +10288,20 @@ LRESULT CALLBACK cbNewMainTab(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 					int len = _tcslen(tabName);
 					SendMessage(hEdit, EM_SETSEL, (WPARAM)len, (WPARAM)len);
 					SetWindowLongPtr(hEdit, GWLP_USERDATA, tabNo);
-					SetProp(hEdit, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)&cbNewMainTabRename));
+					SetProp(hEdit, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)&cbNewMainTabRename));
 				}
 			}
 		}
 		break;
 
 		default:
-			return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+			return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 	}
 	return 0;
 }
 
 LRESULT CALLBACK cbNewSchema(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-	WNDPROC cbDefault = (WNDPROC)GetProp(hWnd, TEXT("WNDPROC"));
+	WNDPROC cbDefault = (WNDPROC)GetProp(hWnd, T("WNDPROC"));
 
 	// overwrite black border
 	if (msg == WM_PAINT) {
@@ -10292,7 +10327,7 @@ LRESULT CALLBACK cbNewSchema(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) 
 }
 
 LRESULT CALLBACK cbNewEditorSearch(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-	WNDPROC cbDefault = (WNDPROC)GetProp(hWnd, TEXT("WNDPROC"));
+	WNDPROC cbDefault = (WNDPROC)GetProp(hWnd, T("WNDPROC"));
 
 	switch (msg) {
 		case WM_PAINT: {
@@ -10377,7 +10412,7 @@ LRESULT CALLBACK cbNewEditorSearchString(HWND hWnd, UINT msg, WPARAM wParam, LPA
 		return true;
 	}
 
-	return CallWindowProc((WNDPROC)GetProp(hWnd, TEXT("WNDPROC")), hWnd, msg, wParam, lParam);
+	return CallWindowProc((WNDPROC)GetProp(hWnd, T("WNDPROC")), hWnd, msg, wParam, lParam);
 }
 
 
@@ -10468,7 +10503,7 @@ HWND openDialog(int IDD, DLGPROC proc, LPARAM lParam) {
 		IDD == IDD_TOOL_STATISTICS) {
 		for (int dlgNo = 0; dlgNo < MAX_DIALOG_COUNT; dlgNo++) {
 			HWND hDlg = hDialogs[dlgNo];
-			if (PtrToInt(GetProp(hDlg, TEXT("IDD"))) == IDD) {
+			if (PtrToInt(GetProp(hDlg, T("IDD"))) == IDD) {
 				SetForegroundWindow(hDlg);
 				SetFocus(hDlg);
 				return hDlg;
@@ -10481,7 +10516,7 @@ HWND openDialog(int IDD, DLGPROC proc, LPARAM lParam) {
 		no++;
 
 	if (no >= MAX_DIALOG_COUNT) {
-		MessageBox(hMainWnd, TEXT("Max dialog count (32) is exceeded"), 0, 0);
+		MessageBox(hMainWnd, T("Max dialog count (32) is exceeded"), 0, 0);
 		return 0;
 	}
 
@@ -10508,8 +10543,8 @@ bool wrapSelectedText(HWND hEditorWnd, int key) {
 
 	TCHAR l[2] = {0};
 	TCHAR r[2] = {0};
-	_sntprintf(l, 2, TEXT("%c"), key == TEXT('"') || key == TEXT('\'') ? key : TEXT('('));
-	_sntprintf(r, 2, TEXT("%c"), key == TEXT('"') || key == TEXT('\'') ? key : TEXT(')'));
+	_sntprintf(l, 2, T("%c"), key == TEXT('"') || key == TEXT('\'') ? key : TEXT('('));
+	_sntprintf(r, 2, T("%c"), key == TEXT('"') || key == TEXT('\'') ? key : TEXT(')'));
 
 	SendMessage(hEditorWnd, EM_SETSEL, range.cpMin, range.cpMin);
 	SendMessage(hEditorWnd, EM_REPLACESEL, TRUE, (WPARAM)l);
@@ -10603,14 +10638,14 @@ bool toggleComment (HWND hEditorWnd) {
 		SendMessage(hEditorWnd, EM_GETLINE, lineNo, (WPARAM)line);
 
 		int pos = 0;
-		while (pos < len && _tcschr(TEXT(" \t"), line[pos]))
+		while (pos < len && _tcschr(T(" \t"), line[pos]))
 			pos++;
 
 		if (len - pos > 2) {
 			int start = charNo + pos;
-			if (_tcsncmp(line + pos, TEXT("--"), 2) == 0) {
+			if (_tcsncmp(line + pos, T("--"), 2) == 0) {
 				SendMessage(hEditorWnd, EM_SETSEL, start, start + 2);
-				SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)TEXT(""));
+				SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)T(""));
 				SendMessage(hEditorWnd, EM_SETSEL, range.cpMin - 2, range.cpMin - 2);
 			} else {
 				COLORREF cColor = prefs::get("color-comment");
@@ -10624,18 +10659,18 @@ bool toggleComment (HWND hEditorWnd) {
 						to++;
 
 					SendMessage(hEditorWnd, EM_SETSEL, from, from + 2);
-					SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)TEXT(""));
+					SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)T(""));
 
 					SendMessage(hEditorWnd, EM_SETSEL, to - 4, to - 2);
 					TCHAR buf[3];
 					SendMessage(hEditorWnd, EM_GETSELTEXT, 0, (WPARAM)buf);
-					if (_tcsncmp(buf, TEXT("*/"), 2) == 0) {
-						SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)TEXT(""));
+					if (_tcsncmp(buf, T("*/"), 2) == 0) {
+						SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)T(""));
 					}
 					SendMessage(hEditorWnd, EM_SETSEL, range.cpMin - 2, range.cpMin - 2);
 				} else {
 					SendMessage(hEditorWnd, EM_SETSEL, start, start);
-					SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)TEXT("--"));
+					SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)T("--"));
 					SendMessage(hEditorWnd, EM_SETSEL, range.cpMin + 2, range.cpMin + 2);
 				}
 			}
@@ -10648,16 +10683,16 @@ bool toggleComment (HWND hEditorWnd) {
 		delete [] selection;
 
 		int tLen = _tcslen(trimmed);
-		bool hasComment = tLen > 3 && _tcsncmp(trimmed, TEXT("/*"), 2) == 0 && _tcsncmp(trimmed + tLen - 2, TEXT("*/"), 2) == 0;
+		bool hasComment = tLen > 3 && _tcsncmp(trimmed, T("/*"), 2) == 0 && _tcsncmp(trimmed + tLen - 2, T("*/"), 2) == 0;
 		if (hasComment) {
 			SendMessage(hEditorWnd, EM_SETSEL, range.cpMin, range.cpMax);
 			trimmed[tLen - 2] = 0;
 			SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)(trimmed + 2));
 		} else {
 			SendMessage(hEditorWnd, EM_SETSEL, range.cpMin, range.cpMin);
-			SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)TEXT("/*"));
+			SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)T("/*"));
 			SendMessage(hEditorWnd, EM_SETSEL, range.cpMax + 2, range.cpMax + 2);
-			SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)TEXT("*/"));
+			SendMessage(hEditorWnd, EM_REPLACESEL, true, (WPARAM)T("*/"));
 		}
 		delete [] trimmed;
 	}
@@ -10719,14 +10754,14 @@ bool pasteText (HWND hEditorWnd, bool detectCSV) {
 			return res;
 		};
 
-		if ((hasString(lwr, TEXT("select")) && hasString(lwr, TEXT("from"))) ||
-			(hasString(lwr, TEXT("delete")) && hasString(lwr, TEXT("from"))) ||
-			(hasString(lwr, TEXT("update")) && hasString(lwr, TEXT("set"))) ||
-			hasString(lwr, TEXT("insert into")) ||
-			hasString(lwr, TEXT("alter table")) ||
+		if ((hasString(lwr, T("select")) && hasString(lwr, T("from"))) ||
+			(hasString(lwr, T("delete")) && hasString(lwr, T("from"))) ||
+			(hasString(lwr, T("update")) && hasString(lwr, T("set"))) ||
+			hasString(lwr, T("insert into")) ||
+			hasString(lwr, T("alter table")) ||
 			(
-				(hasString(lwr, TEXT("create")) || hasString(lwr, TEXT("drop"))) &&
-				(hasString(lwr, TEXT("table")) || hasString(lwr, TEXT("view")) || hasString(lwr, TEXT("trigger")) || hasString(lwr, TEXT("index")))
+				(hasString(lwr, T("create")) || hasString(lwr, T("drop"))) &&
+				(hasString(lwr, T("table")) || hasString(lwr, T("view")) || hasString(lwr, T("trigger")) || hasString(lwr, T("index")))
 			))
 			isTableData = false;
 
@@ -10734,15 +10769,15 @@ bool pasteText (HWND hEditorWnd, bool detectCSV) {
 	}
 
 	if (isTableData) {
-		int rc = MessageBox(hMainWnd, TEXT("The clipboard contains a table data.\nWould you like to import it as CSV data?"), TEXT("Info"), MB_YESNOCANCEL | MB_ICONQUESTION);
+		int rc = MessageBox(hMainWnd, T("The clipboard contains a table data.\nWould you like to import it as CSV data?"), T("Info"), MB_YESNOCANCEL | MB_ICONQUESTION);
 		isTableData = rc != IDNO;
 		if (rc == IDYES) {
 			TCHAR path16[MAX_PATH];
-			_sntprintf(path16, MAX_PATH, TEXT("%ls\\clipboard.csv"), TMP_PATH);
+			_sntprintf(path16, MAX_PATH, T("%ls\\clipboard.csv"), TMP_PATH);
 
-			FILE* f = _tfopen(path16, TEXT("wb, ccs=UTF-8"));
+			FILE* f = _tfopen(path16, T("wb, ccs=UTF-8"));
 			if (f == NULL) {
-				MessageBox(hParentWnd, TEXT("Can't store the clipboard to a temporary file"), NULL, MB_OK);
+				MessageBox(hParentWnd, T("Can't store the clipboard to a temporary file"), NULL, MB_OK);
 				return false;
 			}
 			char* clipboard8 = utils::utf16to8(clipboard);
@@ -10753,8 +10788,8 @@ bool pasteText (HWND hEditorWnd, bool detectCSV) {
 			int rc = DialogBoxParam(GetModuleHandle(0), MAKEINTRESOURCE(IDD_TOOL_IMPORT_CSV), hMainWnd, (DLGPROC)tools::cbDlgImportCSV, (LPARAM)path16);
 			if (rc != -1) {
 				TCHAR msg16[256];
-				_sntprintf(msg16, 255, TEXT("Done.\nImported %i rows."), rc);
-				MessageBox(hMainWnd, msg16, TEXT("Info"), MB_OK);
+				_sntprintf(msg16, 255, T("Done.\nImported %i rows."), rc);
+				MessageBox(hMainWnd, msg16, T("Info"), MB_OK);
 				updateTree(TABLE);
 			}
 
@@ -10824,7 +10859,7 @@ bool processEditKeys(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		SendMessage(hWnd, EM_GETSEL, (WPARAM)&start, (LPARAM)&end);
 
 		if (start != end) {
-			SendMessage(hWnd, EM_REPLACESEL, true, (LPARAM)TEXT(""));
+			SendMessage(hWnd, EM_REPLACESEL, true, (LPARAM)T(""));
 		} else {
 			int pos = start;
 
@@ -10871,16 +10906,16 @@ unsigned int __stdcall checkUpdate (void* data) {
 			return 0;
 
 		TCHAR* buf16 = utils::utf8to16(buf8);
-		TCHAR* message = _tcsstr(buf16, TEXT("\"message\""));
-		TCHAR* tree = _tcsstr(buf16, TEXT("\"tree\""));
+		TCHAR* message = _tcsstr(buf16, T("\"message\""));
+		TCHAR* tree = _tcsstr(buf16, T("\"tree\""));
 
 		if (message && _tcsstr(message, TEXT(GUI_VERSION)) == 0) {
 			TCHAR msg[strlen(buf8)]{0};
 			_tcsncpy(msg, message + 11, _tcslen(message) - _tcslen(tree) - 13);
-			TCHAR* msg2 = utils::replaceAll(msg, TEXT("\\n"), TEXT("\n"));
-			_sntprintf(msg, 1023, TEXT("%ls\n\nWould you like to download it?"), msg2);
-			if (IDYES == MessageBox(hMainWnd, msg, TEXT("New version was released"), MB_YESNO))
-				ShellExecute(0, 0, TEXT("https://github.com/little-brother/sqlite-gui/releases/latest"), 0, 0 , SW_SHOW);
+			TCHAR* msg2 = utils::replaceAll(msg, T("\\n"), T("\n"));
+			_sntprintf(msg, 1023, T("%ls\n\nWould you like to download it?"), msg2);
+			if (IDYES == MessageBox(hMainWnd, msg, T("New version was released"), MB_YESNO))
+				ShellExecute(0, 0, T("https://github.com/little-brother/sqlite-gui/releases/latest"), 0, 0 , SW_SHOW);
 			delete [] msg2;
 		}
 		delete [] buf16;
@@ -10896,15 +10931,15 @@ void createResultControls(HWND hTabWnd, int resultNo) {
 	HWND hRowsWnd = createResultList(hTabWnd, resultNo);
 	ShowWindow(hRowsWnd, SW_HIDE); // hEdit = 0 if hRowsWnd is not visible
 
-	HWND hMessageWnd = CreateWindow(TEXT("RICHEDIT50W"), NULL, WS_CHILD | WS_CLIPSIBLINGS | ES_MULTILINE | ES_READONLY | ES_AUTOHSCROLL | ES_AUTOVSCROLL | WS_VSCROLL | WS_HSCROLL, 20, 20, 100, 100, hTabWnd, (HMENU)IntToPtr(IDC_TAB_MESSAGE + resultNo), GetModuleHandle(0), NULL);
+	HWND hMessageWnd = CreateWindow(T("RICHEDIT50W"), NULL, WS_CHILD | WS_CLIPSIBLINGS | ES_MULTILINE | ES_READONLY | ES_AUTOHSCROLL | ES_AUTOVSCROLL | WS_VSCROLL | WS_HSCROLL, 20, 20, 100, 100, hTabWnd, (HMENU)IntToPtr(IDC_TAB_MESSAGE + resultNo), GetModuleHandle(0), NULL);
 	SendMessage(hMessageWnd, EM_SETTARGETDEVICE, 0, 0);
 	SendMessage(hMessageWnd, EM_SETBKGNDCOLOR, 0, GetSysColor(COLOR_BTNFACE));
 	CreateWindow(WC_LISTBOX, NULL, WS_CHILD, 300, 0, 400, 100, hRowsWnd, (HMENU)IDC_REFLIST, GetModuleHandle(0), 0);
 
 	HWND hPreviewWnd = CreateWindow(WC_STATIC, NULL, WS_CHILD | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | SS_CENTER | WS_BORDER | SS_CENTERIMAGE, 20, 20, 100, 100, hTabWnd, (HMENU)IntToPtr(IDC_TAB_PREVIEW + resultNo), GetModuleHandle(0), NULL);
-	SetProp(hPreviewWnd, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hPreviewWnd, GWLP_WNDPROC, (LONG_PTR)dialogs::cbNewValueViewer));
-	SetProp(hPreviewWnd, TEXT("INFO"), (HANDLE)(new TCHAR[255]));
-	SetProp(hPreviewWnd, TEXT("EXT"), (HANDLE)(new TCHAR[32]));
+	SetProp(hPreviewWnd, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hPreviewWnd, GWLP_WNDPROC, (LONG_PTR)dialogs::cbNewValueViewer));
+	SetProp(hPreviewWnd, T("INFO"), (HANDLE)(new TCHAR[255]));
+	SetProp(hPreviewWnd, T("EXT"), (HANDLE)(new TCHAR[32]));
 	SendMessage(hPreviewWnd, WM_SETFONT, (LPARAM)hFont, 0);
 	CreateWindowEx(WS_EX_TOPMOST, WC_STATIC, NULL, WS_VISIBLE | WS_CHILD | SS_CENTER | SS_CENTERIMAGE | SS_NOTIFY, 20, 20, 100, 100, hPreviewWnd, (HMENU)IDC_PREVIEW_INFO, GetModuleHandle(0), NULL);
 
@@ -10924,7 +10959,7 @@ HWND createResultList(HWND hParentWnd, int resultNo) {
 		cbOldResultTabFilterEdit = (WNDPROC)SetWindowLongPtr(hEdit, GWLP_WNDPROC, (LONG_PTR)cbNewResultTabFilterEdit);
 	}
 
-	SetProp(hHeader, TEXT("WNDPROC"), (HANDLE)SetWindowLongPtr(hHeader, GWLP_WNDPROC, (LONG_PTR)cbNewResultHeader));
+	SetProp(hHeader, T("WNDPROC"), (HANDLE)SetWindowLongPtr(hHeader, GWLP_WNDPROC, (LONG_PTR)cbNewResultHeader));
 	EnumChildWindows(hHeader, (WNDENUMPROC)cbEnumChildren, (LPARAM)ACTION_SETPARENTFONT);
 
 	SetWindowLongPtr(hWnd, GWLP_USERDATA, resultNo);
@@ -10950,14 +10985,14 @@ bool saveResultToTable(sqlite3* db, const TCHAR* table16, int tabNo, int resultN
 	if (searchNext == LVNI_ALL && rowCount == prefs::get("row-limit")) {
 		int len = _tcslen(tabs[tabNo].tabTooltips[resultNo]) + 512;
 		TCHAR query16[len + 1];
-		_sntprintf(query16, len, TEXT("create table %ls.%ls as %ls"), qschema16, qtablename16, tabs[tabNo].tabTooltips[resultNo]);
+		_sntprintf(query16, len, T("create table %ls.%ls as %ls"), qschema16, qtablename16, tabs[tabNo].tabTooltips[resultNo]);
 		char* query8 = utils::utf16to8(query16);
 		rc = sqlite3_exec(db, query8, 0, 0, 0) == SQLITE_OK;
 		delete [] query8;
 	} else {
-		int* resultset = (int*)GetProp(hListWnd, TEXT("RESULTSET"));
-		byte* datatypes = (byte*)GetProp(hListWnd, TEXT("DATATYPES"));
-		unsigned char** blobs = (unsigned char**)GetProp(hListWnd, TEXT("BLOBS"));
+		int* resultset = (int*)GetProp(hListWnd, T("RESULTSET"));
+		byte* datatypes = (byte*)GetProp(hListWnd, T("DATATYPES"));
+		unsigned char** blobs = (unsigned char**)GetProp(hListWnd, T("BLOBS"));
 
 		char create8[colCount * 255 + 1024]{0};
 		char insert8[colCount * 255 + 1024]{0};
@@ -11226,15 +11261,15 @@ void logger(ULONG_PTR type, TCHAR* msg16) {
 		return;
 
 	if (hLoggerWnd == 0 || !IsWindow(hLoggerWnd))
-		hLoggerWnd = FindWindow(TEXT("logger-logger-class"), NULL);
+		hLoggerWnd = FindWindow(T("logger-logger-class"), NULL);
 
 	if (hLoggerWnd == 0) {
 		TCHAR loggerPath16[MAX_PATH + 1];
-		_sntprintf(loggerPath16, MAX_PATH, TEXT("%ls\\logger.exe"), APP_PATH);
+		_sntprintf(loggerPath16, MAX_PATH, T("%ls\\logger.exe"), APP_PATH);
 		if (utils::isFileExists(loggerPath16)) {
 			ShellExecute(0, 0, loggerPath16, 0, 0, SW_SHOW);
 			Sleep(100);
-			hLoggerWnd = FindWindow(TEXT("logger-logger-class"), NULL);
+			hLoggerWnd = FindWindow(T("logger-logger-class"), NULL);
 		}
 	}
 
@@ -11274,11 +11309,11 @@ int processBlock (int startPos, int startIndent, const TCHAR* input, int* indent
 	int len = 0;
 
 	bool isStatement =
-		utils::isStartBy(input, pos, TEXT("select")) ||
-		utils::isStartBy(input, pos, TEXT("insert into")) ||
-		utils::isStartBy(input, pos, TEXT("delete from"));
+		utils::isStartBy(input, pos, T("select")) ||
+		utils::isStartBy(input, pos, T("insert into")) ||
+		utils::isStartBy(input, pos, T("delete from"));
 
-	bool isWith = utils::isStartBy(input, pos, TEXT("with"));
+	bool isWith = utils::isStartBy(input, pos, T("with"));
 
 	while (pos < (int)_tcslen(input)) {
 		TCHAR c = input[pos];
@@ -11305,35 +11340,35 @@ int processBlock (int startPos, int startIndent, const TCHAR* input, int* indent
 				break;
 			}
 
-			if (isWith && (input[pos - 2] == ',' || utils::isStartBy(input, pos, TEXT("select")))) {
+			if (isWith && (input[pos - 2] == ',' || utils::isStartBy(input, pos, T("select")))) {
 				newlines[pos] = true;
 				indents[pos] = startIndent;
 				currIndent = startIndent;
 			}
 
-			if (isWith && utils::isStartBy(input, pos, TEXT("select"))) {
+			if (isWith && utils::isStartBy(input, pos, T("select"))) {
 				isWith = false;
 				isStatement = true;
 			}
 
 			// 6 - strlen + 1
-			bool isValues = pos > 6 && utils::isStartBy(input, pos - 6, TEXT("values"));
+			bool isValues = pos > 6 && utils::isStartBy(input, pos - 6, T("values"));
 			int indent =
-				utils::isStartBy(input, pos, TEXT("delete from")) ? 1 :
-				utils::isStartBy(input, pos, TEXT("values")) ? 1 :
+				utils::isStartBy(input, pos, T("delete from")) ? 1 :
+				utils::isStartBy(input, pos, T("values")) ? 1 :
 				isValues ? 7 :
-				!utils::isPrecedeBy(input, pos, TEXT("delete")) && utils::isStartBy(input, pos, TEXT("from")) ? 3 :
-				utils::isStartBy(input, pos, TEXT("inner join")) ? 3 :
-				utils::isStartBy(input, pos, TEXT("left join")) ? 3 :
-				utils::isStartBy(input, pos, TEXT("left outer join")) ? 3 :
-				!utils::isPrecedeBy(input, pos, TEXT("left")) && !utils::isPrecedeBy(input, pos, TEXT("inner")) && !utils::isPrecedeBy(input, pos, TEXT("outer")) && utils::isStartBy(input, pos, TEXT("join")) ? 3 :
-				utils::isStartBy(input, pos, TEXT("where")) ? 2 :
-				utils::isStartBy(input, pos, TEXT("order by")) ? 2 :
-				utils::isStartBy(input, pos, TEXT("group by")) ? 2 :
-				utils::isStartBy(input, pos, TEXT("having")) ? 1 :
-				utils::isStartBy(input, pos, TEXT("limit")) ? 2 :
-				utils::isStartBy(input, pos, TEXT("set")) ? 4 :
-				pos > 0 && input[pos - 1] == TEXT(',') && isStatement ? (utils::isStartBy(input, pos + 1, TEXT("--")) || utils::isStartBy(input, pos + 1, TEXT("/*")) ? 1 : 7) :
+				!utils::isPrecedeBy(input, pos, T("delete")) && utils::isStartBy(input, pos, T("from")) ? 3 :
+				utils::isStartBy(input, pos, T("inner join")) ? 3 :
+				utils::isStartBy(input, pos, T("left join")) ? 3 :
+				utils::isStartBy(input, pos, T("left outer join")) ? 3 :
+				!utils::isPrecedeBy(input, pos, T("left")) && !utils::isPrecedeBy(input, pos, T("inner")) && !utils::isPrecedeBy(input, pos, T("outer")) && utils::isStartBy(input, pos, T("join")) ? 3 :
+				utils::isStartBy(input, pos, T("where")) ? 2 :
+				utils::isStartBy(input, pos, T("order by")) ? 2 :
+				utils::isStartBy(input, pos, T("group by")) ? 2 :
+				utils::isStartBy(input, pos, T("having")) ? 1 :
+				utils::isStartBy(input, pos, T("limit")) ? 2 :
+				utils::isStartBy(input, pos, T("set")) ? 4 :
+				pos > 0 && input[pos - 1] == TEXT(',') && isStatement ? (utils::isStartBy(input, pos + 1, T("--")) || utils::isStartBy(input, pos + 1, T("/*")) ? 1 : 7) :
 				pos > 0 && input[pos - 1] == TEXT(';') ? 1 :
 				0;
 
@@ -11341,7 +11376,7 @@ int processBlock (int startPos, int startIndent, const TCHAR* input, int* indent
 				indent--;
 				isStatement = (pos > 0 && input[pos - 1] == TEXT(',')) || isValues;
 				indents[pos] = pos > 0 && input[pos - 1] == TEXT(';') ? 0 : indent + startIndent;
-				newlines[pos] = pos > 0 && input[pos - 1] != TEXT('\n') && !utils::isStartBy(input, pos + 1, TEXT("--")) && !utils::isStartBy(input, pos + 1, TEXT("/*"));
+				newlines[pos] = pos > 0 && input[pos - 1] != TEXT('\n') && !utils::isStartBy(input, pos + 1, T("--")) && !utils::isStartBy(input, pos + 1, T("/*"));
 			}
 			currIndent = indent > 0 ? startIndent + indent : currIndent + 1;
 		} else {
@@ -11376,12 +11411,12 @@ TCHAR* formatQuery (TCHAR* query16) {
 		len = mode != pmode || (mode == pmode && mode >= 3 && cp == c && len > 1) ? 1 : len + 1;
 
 		if (mode == 0) {
-			if (_tcschr(TEXT(" \t\r\n"), c) == 0) {
+			if (_tcschr(T(" \t\r\n"), c) == 0) {
 				buf[bPos] = c;
 				bPos++;
 			}
 
-			if (_tcschr(TEXT("\t\r\n"), c) != 0 && (_istalpha(cn) || cn == TEXT('_')) && (_istalnum(cp) || cp == TEXT('_'))) {
+			if (_tcschr(T("\t\r\n"), c) != 0 && (_istalpha(cn) || cn == TEXT('_')) && (_istalnum(cp) || cp == TEXT('_'))) {
 				buf[bPos] = ' ';
 				bPos++;
 			}
@@ -11420,8 +11455,8 @@ TCHAR* formatQuery (TCHAR* query16) {
 		len = mode != pmode || (mode == pmode && mode >= 3 && cp == c && len > 1) ? 1 : len + 1;
 
 		if (mode == 0 && pos > 0 && cp != TEXT(' ') && c != cp && c != TEXT(';') && (
-			_tcschr(TEXT("(<!*+"), c) != 0 ||
-			(_tcschr(TEXT("'\"`"), cp) != 0 && _tcschr(TEXT(".,;)"), c) == 0 && pmode == 0) ||
+			_tcschr(T("(<!*+"), c) != 0 ||
+			(_tcschr(T("'\"`"), cp) != 0 && _tcschr(T(".,;)"), c) == 0 && pmode == 0) ||
 			(c == TEXT('>') && cp != TEXT('<')) ||
 			(c == TEXT('=') && cp != TEXT('!')) ||
 			(c == TEXT('/') && cp != TEXT('*')) ||
@@ -11439,7 +11474,7 @@ TCHAR* formatQuery (TCHAR* query16) {
 				_tcslwr(fname);
 				for (int i = 0; !isFunc && FUNCTIONS[i]; i++)
 					isFunc = _tcscmp(fname, FUNCTIONS[i]) == 0;
-				isFunc = isFunc || (_tcsncmp(fname, TEXT("pragma_"), 7) == 0);
+				isFunc = isFunc || (_tcsncmp(fname, T("pragma_"), 7) == 0);
 			}
 
 			if (!isFunc && cp != TEXT(')')) {
@@ -11452,14 +11487,14 @@ TCHAR* formatQuery (TCHAR* query16) {
 		bPos++;
 
 		if (mode == 0 && (
-			(_tcschr(TEXT("=>,*+"), c) != 0) ||
+			(_tcschr(T("=>,*+"), c) != 0) ||
 			(c == TEXT(')') && cn != TEXT(')') && cn != TEXT(',') && cn != TEXT(';')) ||
 			(c == TEXT('<') && cn != TEXT('>')) ||
 			(c == TEXT('!') && cn != TEXT('=')) ||
 			(c == TEXT('/') && cn != TEXT('*')) ||
 			(c == TEXT('-') && cn != TEXT('-')) ||
 			(c == TEXT('|') && cp == TEXT('|')) ||
-			(_tcschr(TEXT("(."), c) == 0 && _tcschr(TEXT("\"'`"), cn) && pmode == 0)
+			(_tcschr(T("(."), c) == 0 && _tcschr(T("\"'`"), cn) && pmode == 0)
 			)) {
 			buf2[bPos] = TEXT(' ');
 			bPos++;
@@ -11839,13 +11874,13 @@ TCHAR* aiRequest(const TCHAR* promptId, const TCHAR* arg1, const TCHAR* arg2, in
 	if (res16 == 0)
 		return 0;
 
-	if (_tcsstr(res16, TEXT("GET:")) == res16 || _tcsstr(res16, TEXT("QUERY:")) == res16) {
+	if (_tcsstr(res16, T("GET:")) == res16 || _tcsstr(res16, T("QUERY:")) == res16) {
 		bool isQuery = res16[0] == TEXT('Q');
 		TCHAR* query16 = _tcsdup(res16 + (isQuery ? 6 : 4));
 		TCHAR* err16 = dbutils::getQueryError(db, query16);
 		if (err16) {
 			delete [] res16;
-			res16 = aiRequest(TEXT("on-error-prompt"), query16, err16, sid);
+			res16 = aiRequest(T("on-error-prompt"), query16, err16, sid);
 			delete [] err16;
 		} else {
 			char* query8 = utils::utf16to8(query16);
@@ -11856,7 +11891,7 @@ TCHAR* aiRequest(const TCHAR* promptId, const TCHAR* arg1, const TCHAR* arg2, in
 			TCHAR* msg16 = utils::utf8to16(msg8);
 
 			delete [] res16;
-			res16 = isQuery ? aiRequest(TEXT("result-confirm-prompt"), query16, msg16, sid) : aiRequest(0, msg16, 0, sid);
+			res16 = isQuery ? aiRequest(T("result-confirm-prompt"), query16, msg16, sid) : aiRequest(0, msg16, 0, sid);
 
 			delete [] query8;
 			delete [] csv8;
@@ -11865,7 +11900,7 @@ TCHAR* aiRequest(const TCHAR* promptId, const TCHAR* arg1, const TCHAR* arg2, in
 		}
 
 		free(query16);
-	} else if (_tcsstr(res16, TEXT("CONFIRMED")) == res16) {
+	} else if (_tcsstr(res16, T("CONFIRMED")) == res16) {
 		delete [] res16;
 		res16 = 0;
 

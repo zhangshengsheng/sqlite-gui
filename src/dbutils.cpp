@@ -8,11 +8,12 @@
 #include <math.h>
 #include <io.h>
 #include "dbutils.h"
+#include "i18n.h"
 #include "utils.h"
 
 namespace dbutils {
 	bool isSQLiteDatabase(TCHAR* path16) {
-		FILE *f = _tfopen (path16, TEXT("rb"));
+		FILE *f = _tfopen (path16, T("rb"));
 		if(!f)
 			return 0;
 

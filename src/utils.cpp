@@ -10,6 +10,7 @@
 #include <shlwapi.h>
 #include <io.h>
 #include "utils.h"
+#include "i18n.h"
 
 namespace utils {
 	TCHAR* trim(TCHAR *in) {
@@ -149,13 +150,13 @@ namespace utils {
 	TCHAR* getTableName(const TCHAR* in, bool isSchema) {
 		TCHAR* res = new TCHAR[_tcslen(in) + 5]{0}; // `in` can be 1 char, but schema requires 4 ("main")
 		if (!_tcslen(in))
-			return _tcscat(res, isSchema ? TEXT("main") : TEXT(""));
+			return _tcscat(res, isSchema ? T("main") : T(""));
 
 		const TCHAR* p = in;
 		while (p[0] && !_istgraph(p[0]))
 			p++;
 
-		TCHAR* q = p ? _tcschr(TEXT("'`\"["), p[0]) : 0;
+		TCHAR* q = p ? _tcschr(T("'`\"["), p[0]) : 0;
 		if (q && q[0]) {
 			TCHAR* q2 = _tcschr(p + 1, q[0] == TEXT('[') ? TEXT(']') : q[0]);
 			while (q2[0] == TEXT('"') && q2[1] == TEXT('"'))
@@ -192,7 +193,7 @@ namespace utils {
 		}
 
 		if (!res[0])
-			_tcscat(res, isSchema ? TEXT("main") : in);
+			_tcscat(res, isSchema ? T("main") : in);
 
 		return res;
 	}
@@ -211,10 +212,10 @@ namespace utils {
 
 		TCHAR* qSchema = double_quote(schema);
 		TCHAR* qTablename = double_quote(tablename);
-		if (isOmitMain && _tcscmp(schema, TEXT("main")) == 0) {
+		if (isOmitMain && _tcscmp(schema, T("main")) == 0) {
 			_sntprintf(res, len, isTQ ? qTablename : tablename);
 		} else {
-			_sntprintf(res, len, TEXT("%ls.%ls"), isSQ ? qSchema : schema, isTQ ? qTablename : tablename);
+			_sntprintf(res, len, T("%ls.%ls"), isSQ ? qSchema : schema, isTQ ? qTablename : tablename);
 		}
 		delete [] qSchema;
 		delete [] qTablename;
@@ -298,7 +299,7 @@ namespace utils {
 		TCHAR ext[32]{0};
 		_tsplitpath(path, NULL, NULL, NULL, ext);
 		if (_tcslen(ext) == 0)
-			_tcscat(path, TEXT(".sqlite"));
+			_tcscat(path, T(".sqlite"));
 
 		return true;
 	}
@@ -330,10 +331,10 @@ namespace utils {
 		if (_tcslen(ext) > 0)
 			_tcscpy(path2, path);
 		else
-			_sntprintf(path2, MAX_PATH, TEXT("%ls%ls%ls"), path, _tcslen(defExt) > 0 ? TEXT(".") : TEXT(""), defExt);
+			_sntprintf(path2, MAX_PATH, T("%ls%ls%ls"), path, _tcslen(defExt) > 0 ? T(".") : T(""), defExt);
 
 		bool isFileExists = utils::isFileExists(path2);
-		if (isFileExists && IDYES != MessageBox(hWnd, TEXT("Overwrite file?"), TEXT("Confirmation"), MB_YESNO))
+		if (isFileExists && IDYES != MessageBox(hWnd, T("Overwrite file?"), T("Confirmation"), MB_YESNO))
 			return saveFile(path, filter, defExt, hWnd);
 
 		if (isFileExists)
@@ -380,9 +381,9 @@ namespace utils {
 		TCHAR name16[MAX_PATH], ext16[32], name_ext16[MAX_PATH + 32];
 		_tsplitpath(path16, NULL, NULL, name16, ext16);
 		if (noExt)
-			_sntprintf(name_ext16, MAX_PATH + 31, TEXT("%ls"), name16);
+			_sntprintf(name_ext16, MAX_PATH + 31, T("%ls"), name16);
 		else
-			_sntprintf(name_ext16, MAX_PATH + 31, TEXT("%ls%ls"), name16, ext16);
+			_sntprintf(name_ext16, MAX_PATH + 31, T("%ls%ls"), name16, ext16);
 		char* name8 = utils::utf16to8(name_ext16);
 		delete [] path16;
 		return name8;
@@ -393,62 +394,62 @@ namespace utils {
 		TCHAR ext16[32], name_ext16[MAX_PATH + 32];
 		_tsplitpath(path16, NULL, NULL, name16, ext16);
 		if (noExt)
-			_sntprintf(name_ext16, MAX_PATH + 31, TEXT("%ls"), name16);
+			_sntprintf(name_ext16, MAX_PATH + 31, T("%ls"), name16);
 		else
-			_sntprintf(name_ext16, MAX_PATH + 31, TEXT("%ls%ls"), name16, ext16);
+			_sntprintf(name_ext16, MAX_PATH + 31, T("%ls%ls"), name16, ext16);
 
 		return name16;
 	}
 
 	bool detectFileExtension(const char* data, int len, TCHAR* out) {
 		_sntprintf(out, 9,
-			len < 10 ? TEXT("") :
+			len < 10 ? T("") :
 			// https://en.wikipedia.org/wiki/List_of_file_signatures
-			strncmp(data, "\x47\x49\x46\x38\x37\x61", 6) == 0 ? TEXT("gif") :
-			strncmp(data, "\x47\x49\x46\x38\x39\x61", 6) == 0 ? TEXT("gif") :
-			strncmp(data, "\x89\x50\x4E\x47\x0D\x0A\x1A\x0A", 8) == 0 ? TEXT("png") :
-			strncmp(data, "\xFF\xD8\xFF\xDB", 4) == 0 ? TEXT("jpg") :
-			strncmp(data, "\xFF\xD8\xFF\xEE", 4) == 0 ? TEXT("jpg") :
-			strncmp(data, "\xFF\xD8\xFF\xE0", 4) == 0 ? TEXT("jpg") :
-			strncmp(data, "\xFF\xD8\xFF\xE1", 4) == 0 ? TEXT("jpg") :
-			strncmp(data, "\x42\x4D", 2) == 0 ? TEXT("bmp") :
+			strncmp(data, "\x47\x49\x46\x38\x37\x61", 6) == 0 ? T("gif") :
+			strncmp(data, "\x47\x49\x46\x38\x39\x61", 6) == 0 ? T("gif") :
+			strncmp(data, "\x89\x50\x4E\x47\x0D\x0A\x1A\x0A", 8) == 0 ? T("png") :
+			strncmp(data, "\xFF\xD8\xFF\xDB", 4) == 0 ? T("jpg") :
+			strncmp(data, "\xFF\xD8\xFF\xEE", 4) == 0 ? T("jpg") :
+			strncmp(data, "\xFF\xD8\xFF\xE0", 4) == 0 ? T("jpg") :
+			strncmp(data, "\xFF\xD8\xFF\xE1", 4) == 0 ? T("jpg") :
+			strncmp(data, "\x42\x4D", 2) == 0 ? T("bmp") :
 
-			strncmp(data, "\x50\x4B \x03\x04", 4) == 0 ? TEXT("zip") :
-			strncmp(data, "\x52\x61\x72\x21\x1A\x07", 6) == 0 ? TEXT("rar") :
-			strncmp(data, "\x37\x7A\xBC\xAF\x27\x1C", 6) == 0 ? TEXT("7z") :
-			strncmp(data, "\x1F\x8B", 2) == 0 ? TEXT("gz") :
+			strncmp(data, "\x50\x4B \x03\x04", 4) == 0 ? T("zip") :
+			strncmp(data, "\x52\x61\x72\x21\x1A\x07", 6) == 0 ? T("rar") :
+			strncmp(data, "\x37\x7A\xBC\xAF\x27\x1C", 6) == 0 ? T("7z") :
+			strncmp(data, "\x1F\x8B", 2) == 0 ? T("gz") :
 
-			strncmp(data, "\x52\x49\x46\x46", 4) == 0 ? TEXT("avi") :
-			strncmp(data, "\x1A\x45\xDF\xA3", 4) == 0 ? TEXT("mkv") :
-			strncmp(data, "\x00\x00\x01\xBA", 4) == 0 ? TEXT("mpg") :
-			strncmp(data, "\x00\x00\x01\xB3", 4) == 0 ? TEXT("mpg") :
-			strncmp(data, "\x66\x74\x79\x70\x69\x73\x6F\x6D", 8) == 0 ? TEXT("mp4") :
+			strncmp(data, "\x52\x49\x46\x46", 4) == 0 ? T("avi") :
+			strncmp(data, "\x1A\x45\xDF\xA3", 4) == 0 ? T("mkv") :
+			strncmp(data, "\x00\x00\x01\xBA", 4) == 0 ? T("mpg") :
+			strncmp(data, "\x00\x00\x01\xB3", 4) == 0 ? T("mpg") :
+			strncmp(data, "\x66\x74\x79\x70\x69\x73\x6F\x6D", 8) == 0 ? T("mp4") :
 
-			strncmp(data, "\x52\x49\x46\x46", 4) == 0 ? TEXT("wav") :
-			strncmp(data, "\x4F\x67\x67\x53", 4) == 0 ? TEXT("ogg") :
-			strncmp(data, "\x4D\x54\x68\x64", 4) == 0 ? TEXT("mid") :
+			strncmp(data, "\x52\x49\x46\x46", 4) == 0 ? T("wav") :
+			strncmp(data, "\x4F\x67\x67\x53", 4) == 0 ? T("ogg") :
+			strncmp(data, "\x4D\x54\x68\x64", 4) == 0 ? T("mid") :
 
-			strncmp(data, "\x25\x50\x44\x46\x2D", 5) == 0 ? TEXT("pdf") :
-			strncmp(data, "\x7B\x5C\x72\x74\x66\x31", 6) == 0 ? TEXT("rtf") :
+			strncmp(data, "\x25\x50\x44\x46\x2D", 5) == 0 ? T("pdf") :
+			strncmp(data, "\x7B\x5C\x72\x74\x66\x31", 6) == 0 ? T("rtf") :
 
-			TEXT("")
+			T("")
 		);
 
 		return true;
 	}
 
-	const TCHAR* sizes[] = { TEXT("b"), TEXT("KB"), TEXT("MB"), TEXT("GB"), TEXT("TB") };
+	const TCHAR* sizes[] = { T("b"), T("KB"), T("MB"), T("GB"), T("TB") };
 	TCHAR* toBlobSize(INT64 bSize) {
 		TCHAR* res = new TCHAR[64]{0};
         if (bSize == 0) {
-			_sntprintf(res, 63, TEXT("(BLOB: empty)"));
+			_sntprintf(res, 63, T("(BLOB: empty)"));
 			return res;
         }
 
         int mag = floor(log10(bSize)/log10(1024));
         double size = (double) bSize / (1L << (mag * 10));
 
-        _sntprintf(res, 63, TEXT("(BLOB: %.2lf%ls)"), size, mag < 5 ? sizes[mag] : TEXT("Error"));
+        _sntprintf(res, 63, T("(BLOB: %.2lf%ls)"), size, mag < 5 ? sizes[mag] : T("Error"));
         return res;
 	}
 
@@ -532,7 +533,7 @@ namespace utils {
 			return false;
 
 		struct tm tm{0};
-		if (_stscanf(str, TEXT("%d%*c%d%*c%d %d%*c%d%*c%d"), &tm.tm_year, &tm.tm_mon, &tm.tm_mday, &tm.tm_hour, &tm.tm_min, &tm.tm_sec) < 3)
+		if (_stscanf(str, T("%d%*c%d%*c%d %d%*c%d%*c%d"), &tm.tm_year, &tm.tm_mon, &tm.tm_mday, &tm.tm_hour, &tm.tm_min, &tm.tm_sec) < 3)
 			return false;
 
 		tm.tm_year -= 1900;
@@ -603,7 +604,7 @@ namespace utils {
 	}
 
 	bool isPrecedeBy(const TCHAR* text, int pos, const TCHAR* test) {
-		while (pos > 0 && _tcschr(TEXT(" \t\r\n"), text[pos]))
+		while (pos > 0 && _tcschr(T(" \t\r\n"), text[pos]))
 			pos--;
 
 		if (pos == 0 || pos < (int)_tcslen(test))
@@ -958,7 +959,7 @@ namespace utils {
 	bool downloadFile(const TCHAR* url16, const TCHAR* path16, bool unpack) {
 		bool rc = false;
 
-		HINTERNET hInet = InternetOpen(TEXT("Mozilla/4.0 (compatible; MSIE 6.0b; Windows NT 5.0; .NET CLR 1.0.2914)"), INTERNET_OPEN_TYPE_PRECONFIG, TEXT(""), TEXT(""), 0);
+		HINTERNET hInet = InternetOpen(T("Mozilla/4.0 (compatible; MSIE 6.0b; Windows NT 5.0; .NET CLR 1.0.2914)"), INTERNET_OPEN_TYPE_PRECONFIG, T(""), T(""), 0);
 		HINTERNET hUrl = InternetOpenUrl(hInet, url16, 0, 0, INTERNET_FLAG_SECURE | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_PRAGMA_NOCACHE | INTERNET_FLAG_RELOAD, 0);
 
 		if (hUrl)  {
@@ -985,7 +986,7 @@ namespace utils {
 			PathRemoveFileSpec(folder16);
 			SHCreateDirectoryEx(0, folder16, 0);
 
-			FILE* f = _tfopen(path16, TEXT("wb"));
+			FILE* f = _tfopen(path16, T("wb"));
 			if (f) {
 				fwrite(res8, 1, resSize - 1, f);
 				fclose(f);
@@ -1039,7 +1040,7 @@ namespace utils {
 
 		HDC hDC = GetDC(hWnd);
 		HFONT hOldFont = (HFONT)SelectObject(hDC, hFont);
-		DrawText(hDC, TEXT("AgqW"), 5, &rc, DT_CALCRECT);
+		DrawText(hDC, T("AgqW"), 5, &rc, DT_CALCRECT);
 		SelectObject(hDC, hOldFont);
 		ReleaseDC(hWnd, hDC);
 

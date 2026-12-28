@@ -898,6 +898,12 @@ BEGIN
 	POPUP "?"
 	BEGIN
 		MENUITEM "About", IDM_ABOUT
+		POPUP "Language"
+		BEGIN
+			MENUITEM "Auto", IDM_LANGUAGE_AUTO
+			MENUITEM "English", IDM_LANGUAGE_EN
+			MENUITEM "Chinese", IDM_LANGUAGE_ZH
+		END
 		MENUITEM "Homepage", IDM_HOMEPAGE
 		MENUITEM "Shortcuts", IDM_HOTKEYS
 		MENUITEM "Tips", IDM_TIPS
@@ -1482,5 +1488,6 @@ IDB_TAB BITMAP "resources/tab.bmp"
 IDR_INIT RCDATA "resources/init.sql"
 IDR_HELP   RCDATA "resources/help.sql"
 IDR_EXCEL  RCDATA "resources/template.xlsx"
+IDR_LANG_ZH RCDATA "lang/zh_CN.json"
 
 CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "resources/manifest.xml"

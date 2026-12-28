@@ -422,6 +422,9 @@
 #define IDM_SQLITE_HOMEPAGE        1557
 #define IDM_TUTORIAL1              1558
 #define IDM_TUTORIAL2              1559
+#define IDM_LANGUAGE_AUTO          1560
+#define IDM_LANGUAGE_EN            1561
+#define IDM_LANGUAGE_ZH            1562
 
 #define IDM_NEXT_RESULT            1590
 #define IDM_CHANGE_FOCUS           1591
@@ -578,6 +581,7 @@
 #define IDR_INIT                   9000
 #define IDR_HELP                   9001
 #define IDR_EXCEL                  9002
+#define IDR_LANG_ZH                9003
 
 #define IDS_CREATE_DDL             10000
 #define IDS_CREATE_TABLE           10001
