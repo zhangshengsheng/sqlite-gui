@@ -38,6 +38,7 @@ namespace i18n {
 }
 
 // Convenience macro for UI strings: T("Open")
-#define T(s) i18n::tr(TEXT(s))
+// Preserves the TCHAR* type of TEXT() so existing WinAPI call sites stay compatible.
+#define T(s) const_cast<TCHAR*>(i18n::tr(TEXT(s)))
 
 #endif
