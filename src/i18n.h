@@ -6,17 +6,17 @@
 
 namespace i18n {
 	enum ELanguage {
-		LANG_AUTO = 0,
-		LANG_ENGLISH = 1,
-		LANG_CHINESE = 2
+		I18N_AUTO = 0,
+		I18N_ENGLISH = 1,
+		I18N_CHINESE = 2
 	};
 
 	// Call after prefs::load()
 	void init();
 
-	// Raw preference value (LANG_AUTO / LANG_ENGLISH / LANG_CHINESE)
+	// Raw preference value (I18N_AUTO / I18N_ENGLISH / I18N_CHINESE)
 	int getLanguageSetting();
-	// Effective language (LANG_ENGLISH / LANG_CHINESE)
+	// Effective language (I18N_ENGLISH / I18N_CHINESE)
 	int getLanguage();
 
 	void setLanguage(int setting);

@@ -159,9 +159,9 @@ static void updateLanguageMenu(HMENU hMenu) {
 	if (!hMenu)
 		return;
 	int lang = i18n::getLanguageSetting();
-	CheckMenuItem(hMenu, IDM_LANGUAGE_AUTO, MF_BYCOMMAND | (lang == i18n::LANG_AUTO ? MF_CHECKED : MF_UNCHECKED));
-	CheckMenuItem(hMenu, IDM_LANGUAGE_EN, MF_BYCOMMAND | (lang == i18n::LANG_ENGLISH ? MF_CHECKED : MF_UNCHECKED));
-	CheckMenuItem(hMenu, IDM_LANGUAGE_ZH, MF_BYCOMMAND | (lang == i18n::LANG_CHINESE ? MF_CHECKED : MF_UNCHECKED));
+	CheckMenuItem(hMenu, IDM_LANGUAGE_AUTO, MF_BYCOMMAND | (lang == i18n::I18N_AUTO ? MF_CHECKED : MF_UNCHECKED));
+	CheckMenuItem(hMenu, IDM_LANGUAGE_EN, MF_BYCOMMAND | (lang == i18n::I18N_ENGLISH ? MF_CHECKED : MF_UNCHECKED));
+	CheckMenuItem(hMenu, IDM_LANGUAGE_ZH, MF_BYCOMMAND | (lang == i18n::I18N_CHINESE ? MF_CHECKED : MF_UNCHECKED));
 }
 unsigned int __stdcall checkUpdate (void* data);
 bool ListView_DrillDown(HWND hListWnd, int rowNo, int colNo);
@@ -1456,8 +1456,8 @@ LRESULT CALLBACK cbMainWindow (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam
 			}
 
 			if (cmd == IDM_LANGUAGE_AUTO || cmd == IDM_LANGUAGE_EN || cmd == IDM_LANGUAGE_ZH) {
-				i18n::setLanguage(cmd == IDM_LANGUAGE_ZH ? i18n::LANG_CHINESE :
-					(cmd == IDM_LANGUAGE_EN ? i18n::LANG_ENGLISH : i18n::LANG_AUTO));
+				i18n::setLanguage(cmd == IDM_LANGUAGE_ZH ? i18n::I18N_CHINESE :
+					(cmd == IDM_LANGUAGE_EN ? i18n::I18N_ENGLISH : i18n::I18N_AUTO));
 				i18n::translateMenu(hMainMenu);
 				i18n::translateMenu(hEditorMenu);
 				i18n::translateMenu(hResultMenu);

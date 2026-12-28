@@ -14,8 +14,8 @@
 extern TCHAR APP_PATH[MAX_PATH];
 
 namespace i18n {
-	static int settingLanguage = LANG_AUTO;
-	static int activeLanguage = LANG_ENGLISH;
+	static int settingLanguage = I18N_AUTO;
+	static int activeLanguage = I18N_ENGLISH;
 	static bool initialized = false;
 	static std::unordered_map<std::wstring, std::wstring> dict;
 	static std::unordered_map<std::wstring, std::wstring> revDict;
@@ -193,14 +193,14 @@ namespace i18n {
 
 	static int detectSystemLanguage() {
 		LANGID langId = GetUserDefaultUILanguage();
-		return PRIMARYLANGID(langId) == LANG_CHINESE ? LANG_CHINESE : LANG_ENGLISH;
+		return PRIMARYLANGID(langId) == LANG_CHINESE ? I18N_CHINESE : I18N_ENGLISH;
 	}
 
 	void init() {
 		settingLanguage = prefs::get("language");
-		if (settingLanguage != LANG_ENGLISH && settingLanguage != LANG_CHINESE)
-			settingLanguage = LANG_AUTO;
-		activeLanguage = (settingLanguage == LANG_AUTO) ? detectSystemLanguage() : settingLanguage;
+		if (settingLanguage != I18N_ENGLISH && settingLanguage != I18N_CHINESE)
+			settingLanguage = I18N_AUTO;
+		activeLanguage = (settingLanguage == I18N_AUTO) ? detectSystemLanguage() : settingLanguage;
 		loadDictionary();
 		initialized = true;
 	}
@@ -214,17 +214,17 @@ namespace i18n {
 	}
 
 	void setLanguage(int setting) {
-		if (setting != LANG_AUTO && setting != LANG_ENGLISH && setting != LANG_CHINESE)
-			setting = LANG_AUTO;
+		if (setting != I18N_AUTO && setting != I18N_ENGLISH && setting != I18N_CHINESE)
+			setting = I18N_AUTO;
 		settingLanguage = setting;
 		prefs::set("language", setting);
 		prefs::save();
-		activeLanguage = (setting == LANG_AUTO) ? detectSystemLanguage() : setting;
+		activeLanguage = (setting == I18N_AUTO) ? detectSystemLanguage() : setting;
 		loadDictionary();
 	}
 
 	const TCHAR* tr(const TCHAR* text) {
-		if (!initialized || !text || !*text || activeLanguage != LANG_CHINESE || dict.empty())
+		if (!initialized || !text || !*text || activeLanguage != I18N_CHINESE || dict.empty())
 			return text;
 		std::unordered_map<std::wstring, std::wstring>::const_iterator it = dict.find(text);
 		return it != dict.end() ? it->second.c_str() : text;
@@ -241,7 +241,7 @@ namespace i18n {
 	static const TCHAR* translateText(const TCHAR* text) {
 		if (!initialized || !text || !*text)
 			return text;
-		const std::unordered_map<std::wstring, std::wstring>& table = (activeLanguage == LANG_CHINESE) ? dict : revDict;
+		const std::unordered_map<std::wstring, std::wstring>& table = (activeLanguage == I18N_CHINESE) ? dict : revDict;
 		if (table.empty())
 			return text;
 		std::unordered_map<std::wstring, std::wstring>::const_iterator it = table.find(text);
