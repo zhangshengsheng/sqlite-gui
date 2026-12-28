@@ -52,7 +52,6 @@ jobs:
             -lcomctl32 -lgdi32 -luser32 -lkernel32 -lgdiplus -lcomdlg32 \
             -lshlwapi -lmsimg32 -lwininet -lws2_32 -lole32 -luuid -luxtheme \
             -lsqlite3 -ltinf ${{ matrix.libdir }}/dmp.a
-          cp lang/zh_CN.json build/${{ matrix.name }}/
           mkdir -p build/${{ matrix.name }}/lang
           cp lang/zh_CN.json build/${{ matrix.name }}/lang/
 
@@ -60,4 +59,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sqlite-gui-${{ matrix.name }}
-          path: build/${{ matrix.name }}/*
+          path: |
+            build/${{ matrix.name }}/sqlite-gui.exe
+            build/${{ matrix.name }}/lang/zh_CN.json
